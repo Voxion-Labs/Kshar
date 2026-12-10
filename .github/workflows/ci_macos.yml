@@ -19,7 +19,7 @@ concurrency:
 jobs:
   preflight:
     name: macOS Preflight
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 5
     outputs:
       cpp_ready: ${{ steps.check.outputs.cpp_ready }}
@@ -43,7 +43,7 @@ jobs:
     name: AppleClang ARM64 (${{ matrix.build_type }})
     needs: preflight
     if: needs.preflight.outputs.cpp_ready == 'true'
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -74,7 +74,7 @@ jobs:
     name: Python ${{ matrix.python_version }} macOS ARM64
     needs: preflight
     if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false

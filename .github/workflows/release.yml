@@ -34,7 +34,9 @@ jobs:
 
           root = Path(".")
           policy = json.loads((root / ".github/voxion-bot/policy.json").read_text(encoding="utf-8"))
-          lic_sha = hashlib.sha256((root / "LICENSE").read_bytes()).hexdigest()
+          lic_sha = hashlib.sha256(
+              (root / "LICENSE").read_bytes().replace(b"\r\n", b"\n")
+          ).hexdigest()
           if lic_sha != policy["license"]["sha256"]:
               raise SystemExit("FATAL: LICENSE checksum mismatch")
 
@@ -61,7 +63,7 @@ jobs:
         include:
           - os: ubuntu-24.04
             label: linux-x86_64
-          - os: macos-14
+          - os: macos-latest
             label: macos-arm64
           - os: windows-2022
             label: windows-x86_64
@@ -94,7 +96,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-14, windows-2022]
+        os: [ubuntu-24.04, macos-latest, windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:

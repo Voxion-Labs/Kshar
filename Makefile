@@ -17,7 +17,7 @@ BRANCH          ?= main
 REMOTE          ?= origin
 MSG             ?=
 
-EXPECTED_LICENSE_SHA256 := f38e5318bf7628623d4556cbb55bbeb1e881a0100a4f2820679abecb057ab14e
+EXPECTED_LICENSE_SHA256 := 966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307
 
 .PHONY: help configure build test asan tsan py-install py-test \
         format lint zero-js license-check check clean \
@@ -104,7 +104,7 @@ zero-js:
 
 license-check:
 	@$(PYTHON) -c "import hashlib, pathlib, sys; \
-	actual = hashlib.sha256(pathlib.Path('LICENSE').read_bytes()).hexdigest(); \
+	actual = hashlib.sha256(pathlib.Path('LICENSE').read_bytes().replace(b'\r\n', b'\n')).hexdigest(); \
 	expected = '$(EXPECTED_LICENSE_SHA256)'; \
 	sys.exit(0 if actual == expected else f'LICENSE MISMATCH: {actual} != {expected}')"
 	@echo "[ok] LICENSE (VL-MPL v2.1) integrity verified"

@@ -10,7 +10,8 @@
   "license": {
     "name": "VL-MPL-2.1",
     "path": "LICENSE",
-    "sha256": "f38e5318bf7628623d4556cbb55bbeb1e881a0100a4f2820679abecb057ab14e"
+    "canonical_eol": "lf",
+    "sha256": "966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307"
   },
   "protected_paths": [
     "LICENSE",

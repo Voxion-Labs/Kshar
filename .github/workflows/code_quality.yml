@@ -54,9 +54,9 @@ jobs:
           root = Path(".").resolve()
           policy = json.loads((root / ".github/voxion-bot/policy.json").read_text(encoding="utf-8"))
 
-          # 1. Verify LICENSE SHA-256
+          # 1. Verify LICENSE SHA-256 (LF-normalized across OS)
           lic = root / policy["license"]["path"]
-          actual_sha = hashlib.sha256(lic.read_bytes()).hexdigest()
+          actual_sha = hashlib.sha256(lic.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
           expected_sha = policy["license"]["sha256"]
           if actual_sha != expected_sha:
               raise SystemExit(f"POLICY FAIL: LICENSE modified ({actual_sha} != {expected_sha})")
