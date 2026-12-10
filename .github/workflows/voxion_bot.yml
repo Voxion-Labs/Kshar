@@ -1,0 +1,196 @@
+name: voxion-bot Ledger & Integrity
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: voxion-bot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  record_commit_ledger:
+    name: Record Post-Commit JSON Ledger
+    if: >-
+      github.repository == 'Voxion-Labs/Kshar' &&
+      github.actor != 'voxion-bot[bot]' &&
+      !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository (read-only token)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce Policy & Generate Post-Commit JSON Ledger
+        id: ledger
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          policy = json.loads((root / ".github/voxion-bot/policy.json").read_text(encoding="utf-8"))
+
+          # 1. Verify LICENSE integrity ruthlessly
+          license_path = root / policy["license"]["path"]
+          if not license_path.is_file():
+              raise SystemExit("FATAL: LICENSE file missing")
+          actual_lic_sha = hashlib.sha256(license_path.read_bytes()).hexdigest()
+          expected_lic_sha = policy["license"]["sha256"]
+          if actual_lic_sha != expected_lic_sha:
+              raise SystemExit(
+                  f"FATAL: LICENSE SHA-256 mismatch: expected {expected_lic_sha}, got {actual_lic_sha}"
+              )
+
+          # 2. Scan repository for forbidden language/dependency artifacts
+          forbidden_ext = set(policy["forbidden_extensions"])
+          forbidden_names = set(policy["forbidden_filenames"])
+          forbidden_dirs = set(policy["forbidden_directories"])
+          violations = []
+          tracked_files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+
+          populated_count = 0
+          placeholder_count = 0
+          for rel in tracked_files:
+              p = root / rel
+              if any(part in forbidden_dirs for part in Path(rel).parts):
+                  violations.append(f"forbidden directory: {rel}")
+              if Path(rel).name in forbidden_names:
+                  violations.append(f"forbidden filename: {rel}")
+              if Path(rel).suffix.lower() in forbidden_ext:
+                  violations.append(f"forbidden extension: {rel}")
+              if p.is_file():
+                  if p.stat().st_size > 0:
+                      populated_count += 1
+                  else:
+                      placeholder_count += 1
+
+          if violations:
+              raise SystemExit("FATAL: Policy violation(s):\n" + "\n".join(violations))
+
+          # 3. Hash critical governance and build files
+          critical_targets = [
+              "LICENSE",
+              "Makefile",
+              "CMakeLists.txt",
+              "pyproject.toml",
+              "VERSION",
+              ".github/CODEOWNERS",
+              ".github/voxion-bot.manifest.json",
+              ".github/voxion-bot/policy.json",
+          ]
+          critical_hashes = {}
+          for rel in critical_targets:
+              p = root / rel
+              if p.is_file():
+                  critical_hashes[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
+              else:
+                  critical_hashes[rel] = None
+
+          workflow_hashes = {}
+          for wf in sorted((root / ".github/workflows").glob("*.yml")):
+              workflow_hashes[wf.relative_to(root).as_posix()] = hashlib.sha256(wf.read_bytes()).hexdigest()
+
+          commit_sha = os.environ["GITHUB_SHA"]
+          short_sha = commit_sha[:12]
+          entry = {
+              "commit_sha": commit_sha,
+              "short_sha": short_sha,
+              "ref": os.environ["GITHUB_REF"],
+              "actor": os.environ["GITHUB_ACTOR"],
+              "recorded_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "license_sha256": actual_lic_sha,
+              "tracked_file_count": len(tracked_files),
+              "populated_file_count": populated_count,
+              "placeholder_file_count": placeholder_count,
+              "build_readiness": {
+                  "cpp_cmake": (root / "CMakeLists.txt").stat().st_size > 0 if (root / "CMakeLists.txt").is_file() else False,
+                  "python_pkg": (root / "pyproject.toml").stat().st_size > 0 if (root / "pyproject.toml").is_file() else False,
+              },
+              "critical_hashes": critical_hashes,
+              "workflow_hashes": workflow_hashes,
+          }
+
+          ledger_path = root / ".github/voxion-bot/ledger.json"
+          if ledger_path.is_file():
+              ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+          else:
+              ledger = {
+                  "schema_version": "1.0.0",
+                  "bot": "voxion-bot",
+                  "repository": policy["repository"],
+                  "entries": [],
+              }
+
+          entries = [e for e in ledger.get("entries", []) if e.get("commit_sha") != commit_sha]
+          entries.append(entry)
+          ledger["entries"] = entries[-500:]
+          ledger_path.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
+
+          snapshot_path = root / f"voxion-bot-ledger-{short_sha}.json"
+          snapshot_path.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"short_sha={short_sha}\n")
+              fh.write(f"snapshot={snapshot_path.name}\n")
+
+          summary = (
+              f"### voxion-bot Post-Commit Ledger (`{short_sha}`)\n"
+              f"- Tracked files: `{len(tracked_files)}` (populated: `{populated_count}`, placeholders: `{placeholder_count}`)\n"
+              f"- LICENSE SHA-256 verified: `{actual_lic_sha}`\n"
+              f"- C++ CMake ready: `{entry['build_readiness']['cpp_cmake']}` | Python ready: `{entry['build_readiness']['python_pkg']}`\n"
+          )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(summary)
+          PY
+
+      - name: Upload Immutable Ledger Snapshot Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxion-bot-ledger-${{ steps.ledger.outputs.short_sha }}
+          path: ${{ steps.ledger.outputs.snapshot }}
+          retention-days: 90
+
+      - name: Mint Scoped voxion-bot App Token (if configured)
+        id: app_token
+        if: vars.VOXION_BOT_ENABLED == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VOXION_BOT_APP_ID }}
+          private-key: ${{ secrets.VOXION_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: Kshar
+
+      - name: Commit Updated Ledger via voxion-bot
+        if: vars.VOXION_BOT_ENABLED == 'true' && steps.app_token.outputs.token != ''
+        env:
+          BOT_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          git config user.name "voxion-bot[bot]"
+          git config user.email "voxion-bot[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${BOT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add .github/voxion-bot/ledger.json
+          if git diff --cached --quiet; then
+            echo "Ledger unchanged."
+            exit 0
+          fi
+          git commit -m "chore(voxion-bot): record commit ledger for ${{ steps.ledger.outputs.short_sha }} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

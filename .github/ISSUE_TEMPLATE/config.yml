@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Policy & Scope
+    url: https://github.com/Voxion-Labs/Kshar/blob/main/SECURITY.md
+    about: Intentional fault injection, controlled memory perturbation, and CPU stress are core features. Report genuine host-escape or supply-chain bugs privately.

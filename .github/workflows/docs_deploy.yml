@@ -1,0 +1,53 @@
+name: Docs Build & Zero-JS Verification
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "core/include/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_docs:
+    name: Build Doxygen + MkDocs (Strict)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check Docs Readiness
+        id: check
+        run: |
+          ready="false"
+          if [ -s docs/mkdocs.yml ]; then ready="true"; fi
+          echo "ready=${ready}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python & Build Strict Docs
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen
+          pip install mkdocs mkdocs-material
+          if [ -s docs/Doxyfile ]; then
+            doxygen docs/Doxyfile
+          fi
+          mkdocs build -f docs/mkdocs.yml --strict -d site_build
+          if grep -RIn "<script" site_build/*.html 2>/dev/null; then
+            echo "WARNING: Inspect generated MkDocs assets if theme emits scripts."
+          fi
+
+      - name: Upload Built Docs Artifact
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kshar-docs-site
+          path: site_build
+          retention-days: 14

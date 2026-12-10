@@ -1,0 +1,26 @@
+name: Experiment / Fault Model Proposal
+description: Propose a new fault injection model, hardware contention kernel, or ML sensitivity metric.
+title: "[PROPOSAL] "
+labels: ["enhancement", "architecture"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Numerical / Hardware Failure Mode
+      description: Specify the physical hardware anomaly, IEEE-754 mechanism, or ML numerical instability modeled.
+    validations:
+      required: true
+  - type: textarea
+    id: math_spec
+    attributes:
+      label: Mathematical & Determinism Specification
+      description: Define bit-level behavior, probability distribution, PRNG substream keying, and invariants.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Platform & Overhead Constraints
+      description: Target CPU/Host RAM behavior, thread-safety, and expected overhead bounds.
+    validations:
+      required: true

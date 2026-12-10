@@ -1,0 +1,66 @@
+name: Fuzz Nightly (LibFuzzer + ASan/UBSan)
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz_targets:
+    name: LibFuzzer (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [fuzz_plugin_validator, fuzz_trace_reader]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check Fuzz Readiness
+        id: check
+        run: |
+          ready="false"
+          if [ -s CMakeLists.txt ] && [ -s tests/fuzz/CMakeLists.txt ] && [ -s "tests/fuzz/${{ matrix.target }}.cpp" ]; then
+            ready="true"
+          fi
+          echo "ready=${ready}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Clang-18 & Ninja
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang-18
+
+      - name: Build Fuzz Target
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          cmake -S . -B build-fuzz -G Ninja \
+            -DCMAKE_C_COMPILER=clang-18 \
+            -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DKSHAR_ENABLE_FUZZING=ON \
+            -DKSHAR_ENABLE_ASAN=ON \
+            -DKSHAR_ENABLE_UBSAN=ON \
+            -DKSHAR_WERROR=ON
+          cmake --build build-fuzz --target "${{ matrix.target }}" --parallel
+
+      - name: Run LibFuzzer Bounded Session
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          mkdir -p "fuzz-artifacts/${{ matrix.target }}"
+          "./build-fuzz/tests/fuzz/${{ matrix.target }}" \
+            -max_total_time=120 \
+            -artifact_prefix="fuzz-artifacts/${{ matrix.target }}/"
+
+      - name: Upload Fuzz Artifacts on Failure
+        if: failure() && steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crash-${{ matrix.target }}
+          path: fuzz-artifacts/${{ matrix.target }}

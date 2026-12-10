@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a deterministic failure, crash outside sandbox, ABI mismatch, or numerical bug.
+title: "[BUG] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Provide exact build configuration, OS/architecture, and deterministic seed so the failure can be reproduced.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System & Architecture
+      options:
+        - Linux x86_64
+        - Linux arm64
+        - Windows x86_64 (MSVC)
+        - macOS arm64 (AppleClang)
+    validations:
+      required: true
+  - type: input
+    id: commit_sha
+    attributes:
+      label: Commit SHA / Version
+      placeholder: "e.g. main@324ea17 or 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Campaign / PRNG Seed
+      placeholder: "e.g. 0x9E3779B97F4A7C15"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Steps & Command
+      placeholder: "Exact CLI command, TOML profile, or C++/Python snippet."
+    validations:
+      required: true
+  - type: textarea
+    id: actual_vs_expected
+    attributes:
+      label: Observed vs Expected Behavior
+    validations:
+      required: true

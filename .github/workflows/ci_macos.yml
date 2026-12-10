@@ -1,0 +1,98 @@
+name: CI macOS (Apple Silicon ARM64)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-macos-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  preflight:
+    name: macOS Preflight
+    runs-on: macos-14
+    timeout-minutes: 5
+    outputs:
+      cpp_ready: ${{ steps.check.outputs.cpp_ready }}
+      python_ready: ${{ steps.check.outputs.python_ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Detect Populated Build Targets
+        id: check
+        run: |
+          cpp_ready="false"
+          python_ready="false"
+          if [ -s CMakeLists.txt ]; then cpp_ready="true"; fi
+          if [ -s pyproject.toml ]; then python_ready="true"; fi
+          echo "cpp_ready=${cpp_ready}" >> "$GITHUB_OUTPUT"
+          echo "python_ready=${python_ready}" >> "$GITHUB_OUTPUT"
+
+  cpp_arm64:
+    name: AppleClang ARM64 (${{ matrix.build_type }})
+    needs: preflight
+    if: needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: macos-14
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Ninja
+        run: brew install ninja
+
+      - name: Configure & Build C++20 (ARM64)
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE="${{ matrix.build_type }}" \
+            -DKSHAR_WERROR=ON \
+            -DKSHAR_BUILD_TESTS=ON \
+            -DKSHAR_BUILD_EXAMPLES=ON
+          cmake --build build --parallel
+
+      - name: Execute CTest Suite
+        run: |
+          ctest --test-dir build --output-on-failure --parallel
+
+  python_arm64:
+    name: Python ${{ matrix.python_version }} macOS ARM64
+    needs: preflight
+    if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: macos-14
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python_version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python_version }}
+
+      - name: Build & Test Python Package (ARM64)
+        run: |
+          brew install ninja
+          python -m pip install --upgrade pip
+          pip install scikit-build-core nanobind numpy pytest jsonschema
+          pip install --no-build-isolation -e .
+          pytest tests/python tests/integration -v --strict-markers

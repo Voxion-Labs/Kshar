@@ -1,0 +1,172 @@
+name: CI Linux (GCC/Clang + Sanitizers + Python)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-linux-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  preflight:
+    name: Linux Preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cpp_ready: ${{ steps.check.outputs.cpp_ready }}
+      python_ready: ${{ steps.check.outputs.python_ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Detect Populated Build Targets
+        id: check
+        run: |
+          cpp_ready="false"
+          python_ready="false"
+          if [ -s CMakeLists.txt ]; then cpp_ready="true"; fi
+          if [ -s pyproject.toml ]; then python_ready="true"; fi
+          echo "cpp_ready=${cpp_ready}" >> "$GITHUB_OUTPUT"
+          echo "python_ready=${python_ready}" >> "$GITHUB_OUTPUT"
+          echo "Linux preflight: cpp_ready=${cpp_ready}, python_ready=${python_ready}"
+
+  cpp_matrix:
+    name: C++20 (${{ matrix.compiler }} / ${{ matrix.build_type }})
+    needs: preflight
+    if: needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc-13, gcc-14, clang-17, clang-18]
+        build_type: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build python3-dev ${{ matrix.compiler }}
+          if [[ "${{ matrix.compiler }}" == gcc-* ]]; then
+            ver="${{ matrix.compiler }}"
+            sudo apt-get install -y "${ver/gcc/g++}"
+          fi
+
+      - name: Configure & Build (WERROR=ON)
+        run: |
+          comp="${{ matrix.compiler }}"
+          if [[ "$comp" == gcc-* ]]; then
+            CC="$comp"
+            CXX="${comp/gcc/g++}"
+          else
+            CC="$comp"
+            CXX="${comp/clang/clang++}"
+          fi
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_C_COMPILER="$CC" \
+            -DCMAKE_CXX_COMPILER="$CXX" \
+            -DCMAKE_BUILD_TYPE="${{ matrix.build_type }}" \
+            -DKSHAR_WERROR=ON \
+            -DKSHAR_BUILD_TESTS=ON \
+            -DKSHAR_BUILD_EXAMPLES=ON
+          cmake --build build --parallel
+
+      - name: Execute CTest Suite
+        run: |
+          ctest --test-dir build --output-on-failure --parallel
+
+  cpp_sanitizers:
+    name: C++20 Sanitizers (${{ matrix.sanitizer }})
+    needs: preflight
+    if: needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [asan_ubsan, tsan]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Clang-18 & Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang-18 python3-dev
+
+      - name: Configure & Build (${{ matrix.sanitizer }})
+        run: |
+          if [ "${{ matrix.sanitizer }}" = "asan_ubsan" ]; then
+            SAN_FLAGS="-DKSHAR_ENABLE_ASAN=ON -DKSHAR_ENABLE_UBSAN=ON"
+          else
+            SAN_FLAGS="-DKSHAR_ENABLE_TSAN=ON"
+          fi
+          cmake -S . -B build-san -G Ninja \
+            -DCMAKE_C_COMPILER=clang-18 \
+            -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DKSHAR_WERROR=ON \
+            -DKSHAR_BUILD_TESTS=ON \
+            $SAN_FLAGS
+          cmake --build build-san --parallel
+
+      - name: Run Sanitizer CTest Suite
+        env:
+          ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1:abort_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+          TSAN_OPTIONS: halt_on_error=1:second_deadlock_stack=1
+        run: |
+          ctest --test-dir build-san --output-on-failure --parallel
+
+  python_matrix:
+    name: Python ${{ matrix.python_version }} (nanobind + pytest)
+    needs: preflight
+    if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python_version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python_version }}
+
+      - name: Install Build & Test Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++-13
+          python -m pip install --upgrade pip
+          pip install scikit-build-core nanobind numpy pytest pytest-cov jsonschema
+
+      - name: Build & Install Kshar Package
+        env:
+          CXX: g++-13
+          CC: gcc-13
+        run: |
+          pip install --no-build-isolation -e .
+
+      - name: Run Pytest Suite
+        run: |
+          if [ -d tests/python ]; then
+            pytest tests/python tests/integration -v --strict-markers
+          fi

@@ -1,0 +1,17 @@
+# Voxion Labs Kshar Ownership & Protected Path Enforcement
+# Changes to any protected path require explicit review by @R-Jena.
+
+*                                   @R-Jena
+/LICENSE                            @R-Jena
+/NOTICE                             @R-Jena
+/SECURITY.md                        @R-Jena
+/Makefile                           @R-Jena
+/CMakeLists.txt                     @R-Jena
+/pyproject.toml                     @R-Jena
+/.github/                           @R-Jena
+/.github/workflows/                 @R-Jena
+/.github/voxion-bot.manifest.json   @R-Jena
+/.github/voxion-bot/                @R-Jena
+/core/include/kshar/                @R-Jena
+/schemas/                           @R-Jena
+/scripts/                           @R-Jena

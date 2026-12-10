@@ -1,0 +1,148 @@
+name: Release Packaging & Verification
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify_release_tag:
+    name: Verify Version, License & Tag Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      cpp_ready: ${{ steps.check.outputs.cpp_ready }}
+      python_ready: ${{ steps.check.outputs.python_ready }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify VERSION, LICENSE & Build Readiness
+        id: check
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(".")
+          policy = json.loads((root / ".github/voxion-bot/policy.json").read_text(encoding="utf-8"))
+          lic_sha = hashlib.sha256((root / "LICENSE").read_bytes()).hexdigest()
+          if lic_sha != policy["license"]["sha256"]:
+              raise SystemExit("FATAL: LICENSE checksum mismatch")
+
+          ver = (root / "VERSION").read_text(encoding="utf-8").strip() if (root / "VERSION").is_file() and (root / "VERSION").stat().st_size > 0 else "0.0.0-scaffold"
+          ref_name = os.environ.get("GITHUB_REF_NAME", "")
+          if ref_name.startswith("v") and ver != "0.0.0-scaffold" and ref_name != f"v{ver}":
+              raise SystemExit(f"FATAL: Tag {ref_name} does not match VERSION {ver}")
+
+          cpp_ready = (root / "CMakeLists.txt").is_file() and (root / "CMakeLists.txt").stat().st_size > 0
+          py_ready = (root / "pyproject.toml").is_file() and (root / "pyproject.toml").stat().st_size > 0
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"cpp_ready={'true' if cpp_ready else 'false'}\n")
+              fh.write(f"python_ready={'true' if py_ready else 'false'}\n")
+              fh.write(f"version={ver}\n")
+          PY
+
+  build_native_archives:
+    name: Build Native CLI (${{ matrix.os }})
+    needs: verify_release_tag
+    if: needs.verify_release_tag.outputs.cpp_ready == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            label: linux-x86_64
+          - os: macos-14
+            label: macos-arm64
+          - os: windows-2022
+            label: windows-x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure, Build & Install Native Artifacts
+        shell: bash
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DKSHAR_WERROR=ON -DKSHAR_BUILD_TESTS=ON
+          cmake --build build --config Release --parallel
+          ctest --test-dir build -C Release --output-on-failure --parallel
+          cmake --install build --config Release --prefix dist/kshar-${{ matrix.label }}
+          cp LICENSE dist/kshar-${{ matrix.label }}/LICENSE
+
+      - name: Upload Native Release Archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: kshar-native-${{ matrix.label }}
+          path: dist/kshar-${{ matrix.label }}
+
+  build_wheels:
+    name: Build Python Wheels (${{ matrix.os }})
+    needs: verify_release_tag
+    if: needs.verify_release_tag.outputs.cpp_ready == 'true' && needs.verify_release_tag.outputs.python_ready == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-14, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run cibuildwheel
+        env:
+          CIBW_BUILD: "cp311-* cp312-*"
+        run: |
+          pip install cibuildwheel
+          cibuildwheel --output-dir wheelhouse
+
+      - name: Upload Wheel Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kshar-wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+
+  publish_draft_release:
+    name: Create Signed Checksum Draft Release
+    needs: [verify_release_tag, build_native_archives, build_wheels]
+    if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'Voxion-Labs/Kshar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release_assets
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release_assets
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+
+      - name: Create Draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mapfile -t assets < <(find release_assets -type f | sort)
+          gh release create "${GITHUB_REF_NAME}" "${assets[@]}" \
+            --draft \
+            --title "Kshar ${GITHUB_REF_NAME}" \
+            --notes "Automated draft release for Kshar ${GITHUB_REF_NAME} (VL-MPL v2.1)."

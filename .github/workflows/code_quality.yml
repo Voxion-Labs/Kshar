@@ -1,0 +1,189 @@
+name: Code Quality, Security & Policy Gate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  policy_and_security_gate:
+    name: Security, License & Zero-JS Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      cpp_ready: ${{ steps.detect.outputs.cpp_ready }}
+      python_ready: ${{ steps.detect.outputs.python_ready }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce VL-MPL License, Zero-JS, Workflow Security & Fork-PR Guards
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          policy = json.loads((root / ".github/voxion-bot/policy.json").read_text(encoding="utf-8"))
+
+          # 1. Verify LICENSE SHA-256
+          lic = root / policy["license"]["path"]
+          actual_sha = hashlib.sha256(lic.read_bytes()).hexdigest()
+          expected_sha = policy["license"]["sha256"]
+          if actual_sha != expected_sha:
+              raise SystemExit(f"POLICY FAIL: LICENSE modified ({actual_sha} != {expected_sha})")
+
+          # 2. Enforce Zero-JS / Zero-TS / Zero-Node / Zero-Rust across tracked files
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          forb_ext = set(policy["forbidden_extensions"])
+          forb_names = set(policy["forbidden_filenames"])
+          forb_dirs = set(policy["forbidden_directories"])
+          for rel in tracked:
+              p = Path(rel)
+              if any(part in forb_dirs for part in p.parts):
+                  raise SystemExit(f"POLICY FAIL: Forbidden directory in {rel}")
+              if p.name in forb_names or p.suffix.lower() in forb_ext:
+                  raise SystemExit(f"POLICY FAIL: Forbidden language/dependency file {rel}")
+
+          # 3. Validate all non-empty JSON files
+          for rel in tracked:
+              if rel.endswith(".json"):
+                  fp = root / rel
+                  if fp.stat().st_size > 0:
+                      json.loads(fp.read_text(encoding="utf-8"))
+
+          # 4. Audit workflow YAML files for insecure triggers / excessive permissions / script tags
+          for wf in sorted((root / ".github/workflows").glob("*.yml")):
+              text = wf.read_text(encoding="utf-8")
+              if re.search(r"^\s*pull_request_target\s*:", text, re.MULTILINE):
+                  raise SystemExit(f"SECURITY FAIL: Forbidden pull_request_target in {wf.name}")
+              if re.search(r"permissions\s*:\s*write-all", text):
+                  raise SystemExit(f"SECURITY FAIL: Forbidden write-all permissions in {wf.name}")
+
+          # 5. Block fork PRs from modifying protected paths
+          if os.environ.get("EVENT_NAME") == "pull_request" and os.environ.get("IS_FORK") == "true":
+              base_ref = os.environ.get("BASE_REF", "main")
+              diff_files = subprocess.check_output(
+                  ["git", "diff", "--name-only", f"origin/{base_ref}...HEAD"],
+                  text=True,
+              ).splitlines()
+              protected = policy["protected_paths"]
+              for df in diff_files:
+                  for prot in protected:
+                      if df == prot or (prot.endswith("/") and df.startswith(prot)):
+                          raise SystemExit(
+                              f"FORK GUARD FAIL: External fork PR cannot modify protected path '{df}'"
+                          )
+
+          # 6. Check HTML templates for zero <script> tags if populated
+          for html in (root / "kshar").rglob("*.html"):
+              if html.stat().st_size > 0 and "<script" in html.read_text(encoding="utf-8").lower():
+                  raise SystemExit(f"POLICY FAIL: <script> tag found in {html}")
+
+          cpp_ready = (root / "CMakeLists.txt").is_file() and (root / "CMakeLists.txt").stat().st_size > 0
+          py_ready = (root / "pyproject.toml").is_file() and (root / "pyproject.toml").stat().st_size > 0
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"cpp_ready={'true' if cpp_ready else 'false'}\n")
+              fh.write(f"python_ready={'true' if py_ready else 'false'}\n")
+          print(f"Policy audit passed. cpp_ready={cpp_ready}, python_ready={py_ready}")
+          PY
+
+  cpp_quality:
+    name: C++20 Formatting & Clang-Tidy
+    needs: policy_and_security_gate
+    if: needs.policy_and_security_gate.outputs.cpp_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Clang Formatting/Tidy Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 clang-format-18 clang-tidy-18 cmake ninja-build python3-dev
+
+      - name: Check clang-format on populated C/C++ files
+        run: |
+          files=$(git ls-files '*.h' '*.hpp' '*.c' '*.cpp' | while read -r f; do [ -s "$f" ] && echo "$f"; done)
+          if [ -n "$files" ]; then
+            echo "$files" | xargs clang-format-18 --dry-run --Werror
+          fi
+
+      - name: Configure with compile_commands.json and run clang-tidy
+        run: |
+          cmake -S . -B build-tidy -G Ninja \
+            -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_C_COMPILER=clang-18 \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DKSHAR_WERROR=ON
+          files=$(git ls-files 'core/src/*.cpp' 'core/src/**/*.cpp' 'apps/**/*.cpp' | while read -r f; do [ -s "$f" ] && echo "$f"; done)
+          if [ -n "$files" ]; then
+            echo "$files" | xargs clang-tidy-18 -p build-tidy --warnings-as-errors='*'
+          fi
+
+  python_quality:
+    name: Python Ruff, Mypy Strict & Schema Check
+    needs: policy_and_security_gate
+    if: needs.policy_and_security_gate.outputs.python_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Lint & Typecheck Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff mypy jsonschema tomli
+
+      - name: Run Ruff Lint & Format Check
+        run: |
+          ruff check kshar tests examples scripts plugins
+          ruff format --check kshar tests examples scripts plugins
+
+      - name: Run Mypy Strict Type Check
+        run: |
+          if [ -s kshar/__init__.py ]; then
+            mypy --strict kshar
+          fi
+
+      - name: Run Repository Integrity Script
+        run: |
+          if [ -s scripts/check_all.py ]; then
+            python scripts/check_all.py
+          fi

@@ -1,0 +1,95 @@
+name: CI Windows (MSVC + Clang-CL + Python)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-windows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  preflight:
+    name: Windows Preflight
+    runs-on: windows-2022
+    timeout-minutes: 5
+    outputs:
+      cpp_ready: ${{ steps.check.outputs.cpp_ready }}
+      python_ready: ${{ steps.check.outputs.python_ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Detect Populated Build Targets
+        id: check
+        shell: pwsh
+        run: |
+          $cppReady = (Test-Path CMakeLists.txt) -and ((Get-Item CMakeLists.txt).Length -gt 0)
+          $pyReady = (Test-Path pyproject.toml) -and ((Get-Item pyproject.toml).Length -gt 0)
+          "cpp_ready=$($cppReady.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "python_ready=$($pyReady.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+  cpp_msvc:
+    name: MSVC C++20 (${{ matrix.build_type }})
+    needs: preflight
+    if: needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure & Build (MSVC /WX)
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
+            -DKSHAR_WERROR=ON `
+            -DKSHAR_BUILD_TESTS=ON `
+            -DKSHAR_BUILD_EXAMPLES=ON
+          cmake --build build --config ${{ matrix.build_type }} --parallel
+
+      - name: Execute CTest Suite
+        shell: pwsh
+        run: |
+          ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure --parallel
+
+  python_msvc:
+    name: Python ${{ matrix.python_version }} Windows x64
+    needs: preflight
+    if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        python_version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python_version }}
+
+      - name: Build & Test Python Package (MSVC)
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install scikit-build-core nanobind numpy pytest jsonschema
+          pip install --no-build-isolation -e .
+          pytest tests/python tests/integration -v --strict-markers

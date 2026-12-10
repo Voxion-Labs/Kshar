@@ -1,0 +1,21 @@
+{
+  "name": "voxion-bot",
+  "url": "https://github.com/Voxion-Labs/Kshar",
+  "description": "Least-privilege repository integrity, post-commit JSON ledger, and CI verification automation for Voxion Labs.",
+  "public": false,
+  "default_events": [
+    "push",
+    "check_suite",
+    "workflow_run"
+  ],
+  "default_permissions": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "read",
+    "metadata": "read",
+    "pull_requests": "read",
+    "statuses": "write"
+  },
+  "setup_on_update": false
+}
