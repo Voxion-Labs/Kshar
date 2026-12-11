@@ -1,0 +1,67 @@
+# Cross-platform Git line-ending and binary classification rules
+
+* text=auto eol=lf
+
+# Legal and repository governance
+LICENSE text eol=lf
+NOTICE text eol=lf
+VERSION text eol=lf
+Makefile text eol=lf
+
+# C / C++ / CMake
+*.c text eol=lf
+*.cc text eol=lf
+*.cpp text eol=lf
+*.cxx text eol=lf
+*.h text eol=lf
+*.hh text eol=lf
+*.hpp text eol=lf
+*.hxx text eol=lf
+*.inl text eol=lf
+*.hpp.in text eol=lf
+*.cmake text eol=lf
+*.cmake.in text eol=lf
+CMakeLists.txt text eol=lf
+CMakePresets.json text eol=lf
+
+# Python, schemas, configs, and static templates
+*.py text eol=lf
+*.pyi text eol=lf
+py.typed text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.sh text eol=lf
+Dockerfile* text eol=lf
+.clang-format text eol=lf
+.clang-tidy text eol=lf
+.editorconfig text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Windows-native scripts
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary formats and compiled artifacts
+*.ksharbin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.whl binary
+*.so binary
+*.dylib binary
+*.dll binary
+*.lib binary
+*.a binary
+*.onnx binary
+*.pt binary
+*.pth binary
