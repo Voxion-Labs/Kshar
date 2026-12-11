@@ -2,5 +2,59 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "entries": []
+  "entries": [
+    {
+      "commit_sha": "df0419f6bf360ae8673114933c12c5a5af3af366",
+      "parent_sha": "325c155cd5550b14d6a029a8693ad87db705930e",
+      "short_sha": "df0419f",
+      "ref": "refs/heads/main",
+      "actor": "R-Jena",
+      "recorded_utc": "2026-12-11T06:30:58Z",
+      "changed_files_count": 3,
+      "changed_files": [
+        ".github/voxion-bot/policy.json",
+        ".github/voxion-bot/repo_manifest.json",
+        ".github/workflows/voxion_bot.yml"
+      ],
+      "license_sha256": "966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307",
+      "metrics": {
+        "tracked_files": 234,
+        "populated_files": 28,
+        "placeholder_files": 206,
+        "completion_pct": 11.97,
+        "cpp_files_populated": 0,
+        "python_files_populated": 0,
+        "cpp_loc": 0,
+        "python_loc": 0,
+        "cpp_share_pct": 0.0,
+        "python_share_pct": 0.0
+      },
+      "build_readiness": {
+        "cpp_cmake": false,
+        "python_pkg": false,
+        "fuzz_ready": false,
+        "docs_ready": false
+      },
+      "critical_hashes": {
+        "LICENSE": "966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307",
+        "Makefile": "cdc598e6910c4ac63a578bf614298534446e5c6774f76ccb431a5d594b2e6f93",
+        "CMakeLists.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pyproject.toml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "VERSION": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+        ".github/CODEOWNERS": "dd354c711dddd2a759451f403accb84f4f1eb6c2872d63dc69aa7c3bb22a392e",
+        ".github/voxion-bot.manifest.json": "116e98fea525de3e02277b423e0dffbe340d610e3d69934ff7d58e552806d6b4",
+        ".github/voxion-bot/policy.json": "90207318831095b1e4f36a6cca8cd44b7ef9916f67f68e53533dd15b97550dba"
+      },
+      "workflow_hashes": {
+        ".github/workflows/ci_linux.yml": "3fc79d9f646a814d81653f5576056aee3bf2a5bbb2afeec1c24938b29f693886",
+        ".github/workflows/ci_macos.yml": "f5f9c00abd41dcd980e871c64dcb3beb1e762db2242c211b11450a7cadcce986",
+        ".github/workflows/ci_windows.yml": "6011bfa045357c82e0213ad007b2229dcf2b0b530dda0a2c4cc14c9dd4baaffc",
+        ".github/workflows/code_quality.yml": "771aa78360e17b7d6b6cbdc26b004b7766d83a0479a6c40ad70fd46c6fc5f382",
+        ".github/workflows/docs_deploy.yml": "075fda9b1dfba1bf599bafeadd3aa6f066fcccb15281eadee56272b98a62515b",
+        ".github/workflows/fuzz_nightly.yml": "b1cd627f99e3bed10aead384626bac98af80306d41d7ddc585bf9bfef89ec5ed",
+        ".github/workflows/release.yml": "e6526671f71f85f4fb328062f9c96d047e250604096ceda6e0f0e2f26b39aa99",
+        ".github/workflows/voxion_bot.yml": "713b1e14f5d35c9a14cde9bc656fe511e092afbb9be1af7dbba934514be453dc"
+      }
+    }
+  ]
 }

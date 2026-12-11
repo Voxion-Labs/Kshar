@@ -2,14 +2,279 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": null,
+  "source_commit": "df0419f6bf360ae8673114933c12c5a5af3af366",
   "totals": {
-    "tracked_files": 0,
-    "populated_files": 0,
-    "placeholder_files": 0,
+    "tracked_files": 234,
+    "populated_files": 28,
+    "placeholder_files": 206,
+    "completion_pct": 11.97,
+    "cpp_files_populated": 0,
+    "python_files_populated": 0,
     "cpp_loc": 0,
-    "python_loc": 0
+    "python_loc": 0,
+    "cpp_share_pct": 0.0,
+    "python_share_pct": 0.0
   },
-  "subsystems": {},
-  "files": []
+  "subsystems": {
+    ".devcontainer": {
+      "tracked": 2,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    ".github": {
+      "tracked": 19,
+      "populated": 19,
+      "bytes": 48551,
+      "loc": 1437
+    },
+    "_root": {
+      "tracked": 22,
+      "populated": 9,
+      "bytes": 19227,
+      "loc": 583
+    },
+    "apps": {
+      "tracked": 5,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "benchmarks": {
+      "tracked": 3,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "cmake": {
+      "tracked": 6,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "core": {
+      "tracked": 54,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "docker": {
+      "tracked": 3,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "docs": {
+      "tracked": 12,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "examples": {
+      "tracked": 7,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "kshar": {
+      "tracked": 53,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "packaging": {
+      "tracked": 4,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "plugins": {
+      "tracked": 8,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "profiles": {
+      "tracked": 5,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "schemas": {
+      "tracked": 4,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "scripts": {
+      "tracked": 4,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    },
+    "tests": {
+      "tracked": 23,
+      "populated": 0,
+      "bytes": 0,
+      "loc": 0
+    }
+  },
+  "files": [
+    {
+      "path": ".clang-format",
+      "bytes": 1180,
+      "lines": 51,
+      "sha256": "07c222c46b639d2f8c8ff8a8956ae2c0d7f976e892a381020da2721e71f2a7f5"
+    },
+    {
+      "path": ".clang-tidy",
+      "bytes": 1586,
+      "lines": 54,
+      "sha256": "4650e85d13b606b553312c7571f1cbc136e26e2c5bafdbafab7e873db0cba256"
+    },
+    {
+      "path": ".editorconfig",
+      "bytes": 778,
+      "lines": 48,
+      "sha256": "0132ab9b0ce6d9966ad9ad9921c8395e0a610004e3b2566d5c71105d8604bbf0"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 1243,
+      "lines": 67,
+      "sha256": "f082c5c14c48e4023dbc2f887083dbea0d3648eef4d0154619c3a29a51458c29"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "bytes": 744,
+      "lines": 17,
+      "sha256": "dd354c711dddd2a759451f403accb84f4f1eb6c2872d63dc69aa7c3bb22a392e"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "bytes": 1246,
+      "lines": 45,
+      "sha256": "37d9936545b9e9b69c348676f9ee76263ab993f68862e164412784f8c9942923"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "bytes": 310,
+      "lines": 5,
+      "sha256": "faa826f5492715c4cafb42c3d8b2245932fcddd4497ee3f80fee9578c0d3cb0e"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/experiment_proposal.yml",
+      "bytes": 950,
+      "lines": 26,
+      "sha256": "e8b0ce143a1428944236163436120dfdfbcf10278cfeea52baf14e5c97483600"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/plugin_submission.yml",
+      "bytes": 1032,
+      "lines": 36,
+      "sha256": "7e1cdbeab56e93fdf8d8ec34f8aac5d72691b5c943ff701349739239fb4e73e6"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "bytes": 1068,
+      "lines": 24,
+      "sha256": "407e8ee6870bfd9521d9e5bbeeb7e35e61d82affee31edf3fa2153f230855d6f"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "bytes": 437,
+      "lines": 20,
+      "sha256": "e906700fbada307925f3bae9cdad1bb675ccc7cacb0eb12cadd0e1b29c4602dc"
+    },
+    {
+      "path": ".github/voxion-bot.manifest.json",
+      "bytes": 533,
+      "lines": 21,
+      "sha256": "116e98fea525de3e02277b423e0dffbe340d610e3d69934ff7d58e552806d6b4"
+    },
+    {
+      "path": ".github/voxion-bot/policy.json",
+      "bytes": 1017,
+      "lines": 48,
+      "sha256": "90207318831095b1e4f36a6cca8cd44b7ef9916f67f68e53533dd15b97550dba"
+    },
+    {
+      "path": ".github/workflows/ci_linux.yml",
+      "bytes": 5262,
+      "lines": 172,
+      "sha256": "3fc79d9f646a814d81653f5576056aee3bf2a5bbb2afeec1c24938b29f693886"
+    },
+    {
+      "path": ".github/workflows/ci_macos.yml",
+      "bytes": 2731,
+      "lines": 98,
+      "sha256": "f5f9c00abd41dcd980e871c64dcb3beb1e762db2242c211b11450a7cadcce986"
+    },
+    {
+      "path": ".github/workflows/ci_windows.yml",
+      "bytes": 2834,
+      "lines": 95,
+      "sha256": "6011bfa045357c82e0213ad007b2229dcf2b0b530dda0a2c4cc14c9dd4baaffc"
+    },
+    {
+      "path": ".github/workflows/code_quality.yml",
+      "bytes": 7470,
+      "lines": 189,
+      "sha256": "771aa78360e17b7d6b6cbdc26b004b7766d83a0479a6c40ad70fd46c6fc5f382"
+    },
+    {
+      "path": ".github/workflows/docs_deploy.yml",
+      "bytes": 1401,
+      "lines": 53,
+      "sha256": "075fda9b1dfba1bf599bafeadd3aa6f066fcccb15281eadee56272b98a62515b"
+    },
+    {
+      "path": ".github/workflows/fuzz_nightly.yml",
+      "bytes": 2052,
+      "lines": 66,
+      "sha256": "b1cd627f99e3bed10aead384626bac98af80306d41d7ddc585bf9bfef89ec5ed"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "bytes": 5173,
+      "lines": 150,
+      "sha256": "e6526671f71f85f4fb328062f9c96d047e250604096ceda6e0f0e2f26b39aa99"
+    },
+    {
+      "path": ".github/workflows/voxion_bot.yml",
+      "bytes": 13895,
+      "lines": 351,
+      "sha256": "713b1e14f5d35c9a14cde9bc656fe511e092afbb9be1af7dbba934514be453dc"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 987,
+      "lines": 88,
+      "sha256": "1579fc5090e9b1a8b1370db5eb99ba6a2d092ede9b656688e51c898c9cada931"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "bytes": 2438,
+      "lines": 60,
+      "sha256": "efdc92e3a5343b9ce744cb2de9085b3b8079a755527662b3b88e37e3dc84920c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 4970,
+      "lines": 47,
+      "sha256": "966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 6039,
+      "lines": 167,
+      "sha256": "cdc598e6910c4ac63a578bf614298534446e5c6774f76ccb431a5d594b2e6f93"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "lines": 1,
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    }
+  ]
 }
