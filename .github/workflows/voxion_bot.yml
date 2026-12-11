@@ -13,16 +13,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  record_commit_ledger:
-    name: Record Post-Commit JSON Ledger
+  analyze_and_generate:
+    name: Compute Provenance & Integrity Ledger
     if: >-
       github.repository == 'Voxion-Labs/Kshar' &&
       github.actor != 'voxion-bot[bot]' &&
-      !contains(github.event.head_commit.message, '[skip ci]')
+      !contains(github.event.head_commit.message, '[skip ci]') &&
+      !startsWith(github.event.head_commit.message, 'chore(ledger):')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      short_sha: ${{ steps.ledger.outputs.short_sha }}
+      commit_msg_subject: ${{ steps.ledger.outputs.commit_msg_subject }}
+      commit_msg_body: ${{ steps.ledger.outputs.commit_msg_body }}
     steps:
       - name: Checkout repository (read-only token)
         uses: actions/checkout@v4
@@ -35,7 +40,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Enforce Policy & Generate Post-Commit JSON Ledger
+      - name: Enforce Policy & Build Provenance Ledger + Tree Manifest
         id: ledger
         run: |
           python - <<'PY'
@@ -43,13 +48,14 @@ jobs:
           import json
           import os
           import subprocess
+          from collections import defaultdict
           from datetime import datetime, timezone
           from pathlib import Path
 
           root = Path(".").resolve()
           policy = json.loads((root / ".github/voxion-bot/policy.json").read_text(encoding="utf-8"))
 
-          # 1. Verify LICENSE integrity ruthlessly
+          # 1. Verify LICENSE canonical LF SHA-256
           license_path = root / policy["license"]["path"]
           if not license_path.is_file():
               raise SystemExit("FATAL: LICENSE file missing")
@@ -62,33 +68,90 @@ jobs:
                   f"FATAL: LICENSE SHA-256 mismatch: expected {expected_lic_sha}, got {actual_lic_sha}"
               )
 
-          # 2. Scan repository for forbidden language/dependency artifacts
+          # 2. Enforce zero-JS / zero-TS / zero-Node / zero-Rust
           forbidden_ext = set(policy["forbidden_extensions"])
           forbidden_names = set(policy["forbidden_filenames"])
           forbidden_dirs = set(policy["forbidden_directories"])
+          tracked_files = sorted(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
+
           violations = []
-          tracked_files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
-
-          populated_count = 0
-          placeholder_count = 0
           for rel in tracked_files:
-              p = root / rel
-              if any(part in forbidden_dirs for part in Path(rel).parts):
+              p = Path(rel)
+              if any(part in forbidden_dirs for part in p.parts):
                   violations.append(f"forbidden directory: {rel}")
-              if Path(rel).name in forbidden_names:
+              if p.name in forbidden_names:
                   violations.append(f"forbidden filename: {rel}")
-              if Path(rel).suffix.lower() in forbidden_ext:
+              if p.suffix.lower() in forbidden_ext:
                   violations.append(f"forbidden extension: {rel}")
-              if p.is_file():
-                  if p.stat().st_size > 0:
-                      populated_count += 1
-                  else:
-                      placeholder_count += 1
-
           if violations:
               raise SystemExit("FATAL: Policy violation(s):\n" + "\n".join(violations))
 
-          # 3. Hash critical governance and build files
+          # 3. Compute exact repository metrics and SHA-256 manifest of populated files
+          cpp_exts = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inl"}
+          py_exts = {".py", ".pyi"}
+          ledger_self_files = {
+              ".github/voxion-bot/ledger.json",
+              ".github/voxion-bot/repo_manifest.json",
+          }
+
+          populated_count = 0
+          placeholder_count = 0
+          cpp_files = 0
+          py_files = 0
+          cpp_loc = 0
+          py_loc = 0
+          subsystems = defaultdict(lambda: {"tracked": 0, "populated": 0, "bytes": 0, "loc": 0})
+          manifest_files = []
+
+          for rel in tracked_files:
+              fp = root / rel
+              if not fp.is_file():
+                  continue
+              top = Path(rel).parts[0] if len(Path(rel).parts) > 1 else "_root"
+              subsystems[top]["tracked"] += 1
+              raw = fp.read_bytes()
+              size = len(raw)
+              if size == 0:
+                  placeholder_count += 1
+                  continue
+
+              populated_count += 1
+              subsystems[top]["populated"] += 1
+              subsystems[top]["bytes"] += size
+              ext = Path(rel).suffix.lower()
+              lines = raw.decode("utf-8", errors="replace").count("\n")
+              if raw and not raw.endswith(b"\n"):
+                  lines += 1
+              subsystems[top]["loc"] += lines
+
+              if ext in cpp_exts:
+                  cpp_files += 1
+                  cpp_loc += lines
+              elif ext in py_exts:
+                  py_files += 1
+                  py_loc += lines
+
+              if rel not in ledger_self_files:
+                  manifest_files.append(
+                      {
+                          "path": rel,
+                          "bytes": size,
+                          "lines": lines,
+                          "sha256": hashlib.sha256(raw).hexdigest(),
+                      }
+                  )
+
+          # 4. Collect changed files from HEAD commit
+          changed_files = [
+              line.strip()
+              for line in subprocess.check_output(
+                  ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
+                  text=True,
+              ).splitlines()
+              if line.strip()
+          ]
+          parent_sha = subprocess.check_output(["git", "rev-parse", "HEAD~1"], text=True).strip()
+
           critical_targets = [
               "LICENSE",
               "Makefile",
@@ -102,74 +165,139 @@ jobs:
           critical_hashes = {}
           for rel in critical_targets:
               p = root / rel
-              if p.is_file():
-                  critical_hashes[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
-              else:
-                  critical_hashes[rel] = None
+              critical_hashes[rel] = (
+                  hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+              )
 
-          workflow_hashes = {}
-          for wf in sorted((root / ".github/workflows").glob("*.yml")):
-              workflow_hashes[wf.relative_to(root).as_posix()] = hashlib.sha256(wf.read_bytes()).hexdigest()
+          workflow_hashes = {
+              wf.relative_to(root).as_posix(): hashlib.sha256(wf.read_bytes()).hexdigest()
+              for wf in sorted((root / ".github/workflows").glob("*.yml"))
+          }
+
+          def is_nonempty(rel: str) -> bool:
+              p = root / rel
+              return p.is_file() and p.stat().st_size > 0
 
           commit_sha = os.environ["GITHUB_SHA"]
-          short_sha = commit_sha[:12]
+          short_sha = commit_sha[:7]
+          total_loc_code = cpp_loc + py_loc
+          cpp_pct = round((cpp_loc / total_loc_code) * 100.0, 2) if total_loc_code else 0.0
+          py_pct = round((py_loc / total_loc_code) * 100.0, 2) if total_loc_code else 0.0
+          completion_pct = round((populated_count / len(tracked_files)) * 100.0, 2) if tracked_files else 0.0
+
           entry = {
               "commit_sha": commit_sha,
+              "parent_sha": parent_sha,
               "short_sha": short_sha,
               "ref": os.environ["GITHUB_REF"],
               "actor": os.environ["GITHUB_ACTOR"],
               "recorded_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "changed_files_count": len(changed_files),
+              "changed_files": changed_files[:50],
               "license_sha256": actual_lic_sha,
-              "tracked_file_count": len(tracked_files),
-              "populated_file_count": populated_count,
-              "placeholder_file_count": placeholder_count,
+              "metrics": {
+                  "tracked_files": len(tracked_files),
+                  "populated_files": populated_count,
+                  "placeholder_files": placeholder_count,
+                  "completion_pct": completion_pct,
+                  "cpp_files_populated": cpp_files,
+                  "python_files_populated": py_files,
+                  "cpp_loc": cpp_loc,
+                  "python_loc": py_loc,
+                  "cpp_share_pct": cpp_pct,
+                  "python_share_pct": py_pct,
+              },
               "build_readiness": {
-                  "cpp_cmake": (root / "CMakeLists.txt").stat().st_size > 0 if (root / "CMakeLists.txt").is_file() else False,
-                  "python_pkg": (root / "pyproject.toml").stat().st_size > 0 if (root / "pyproject.toml").is_file() else False,
+                  "cpp_cmake": is_nonempty("CMakeLists.txt"),
+                  "python_pkg": is_nonempty("pyproject.toml"),
+                  "fuzz_ready": is_nonempty("tests/fuzz/CMakeLists.txt"),
+                  "docs_ready": is_nonempty("docs/mkdocs.yml"),
               },
               "critical_hashes": critical_hashes,
               "workflow_hashes": workflow_hashes,
           }
 
           ledger_path = root / ".github/voxion-bot/ledger.json"
-          if ledger_path.is_file():
-              ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
-          else:
-              ledger = {
+          ledger = (
+              json.loads(ledger_path.read_text(encoding="utf-8"))
+              if ledger_path.is_file() and ledger_path.stat().st_size > 0
+              else {
                   "schema_version": "1.0.0",
                   "bot": "voxion-bot",
                   "repository": policy["repository"],
                   "entries": [],
               }
-
+          )
           entries = [e for e in ledger.get("entries", []) if e.get("commit_sha") != commit_sha]
           entries.append(entry)
           ledger["entries"] = entries[-500:]
           ledger_path.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
 
+          repo_manifest = {
+              "schema_version": "1.0.0",
+              "bot": "voxion-bot",
+              "repository": policy["repository"],
+              "source_commit": commit_sha,
+              "totals": entry["metrics"],
+              "subsystems": {k: subsystems[k] for k in sorted(subsystems)},
+              "files": manifest_files,
+          }
+          manifest_path = root / ".github/voxion-bot/repo_manifest.json"
+          manifest_path.write_text(json.dumps(repo_manifest, indent=2) + "\n", encoding="utf-8")
+
           snapshot_path = root / f"voxion-bot-ledger-{short_sha}.json"
           snapshot_path.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
+
+          subject = f"chore(ledger): record provenance for {short_sha}"
+          body = (
+              f"Changed: {len(changed_files)} file(s) | "
+              f"Populated: {populated_count}/{len(tracked_files)} ({completion_pct}%) | "
+              f"C++/Py LOC: {cpp_loc}/{py_loc}"
+          )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"short_sha={short_sha}\n")
-              fh.write(f"snapshot={snapshot_path.name}\n")
+              fh.write(f"commit_msg_subject={subject}\n")
+              fh.write(f"commit_msg_body={body}\n")
 
           summary = (
-              f"### voxion-bot Post-Commit Ledger (`{short_sha}`)\n"
-              f"- Tracked files: `{len(tracked_files)}` (populated: `{populated_count}`, placeholders: `{placeholder_count}`)\n"
-              f"- LICENSE SHA-256 verified: `{actual_lic_sha}`\n"
-              f"- C++ CMake ready: `{entry['build_readiness']['cpp_cmake']}` | Python ready: `{entry['build_readiness']['python_pkg']}`\n"
+              f"### voxion-bot Provenance Ledger (`{short_sha}`)\n"
+              f"- Changed files in commit: `{len(changed_files)}`\n"
+              f"- Populated: `{populated_count}/{len(tracked_files)}` (`{completion_pct}%`)\n"
+              f"- C++20 / Python LOC: `{cpp_loc}` / `{py_loc}` (`{cpp_pct}%` / `{py_pct}%`)\n"
+              f"- LICENSE LF SHA-256 verified: `{actual_lic_sha}`\n"
           )
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
               fh.write(summary)
           PY
 
-      - name: Upload Immutable Ledger Snapshot Artifact
+      - name: Upload Immutable Commit Snapshot
         uses: actions/upload-artifact@v4
         with:
           name: voxion-bot-ledger-${{ steps.ledger.outputs.short_sha }}
-          path: ${{ steps.ledger.outputs.snapshot }}
+          path: voxion-bot-ledger-${{ steps.ledger.outputs.short_sha }}.json
           retention-days: 90
 
+      - name: Upload Provenance Files for Main Publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxion-bot-provenance-${{ steps.ledger.outputs.short_sha }}
+          path: |
+            .github/voxion-bot/ledger.json
+            .github/voxion-bot/repo_manifest.json
+          retention-days: 7
+
+  publish_ledger:
+    name: Publish Provenance Commit to main
+    needs: analyze_and_generate
+    if: >-
+      github.repository == 'Voxion-Labs/Kshar' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
       - name: Mint Scoped voxion-bot App Token (if configured)
         id: app_token
         if: vars.VOXION_BOT_ENABLED == 'true'
@@ -180,19 +308,44 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: Kshar
 
-      - name: Commit Updated Ledger via voxion-bot
-        if: vars.VOXION_BOT_ENABLED == 'true' && steps.app_token.outputs.token != ''
+      - name: Checkout main for Scoped Ledger Update
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app_token.outputs.token != '' && steps.app_token.outputs.token || github.token }}
+
+      - name: Download Provenance Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: voxion-bot-provenance-${{ needs.analyze_and_generate.outputs.short_sha }}
+          path: .github/voxion-bot/
+
+      - name: Commit and Push Provenance Files
         env:
-          BOT_TOKEN: ${{ steps.app_token.outputs.token }}
+          MSG_SUBJECT: ${{ needs.analyze_and_generate.outputs.commit_msg_subject }}
+          MSG_BODY: ${{ needs.analyze_and_generate.outputs.commit_msg_body }}
+          USING_APP: ${{ steps.app_token.outputs.token != '' }}
         run: |
-          git config user.name "voxion-bot[bot]"
-          git config user.email "voxion-bot[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${BOT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add .github/voxion-bot/ledger.json
+          test -s .github/voxion-bot/ledger.json
+          test -s .github/voxion-bot/repo_manifest.json
+          if [ "$USING_APP" = "true" ]; then
+            git config user.name "voxion-bot[bot]"
+            git config user.email "voxion-bot[bot]@users.noreply.github.com"
+          else
+            git config user.name "voxion-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fi
+          git add .github/voxion-bot/ledger.json .github/voxion-bot/repo_manifest.json
           if git diff --cached --quiet; then
-            echo "Ledger unchanged."
+            echo "Provenance state unchanged."
             exit 0
           fi
-          git commit -m "chore(voxion-bot): record commit ledger for ${{ steps.ledger.outputs.short_sha }} [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m "${MSG_SUBJECT}" -m "${MSG_BODY}" -m "[skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

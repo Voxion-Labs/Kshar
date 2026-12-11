@@ -20,6 +20,8 @@
     ".github/CODEOWNERS",
     ".github/voxion-bot.manifest.json",
     ".github/voxion-bot/policy.json",
+    ".github/voxion-bot/ledger.json",
+    ".github/voxion-bot/repo_manifest.json",
     ".github/workflows/"
   ],
   "forbidden_extensions": [

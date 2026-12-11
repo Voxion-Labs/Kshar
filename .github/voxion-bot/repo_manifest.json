@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "bot": "voxion-bot",
+  "repository": "Voxion-Labs/Kshar",
+  "source_commit": null,
+  "totals": {
+    "tracked_files": 0,
+    "populated_files": 0,
+    "placeholder_files": 0,
+    "cpp_loc": 0,
+    "python_loc": 0
+  },
+  "subsystems": {},
+  "files": []
+}
