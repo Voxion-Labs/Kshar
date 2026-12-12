@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "05450b4ae3146602b4a356edf30578b4f6ef3300",
+  "source_commit": "9cfc1cd54973e2403399210465ca9ebba05090e4",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 37,
-    "placeholder_files": 197,
-    "completion_pct": 15.81,
+    "populated_files": 41,
+    "placeholder_files": 193,
+    "completion_pct": 17.52,
     "cpp_files_populated": 0,
-    "python_files_populated": 0,
+    "python_files_populated": 2,
     "cpp_loc": 0,
-    "python_loc": 0,
+    "python_loc": 305,
     "cpp_share_pct": 0.0,
-    "python_share_pct": 0.0
+    "python_share_pct": 100.0
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 64431,
-      "loc": 1899
+      "bytes": 67725,
+      "loc": 1970
     },
     "_root": {
       "tracked": 22,
@@ -108,9 +108,9 @@
     },
     "scripts": {
       "tracked": 4,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 4,
+      "bytes": 14944,
+      "loc": 462
     },
     "tests": {
       "tracked": 23,
@@ -329,6 +329,30 @@
       "bytes": 2415,
       "lines": 68,
       "sha256": "eb870f865f55f59aad6667e252c416924383e631275516f8c7327f1be10f80e1"
+    },
+    {
+      "path": "scripts/build_all.ps1",
+      "bytes": 2461,
+      "lines": 68,
+      "sha256": "06b5b84753b8f919e018280a5128efb6a036eb10702f6a707a2c7eef06c1f460"
+    },
+    {
+      "path": "scripts/build_all.sh",
+      "bytes": 2420,
+      "lines": 89,
+      "sha256": "1bfafc5aecac97993b03c73920c189c6e51010b53642cc4de875b09729abc3a3"
+    },
+    {
+      "path": "scripts/check_all.py",
+      "bytes": 6937,
+      "lines": 206,
+      "sha256": "a0bacd2a1f59880dd486216763a9321e051c1419fac2e747a8ebe0c154f9a680"
+    },
+    {
+      "path": "scripts/dev_setup.py",
+      "bytes": 3126,
+      "lines": 99,
+      "sha256": "136b5995f54ef093c6b475ff030a0f96c4484793cd081e0454a4f1045ddf830d"
     }
   ]
 }
