@@ -18,7 +18,7 @@ jobs:
       matrix:
         target: [fuzz_plugin_validator, fuzz_trace_reader]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -60,7 +60,7 @@ jobs:
 
       - name: Upload Fuzz Artifacts on Failure
         if: failure() && steps.check.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fuzz-crash-${{ matrix.target }}
           path: fuzz-artifacts/${{ matrix.target }}
