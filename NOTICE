@@ -1,0 +1,19 @@
+Kshar
+Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+
+This repository and its software architecture are governed by the
+Voxion Labs Master Proprietary License (VL-MPL), Version 2.1, November 2026.
+See the LICENSE file at the repository root for complete terms and restrictions.
+
+Third-Party Dependencies (Referenced / Dynamically Linked by User Environment)
+------------------------------------------------------------------------------
+Kshar does not redistribute third-party proprietary or open-source binaries in
+its source tree. When compiled or executed in a user environment, optional
+external packages remain governed by their respective upstream licenses:
+
+- nanobind (BSD-3-Clause)
+- scikit-build-core (Apache-2.0)
+- NumPy (BSD-3-Clause)
+- PyTorch (BSD-3-Clause, optional)
+- ONNX Runtime (MIT, optional)
+- pytest (MIT, development/testing)
