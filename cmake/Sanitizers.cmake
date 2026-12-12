@@ -1,0 +1,68 @@
+# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+
+include_guard(GLOBAL)
+
+if(KSHAR_ENABLE_ASAN AND KSHAR_ENABLE_TSAN)
+  message(FATAL_ERROR "KSHAR_ENABLE_ASAN and KSHAR_ENABLE_TSAN cannot be enabled simultaneously.")
+endif()
+
+function(kshar_apply_sanitizers target_name)
+  set(_san_compile "")
+  set(_san_link "")
+
+  if(KSHAR_COMPILER_MSVC OR KSHAR_COMPILER_CLANG_CL)
+    if(KSHAR_ENABLE_ASAN)
+      list(APPEND _san_compile /fsanitize=address)
+    endif()
+    if(KSHAR_ENABLE_UBSAN OR KSHAR_ENABLE_TSAN OR KSHAR_ENABLE_FUZZING)
+      message(FATAL_ERROR "UBSan, TSan, and LibFuzzer are not supported under MSVC toolchains.")
+    endif()
+  else()
+    if(KSHAR_ENABLE_ASAN)
+      list(APPEND _san_compile -fsanitize=address)
+      list(APPEND _san_link -fsanitize=address)
+    endif()
+    if(KSHAR_ENABLE_UBSAN)
+      list(APPEND _san_compile -fsanitize=undefined -fno-sanitize-recover=all)
+      list(APPEND _san_link -fsanitize=undefined -fno-sanitize-recover=all)
+    endif()
+    if(KSHAR_ENABLE_TSAN)
+      list(APPEND _san_compile -fsanitize=thread)
+      list(APPEND _san_link -fsanitize=thread)
+    endif()
+    if(KSHAR_ENABLE_FUZZING)
+      if(NOT KSHAR_COMPILER_CLANG)
+        message(FATAL_ERROR "KSHAR_ENABLE_FUZZING requires Clang with LibFuzzer support.")
+      endif()
+      list(APPEND _san_compile -fsanitize=fuzzer-no-link)
+      list(APPEND _san_link -fsanitize=fuzzer-no-link)
+    endif()
+    if(_san_compile)
+      list(APPEND _san_compile -fno-omit-frame-pointer -fno-optimize-sibling-calls)
+    endif()
+  endif()
+
+  if(_san_compile)
+    target_compile_options(${target_name} PRIVATE $<$<COMPILE_LANGUAGE:C,CXX>:${_san_compile}>)
+  endif()
+  if(_san_link)
+    target_link_options(${target_name} PRIVATE ${_san_link})
+  endif()
+endfunction()
+
+function(kshar_enable_lto target_name)
+  if(KSHAR_ENABLE_LTO
+     AND NOT KSHAR_ENABLE_ASAN
+     AND NOT KSHAR_ENABLE_UBSAN
+     AND NOT KSHAR_ENABLE_TSAN
+     AND NOT KSHAR_ENABLE_FUZZING)
+    include(CheckIPOSupported)
+    check_ipo_supported(RESULT _ipo_supported OUTPUT _ipo_error LANGUAGES CXX)
+    if(_ipo_supported)
+      set_property(TARGET ${target_name} PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+    else()
+      message(WARNING "LTO requested but not supported by toolchain: ${_ipo_error}")
+    endif()
+  endif()
+endfunction()
