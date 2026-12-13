@@ -1,0 +1,46 @@
+# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    git \
+    build-essential \
+    gcc-14 \
+    g++-14 \
+    cmake \
+    ninja-build \
+    pkg-config \
+    python3.12 \
+    python3.12-dev \
+    python3.12-venv \
+    python3-pip \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN python3.12 -m venv /opt/kshar-venv \
+  && /opt/kshar-venv/bin/pip install --no-cache-dir --upgrade pip \
+  && /opt/kshar-venv/bin/pip install --no-cache-dir \
+    scikit-build-core \
+    nanobind \
+    numpy \
+    pytest \
+    ruff \
+    mypy \
+    jsonschema
+
+ENV PATH="/opt/kshar-venv/bin:${PATH}" \
+    CC=/usr/bin/gcc-14 \
+    CXX=/usr/bin/g++-14
+
+WORKDIR /workspaces/Kshar
+COPY --chown=ubuntu:ubuntu . /workspaces/Kshar
+
+USER ubuntu
+
+CMD ["/bin/bash", "-lc", "python3 scripts/check_all.py && if [ -s CMakeLists.txt ]; then bash scripts/build_all.sh --build-dir /tmp/kshar-build-gcc; fi"]

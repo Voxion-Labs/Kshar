@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+
+services:
+  kshar-clang:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.linux-clang
+    image: kshar-sandbox-clang:0.1.0
+    network_mode: "none"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1024m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: "4.0"
+    mem_limit: "4g"
+    memswap_limit: "4g"
+    pids_limit: 256
+
+  kshar-gcc:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.linux-gcc
+    image: kshar-sandbox-gcc:0.1.0
+    network_mode: "none"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1024m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: "4.0"
+    mem_limit: "4g"
+    memswap_limit: "4g"
+    pids_limit: 256
