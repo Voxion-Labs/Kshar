@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "c7a0f9b275872fb660ba6ae0a484253a3cd4afdf",
+  "source_commit": "7203057fa0332af883cb5332726f371c8cfe82af",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 47,
-    "placeholder_files": 187,
-    "completion_pct": 20.09,
+    "populated_files": 52,
+    "placeholder_files": 182,
+    "completion_pct": 22.22,
     "cpp_files_populated": 0,
     "python_files_populated": 2,
     "cpp_loc": 0,
@@ -25,14 +25,14 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 74504,
-      "loc": 2119
+      "bytes": 77839,
+      "loc": 2190
     },
     "_root": {
       "tracked": 22,
-      "populated": 13,
-      "bytes": 23953,
-      "loc": 733
+      "populated": 14,
+      "bytes": 24336,
+      "loc": 742
     },
     "apps": {
       "tracked": 5,
@@ -84,9 +84,9 @@
     },
     "packaging": {
       "tracked": 4,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 4,
+      "bytes": 3941,
+      "loc": 111
     },
     "plugins": {
       "tracked": 8,
@@ -367,6 +367,30 @@
       "sha256": "77b8da557751d2a2a2503ac49cc6f1c15c660beeaf8e67c031f51bea133b43f2"
     },
     {
+      "path": "packaging/debian/control",
+      "bytes": 1048,
+      "lines": 30,
+      "sha256": "b95f6b226205b87a4248de3af99863100cfd89188551784948369cbd8ab9e1ad"
+    },
+    {
+      "path": "packaging/debian/rules",
+      "bytes": 519,
+      "lines": 19,
+      "sha256": "0e14c75d9f53e90c36aa5884c920ade7de6569c960e60f511f50cd49eee0cc47"
+    },
+    {
+      "path": "packaging/homebrew/kshar.rb",
+      "bytes": 1050,
+      "lines": 30,
+      "sha256": "8c16894161d6cb59e95abedfc2f5b98400f00eb38585125e2eb7428711dda530"
+    },
+    {
+      "path": "packaging/winget/kshar.yaml",
+      "bytes": 1324,
+      "lines": 32,
+      "sha256": "940828a1a6a2a4f5597fd28b36929026ce24272279602da0b9ea9ec7640fa760"
+    },
+    {
       "path": "scripts/build_all.ps1",
       "bytes": 2461,
       "lines": 68,
@@ -389,6 +413,12 @@
       "bytes": 3126,
       "lines": 99,
       "sha256": "136b5995f54ef093c6b475ff030a0f96c4484793cd081e0454a4f1045ddf830d"
+    },
+    {
+      "path": "vcpkg.json",
+      "bytes": 383,
+      "lines": 9,
+      "sha256": "941e6e8ecee4abecbf24d3e774bc92b72b3c469a170cb21876d9290b17ffeb15"
     }
   ]
 }
