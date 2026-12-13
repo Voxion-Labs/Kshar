@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
+
+PackageIdentifier: VoxionLabs.Kshar
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: Voxion Labs
+PublisherUrl: https://github.com/Voxion-Labs
+PackageName: Kshar
+PackageUrl: https://github.com/Voxion-Labs/Kshar
+License: Proprietary (VL-MPL v2.1)
+LicenseUrl: https://github.com/Voxion-Labs/Kshar/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+ShortDescription: ML numerical resilience, silent data corruption, and CPU/RAM hardware-stress experimentation lab.
+Tags:
+  - machine-learning
+  - fault-injection
+  - numerical-stability
+  - systems-benchmarking
+  - cpp20
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin\kshar-cli.exe
+        PortableCommandAlias: kshar-cli
+    InstallerUrl: https://github.com/Voxion-Labs/Kshar/releases/download/v0.1.0/kshar-native-windows-x86_64.zip
+    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+ManifestType: singleton
+ManifestVersion: 1.6.0

@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DKSHAR_WERROR=ON \
+		-DKSHAR_BUILD_TESTS=ON \
+		-DKSHAR_BUILD_PYTHON=OFF \
+		-DKSHAR_ENABLE_INSTALL=ON
+
+override_dh_auto_test:
+	dh_auto_test -- --output-on-failure

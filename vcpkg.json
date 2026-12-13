@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "kshar",
+  "version-semver": "0.1.0",
+  "description": "Cross-platform C++20/Python ML numerical resilience, silent data corruption, and hardware-stress experimentation lab.",
+  "homepage": "https://github.com/Voxion-Labs/Kshar",
+  "license": null,
+  "dependencies": []
+}

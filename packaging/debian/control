@@ -1,0 +1,30 @@
+Source: kshar
+Section: science
+Priority: optional
+Maintainer: Voxion Labs <rjena.dev@gmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake (>= 3.24),
+ ninja-build,
+ g++ (>= 12) | clang (>= 15),
+ pkg-config,
+ python3-dev (>= 3.11)
+Standards-Version: 4.6.2
+Homepage: https://github.com/Voxion-Labs/Kshar
+Rules-Requires-Root: no
+
+Package: kshar
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ML numerical resilience and hardware-stress experimentation engine
+ Kshar provides deterministic IEEE-754 fault injection, zero-copy strided
+ tensor mutation, CPU/host-RAM contention kernels, and lock-free binary
+ telemetry under the Voxion Labs Master Proprietary License (VL-MPL v2.1).
+
+Package: libkshar-dev
+Section: libdevel
+Architecture: any
+Depends: kshar (= ${binary:Version}), ${misc:Depends}
+Description: Development headers and CMake targets for Kshar C++20/C ABI
+ Installs public C++20 headers, stable C ABI header (kshar_c_api.h), native
+ plugin ABI header (plugin_abi.hpp), and CMake package configuration files.
