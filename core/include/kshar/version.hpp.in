@@ -1,0 +1,23 @@
+// Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+// Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+
+#pragma once
+
+#include <cstdint>
+#include <string_view>
+
+#define KSHAR_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define KSHAR_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define KSHAR_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define KSHAR_VERSION_STRING "@PROJECT_VERSION@"
+#define KSHAR_ABI_VERSION 1U
+
+namespace kshar {
+
+inline constexpr std::uint32_t kVersionMajor = @PROJECT_VERSION_MAJOR@U;
+inline constexpr std::uint32_t kVersionMinor = @PROJECT_VERSION_MINOR@U;
+inline constexpr std::uint32_t kVersionPatch = @PROJECT_VERSION_PATCH@U;
+inline constexpr std::uint32_t kAbiVersion = 1U;
+inline constexpr std::string_view kVersionString = "@PROJECT_VERSION@";
+
+} // namespace kshar
