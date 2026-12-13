@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "9cfc1cd54973e2403399210465ca9ebba05090e4",
+  "source_commit": "e9a55789a35b1afb737ec0fe8c32cdf17e9f439a",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 41,
-    "placeholder_files": 193,
-    "completion_pct": 17.52,
+    "populated_files": 44,
+    "placeholder_files": 190,
+    "completion_pct": 18.8,
     "cpp_files_populated": 0,
     "python_files_populated": 2,
     "cpp_loc": 0,
@@ -18,21 +18,21 @@
   "subsystems": {
     ".devcontainer": {
       "tracked": 2,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 2,
+      "bytes": 1907,
+      "loc": 82
     },
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 67725,
-      "loc": 1970
+      "bytes": 71216,
+      "loc": 2048
     },
     "_root": {
       "tracked": 22,
-      "populated": 12,
-      "bytes": 23478,
-      "loc": 685
+      "populated": 13,
+      "bytes": 23953,
+      "loc": 733
     },
     "apps": {
       "tracked": 5,
@@ -131,6 +131,24 @@
       "bytes": 1586,
       "lines": 54,
       "sha256": "4650e85d13b606b553312c7571f1cbc136e26e2c5bafdbafab7e873db0cba256"
+    },
+    {
+      "path": ".devcontainer/Dockerfile",
+      "bytes": 1108,
+      "lines": 49,
+      "sha256": "c7a87246061c8dd2c8f01e6eba10bc37213c6f5734abf6f29add1a8c91522c01"
+    },
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "bytes": 799,
+      "lines": 33,
+      "sha256": "4371a2ee725eb71cd3d9879b58ec0c23085167344313bfa673c4728a230d0eab"
+    },
+    {
+      "path": ".dockerignore",
+      "bytes": 475,
+      "lines": 48,
+      "sha256": "43936891999c1786b617ad417a74e647b2381d815c5fb79066f480789923aad7"
     },
     {
       "path": ".editorconfig",
