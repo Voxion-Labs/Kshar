@@ -1,0 +1,33 @@
+{
+  "name": "Kshar C++20 & Python ML Lab",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "ubuntu",
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--security-opt",
+    "seccomp=unconfined"
+  ],
+  "postCreateCommand": "python3 scripts/dev_setup.py",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cmake-tools",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "cmake.generator": "Ninja",
+        "python.defaultInterpreterPath": "/opt/kshar-venv/bin/python",
+        "clangd.arguments": [
+          "--compile-commands-dir=build",
+          "--header-insertion=never"
+        ]
+      }
+    }
+  }
+}
