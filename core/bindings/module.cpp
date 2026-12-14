@@ -70,8 +70,7 @@ NB_MODULE(_core, m) {
         .value("INT8", kshar::DType::Int8)
         .value("UINT8", kshar::DType::UInt8);
 
-    m.def("core_build_version", &kshar::core_build_version,
-          "Return compiled C++20 core version.");
+    m.def("core_build_version", &kshar::core_build_version, "Return compiled C++20 core version.");
     m.def("status_message", &kshar::status_message, "Return human-readable status message.");
 
 #ifdef KSHAR_HAS_BIND_HAL

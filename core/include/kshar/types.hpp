@@ -135,8 +135,7 @@ struct SeedKey {
     std::uint32_t worker_id = 0U;
     std::uint32_t op_id = 0U;
 
-    [[nodiscard]] friend constexpr auto
-    operator<=>(const SeedKey&, const SeedKey&) noexcept = default;
+    friend constexpr auto operator<=>(const SeedKey&, const SeedKey&) noexcept = default;
 };
 
 // Non-owning, zero-copy strided N-D host-memory tensor descriptor.
