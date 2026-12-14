@@ -129,14 +129,15 @@ jobs:
 
       - name: Install Clang Formatting/Tidy Toolchain
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
           sudo apt-get install -y clang-18 clang-format-18 clang-tidy-18 cmake ninja-build python3-dev
 
       - name: Check clang-format on populated C/C++ files
         run: |
-          files=$(git ls-files '*.h' '*.hpp' '*.c' '*.cpp' | while read -r f; do [ -s "$f" ] && echo "$f"; done)
-          if [ -n "$files" ]; then
-            echo "$files" | xargs clang-format-18 --dry-run --Werror
+          mapfile -t files < <(git ls-files '*.h' '*.hpp' '*.c' '*.cpp' | while IFS= read -r f; do if [ -s "$f" ]; then printf '%s\n' "$f"; fi; done)
+          if [ "${#files[@]}" -gt 0 ]; then
+            clang-format-18 --dry-run --Werror "${files[@]}"
           fi
 
       - name: Configure with compile_commands.json and run clang-tidy
@@ -146,9 +147,9 @@ jobs:
             -DCMAKE_C_COMPILER=clang-18 \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
             -DKSHAR_WERROR=ON
-          files=$(git ls-files 'core/src/*.cpp' 'core/src/**/*.cpp' 'apps/**/*.cpp' | while read -r f; do [ -s "$f" ] && echo "$f"; done)
-          if [ -n "$files" ]; then
-            echo "$files" | xargs clang-tidy-18 -p build-tidy --warnings-as-errors='*'
+          mapfile -t files < <(git ls-files 'core/src/*.cpp' 'apps/*.cpp' | while IFS= read -r f; do if [ -s "$f" ]; then printf '%s\n' "$f"; fi; done)
+          if [ "${#files[@]}" -gt 0 ]; then
+            clang-tidy-18 -p build-tidy --warnings-as-errors='*' "${files[@]}"
           fi
 
   python_quality:

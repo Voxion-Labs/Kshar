@@ -58,6 +58,7 @@ jobs:
 
       - name: Install Toolchain
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build python3-dev ${{ matrix.compiler }}
           if [[ "${{ matrix.compiler }}" == gcc-* ]]; then
@@ -105,6 +106,7 @@ jobs:
 
       - name: Install Clang-18 & Ninja
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build clang-18 python3-dev
 
@@ -153,6 +155,7 @@ jobs:
 
       - name: Install Build & Test Dependencies
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build g++-13
           python -m pip install --upgrade pip

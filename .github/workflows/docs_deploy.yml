@@ -33,6 +33,7 @@ jobs:
       - name: Set up Python & Build Strict Docs
         if: steps.check.outputs.ready == 'true'
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
           sudo apt-get install -y doxygen
           pip install mkdocs mkdocs-material

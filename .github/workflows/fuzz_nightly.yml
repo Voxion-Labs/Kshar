@@ -34,6 +34,7 @@ jobs:
       - name: Install Clang-18 & Ninja
         if: steps.check.outputs.ready == 'true'
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build clang-18
 
