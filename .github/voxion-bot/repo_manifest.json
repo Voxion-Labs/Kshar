@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "e11bbd1a2daa796db59d489e056ea3c9dcad1d54",
+  "source_commit": "ed508e1b9c51f86896d45ae6cb453b779051f3b9",
   "totals": {
     "tracked_files": 234,
     "populated_files": 62,
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 85092,
-      "loc": 2353
+      "bytes": 89577,
+      "loc": 2451
     },
     "_root": {
       "tracked": 22,
@@ -218,9 +218,9 @@
     },
     {
       "path": ".github/workflows/ci_linux.yml",
-      "bytes": 5262,
-      "lines": 172,
-      "sha256": "3fc79d9f646a814d81653f5576056aee3bf2a5bbb2afeec1c24938b29f693886"
+      "bytes": 5523,
+      "lines": 175,
+      "sha256": "ac6fbb42f2184afa68fd512ec2e7e427cc5af3a302e92922e85f08f67d1fe10c"
     },
     {
       "path": ".github/workflows/ci_macos.yml",
@@ -236,21 +236,21 @@
     },
     {
       "path": ".github/workflows/code_quality.yml",
-      "bytes": 7470,
-      "lines": 189,
-      "sha256": "771aa78360e17b7d6b6cbdc26b004b7766d83a0479a6c40ad70fd46c6fc5f382"
+      "bytes": 7610,
+      "lines": 190,
+      "sha256": "0dce1ef78187b3a5921bee86d0985c6ad3b2e77cae4606cc3c4a90c62fd23aee"
     },
     {
       "path": ".github/workflows/docs_deploy.yml",
-      "bytes": 1401,
-      "lines": 53,
-      "sha256": "075fda9b1dfba1bf599bafeadd3aa6f066fcccb15281eadee56272b98a62515b"
+      "bytes": 1488,
+      "lines": 54,
+      "sha256": "a6966ccaf0262300528cfafd6f832fa3bc6f59e868d1a38116210c368824e001"
     },
     {
       "path": ".github/workflows/fuzz_nightly.yml",
-      "bytes": 2052,
-      "lines": 66,
-      "sha256": "b1cd627f99e3bed10aead384626bac98af80306d41d7ddc585bf9bfef89ec5ed"
+      "bytes": 2139,
+      "lines": 67,
+      "sha256": "c41f28c2ddaf0e52e744255b80cd0b5479ddf25931e8a39a8293dd3c7daa9239"
     },
     {
       "path": ".github/workflows/release.yml",
