@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "a638d8fb335cb7948d7a7ca6ce6bc51e030ce1e3",
+  "source_commit": "e11bbd1a2daa796db59d489e056ea3c9dcad1d54",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 56,
-    "placeholder_files": 178,
-    "completion_pct": 23.93,
-    "cpp_files_populated": 2,
+    "populated_files": 62,
+    "placeholder_files": 172,
+    "completion_pct": 26.5,
+    "cpp_files_populated": 3,
     "python_files_populated": 2,
-    "cpp_loc": 268,
+    "cpp_loc": 360,
     "python_loc": 305,
-    "cpp_share_pct": 46.77,
-    "python_share_pct": 53.23
+    "cpp_share_pct": 54.14,
+    "python_share_pct": 45.86
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,14 +25,14 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 81545,
-      "loc": 2275
+      "bytes": 85092,
+      "loc": 2353
     },
     "_root": {
       "tracked": 22,
-      "populated": 14,
-      "bytes": 24336,
-      "loc": 742
+      "populated": 16,
+      "bytes": 30570,
+      "loc": 967
     },
     "apps": {
       "tracked": 5,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 4,
-      "bytes": 12277,
-      "loc": 414
+      "populated": 6,
+      "bytes": 17176,
+      "loc": 557
     },
     "docker": {
       "tracked": 3,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 2,
+      "bytes": 4225,
+      "loc": 107
     }
   },
   "files": [
@@ -277,6 +277,18 @@
       "sha256": "efdc92e3a5343b9ce744cb2de9085b3b8079a755527662b3b88e37e3dc84920c"
     },
     {
+      "path": "CMakeLists.txt",
+      "bytes": 2922,
+      "lines": 88,
+      "sha256": "6bb8e2a2989e7cd3b67d2ff4de3548557ed9762c8aa61c901826da83d9d0fe01"
+    },
+    {
+      "path": "CMakePresets.json",
+      "bytes": 3312,
+      "lines": 137,
+      "sha256": "620d67f85d73806245d2ab40c9007b16337cb8677e20a2b29b4dec0017342ea6"
+    },
+    {
       "path": "CODE_OF_CONDUCT.md",
       "bytes": 1188,
       "lines": 30,
@@ -353,6 +365,18 @@
       "bytes": 3772,
       "lines": 123,
       "sha256": "4e6f0a912387289f3771051b267b193838eba0d2eda47648b1f305a7b8ee083a"
+    },
+    {
+      "path": "core/bindings/CMakeLists.txt",
+      "bytes": 1541,
+      "lines": 51,
+      "sha256": "878eee3c72dc121576fc7e1b9f8ea9602c6cb183ad5405d7ac19722269974a1e"
+    },
+    {
+      "path": "core/bindings/module.cpp",
+      "bytes": 3358,
+      "lines": 92,
+      "sha256": "1b3b7658d9743adea1b8470b69d5243a69ae484c21ddef9bb1d9dd0e5a6a6de3"
     },
     {
       "path": "core/include/kshar/export.h",
@@ -437,6 +461,18 @@
       "bytes": 3126,
       "lines": 99,
       "sha256": "136b5995f54ef093c6b475ff030a0f96c4484793cd081e0454a4f1045ddf830d"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 309,
+      "lines": 10,
+      "sha256": "e66f3b72454ea949ed97c5f854f70814eb47b6d2ae5bcf0533f790d71756ec97"
+    },
+    {
+      "path": "tests/cpp/CMakeLists.txt",
+      "bytes": 3916,
+      "lines": 97,
+      "sha256": "1c8285cf21ec0dadc274386ed7a0e712cdfa2516e2e47375821281ed6624231a"
     },
     {
       "path": "vcpkg.json",
