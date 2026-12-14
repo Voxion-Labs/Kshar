@@ -32,9 +32,7 @@ PYTHON_MODULES = (
 
 def probe_environment() -> dict[str, object]:
     tool_status = {name: shutil.which(name) for name in TOOLS}
-    module_status = {
-        mod: (importlib.util.find_spec(mod) is not None) for mod in PYTHON_MODULES
-    }
+    module_status = {mod: (importlib.util.find_spec(mod) is not None) for mod in PYTHON_MODULES}
     return {
         "os": platform.system(),
         "machine": platform.machine(),

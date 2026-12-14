@@ -1,0 +1,114 @@
+# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
+# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
+
+[build-system]
+requires = ["scikit-build-core>=0.10", "nanobind>=2.2"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "kshar"
+version = "0.1.0"
+description = "Cross-platform ML numerical resilience, silent data corruption, and hardware-stress experimentation lab."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - Voxion Labs Master Proprietary License (VL-MPL) v2.1" }
+authors = [
+  { name = "Rudranarayan Jena", email = "rjena.dev@gmail.com" },
+]
+keywords = [
+  "machine-learning",
+  "silent-data-corruption",
+  "fault-injection",
+  "numerical-stability",
+  "hardware-stress",
+  "benchmarking",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: Other/Proprietary License",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: System :: Benchmark",
+]
+dependencies = [
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.2",
+  "onnxruntime>=1.17",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.8",
+  "mypy>=1.11",
+  "jsonschema>=4.22",
+]
+all = [
+  "kshar[ml,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/Voxion-Labs/Kshar"
+Repository = "https://github.com/Voxion-Labs/Kshar"
+Issues = "https://github.com/Voxion-Labs/Kshar/issues"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.24"
+build-dir = "build/{wheel_tag}"
+wheel.packages = ["kshar"]
+sdist.include = ["VERSION", "LICENSE", "NOTICE", "CMakeLists.txt", "cmake/", "core/", "kshar/"]
+
+[tool.scikit-build.cmake.define]
+KSHAR_WERROR = "ON"
+KSHAR_BUILD_PYTHON = "ON"
+KSHAR_BUILD_TESTS = "OFF"
+KSHAR_BUILD_CLI = "OFF"
+KSHAR_ENABLE_INSTALL = "OFF"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests/python", "tests/integration"]
+addopts = "-ra --strict-markers"
+markers = [
+  "slow: long-running hardware stress or Monte Carlo tests",
+  "integration: end-to-end multi-component tests",
+  "ml_optional: tests requiring optional torch or onnxruntime packages",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = [
+  "kshar._core",
+  "numpy",
+  "numpy.*",
+  "torch",
+  "torch.*",
+  "onnxruntime",
+  "onnxruntime.*",
+]
+ignore_missing_imports = true

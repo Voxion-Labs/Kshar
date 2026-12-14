@@ -130,9 +130,7 @@ def run_optional_tests(build_dir: Path) -> list[str]:
     errors: list[str] = []
     ctest_file = build_dir / "CTestTestfile.cmake"
     if ctest_file.is_file():
-        rc = subprocess.call(
-            ["ctest", "--test-dir", str(build_dir), "--output-on-failure"]
-        )
+        rc = subprocess.call(["ctest", "--test-dir", str(build_dir), "--output-on-failure"])
         if rc != 0:
             errors.append(f"ctest failed with exit code {rc}")
 
@@ -192,9 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     populated = sum(
-        1
-        for rel in tracked
-        if (ROOT / rel).is_file() and (ROOT / rel).stat().st_size > 0
+        1 for rel in tracked if (ROOT / rel).is_file() and (ROOT / rel).stat().st_size > 0
     )
     print(
         f"[ok] policy, syntax, and integrity verified ({populated}/{len(tracked)} files populated)"
