@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "8dcac22c96779f30ede7435190ddbfab47b9b432",
+  "source_commit": "f4e4b42c46dae97cdb952fb65c9335141775538a",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 62,
-    "placeholder_files": 172,
-    "completion_pct": 26.5,
+    "populated_files": 70,
+    "placeholder_files": 164,
+    "completion_pct": 29.91,
     "cpp_files_populated": 3,
-    "python_files_populated": 2,
+    "python_files_populated": 8,
     "cpp_loc": 358,
-    "python_loc": 305,
-    "cpp_share_pct": 54.0,
-    "python_share_pct": 46.0
+    "python_loc": 612,
+    "cpp_share_pct": 36.91,
+    "python_share_pct": 63.09
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,14 +25,14 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 92412,
-      "loc": 2505
+      "bytes": 95140,
+      "loc": 2557
     },
     "_root": {
       "tracked": 22,
-      "populated": 16,
-      "bytes": 30570,
-      "loc": 967
+      "populated": 17,
+      "bytes": 33505,
+      "loc": 1081
     },
     "apps": {
       "tracked": 5,
@@ -78,9 +78,9 @@
     },
     "kshar": {
       "tracked": 53,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 5,
+      "bytes": 7623,
+      "loc": 235
     },
     "packaging": {
       "tracked": 4,
@@ -109,14 +109,14 @@
     "scripts": {
       "tracked": 4,
       "populated": 4,
-      "bytes": 14944,
-      "loc": 462
+      "bytes": 14892,
+      "loc": 456
     },
     "tests": {
       "tracked": 23,
-      "populated": 2,
-      "bytes": 4225,
-      "loc": 107
+      "populated": 4,
+      "bytes": 6494,
+      "loc": 186
     }
   },
   "files": [
@@ -415,6 +415,36 @@
       "sha256": "77b8da557751d2a2a2503ac49cc6f1c15c660beeaf8e67c031f51bea133b43f2"
     },
     {
+      "path": "kshar/__init__.py",
+      "bytes": 2188,
+      "lines": 79,
+      "sha256": "dcc3f54bfe86e0a494080a41ca1da4d95cd28866ca7654c66f964bbf8744222d"
+    },
+    {
+      "path": "kshar/__main__.py",
+      "bytes": 1603,
+      "lines": 52,
+      "sha256": "5b6a30c8e286f94fe4aab58168046ee0d9fcfac4da08dfaf57e97281386fa2a1"
+    },
+    {
+      "path": "kshar/config.py",
+      "bytes": 2502,
+      "lines": 65,
+      "sha256": "2c3b86386266eb61a3ac332ad9d0a70e18642830d3fd5e797eae568234655a07"
+    },
+    {
+      "path": "kshar/exceptions.py",
+      "bytes": 1278,
+      "lines": 38,
+      "sha256": "a840cdc7bc227473abdefe4bcd82d9453cf595217dbaf8fc507e6f53934cb5b7"
+    },
+    {
+      "path": "kshar/py.typed",
+      "bytes": 52,
+      "lines": 1,
+      "sha256": "9931e13bc12c13579e6835e8dbe2e6c0e3f3c91f82b0f15573dfa8f6495f0a06"
+    },
+    {
       "path": "packaging/debian/control",
       "bytes": 1048,
       "lines": 30,
@@ -439,6 +469,12 @@
       "sha256": "940828a1a6a2a4f5597fd28b36929026ce24272279602da0b9ea9ec7640fa760"
     },
     {
+      "path": "pyproject.toml",
+      "bytes": 2935,
+      "lines": 114,
+      "sha256": "15dea34181d058dd2f6ab4cfb167196d25c6b1f05e4fe7d62f4b298c836212a6"
+    },
+    {
       "path": "scripts/build_all.ps1",
       "bytes": 2461,
       "lines": 68,
@@ -452,15 +488,15 @@
     },
     {
       "path": "scripts/check_all.py",
-      "bytes": 6937,
-      "lines": 206,
-      "sha256": "a0bacd2a1f59880dd486216763a9321e051c1419fac2e747a8ebe0c154f9a680"
+      "bytes": 6899,
+      "lines": 202,
+      "sha256": "bc85da676f2e28c6129517d9dd389fcc9750b2618fb7c0283752b8ceece24961"
     },
     {
       "path": "scripts/dev_setup.py",
-      "bytes": 3126,
-      "lines": 99,
-      "sha256": "136b5995f54ef093c6b475ff030a0f96c4484793cd081e0454a4f1045ddf830d"
+      "bytes": 3112,
+      "lines": 97,
+      "sha256": "f9c5dc2c80c62227407e066ec90474a3e6a268f53c3ccb4ffc34a2c19507374c"
     },
     {
       "path": "tests/CMakeLists.txt",
@@ -473,6 +509,18 @@
       "bytes": 3916,
       "lines": 97,
       "sha256": "1c8285cf21ec0dadc274386ed7a0e712cdfa2516e2e47375821281ed6624231a"
+    },
+    {
+      "path": "tests/python/conftest.py",
+      "bytes": 663,
+      "lines": 28,
+      "sha256": "2611555523ae4e4d3e7a7be2753d73ca5ecdc5278016f78f7645bd05b2855c6d"
+    },
+    {
+      "path": "tests/python/test_bindings_zerocopy.py",
+      "bytes": 1606,
+      "lines": 51,
+      "sha256": "cf4e4eb1eef968869b76fbbd0875d7ab808dc3e7b92b5f6a763dd295c6809334"
     },
     {
       "path": "vcpkg.json",
