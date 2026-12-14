@@ -44,6 +44,10 @@ set_target_properties(_core PROPERTIES
 kshar_apply_platform_definitions(_core)
 kshar_apply_strict_fp(_core)
 kshar_apply_warnings(_core)
+# CPython macros (_Py_CAST, Py_SIZE) and nanobind inline casters expand C-style casts.
+if(KSHAR_COMPILER_CLANG OR KSHAR_COMPILER_GCC)
+  target_compile_options(_core PRIVATE -Wno-old-style-cast)
+endif()
 kshar_apply_sanitizers(_core)
 
 if(SKBUILD)
