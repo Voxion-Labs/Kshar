@@ -100,15 +100,3 @@ python_version = "3.11"
 strict = true
 warn_unused_configs = true
 warn_unreachable = true
-
-[[tool.mypy.overrides]]
-module = [
-  "kshar._core",
-  "numpy",
-  "numpy.*",
-  "torch",
-  "torch.*",
-  "onnxruntime",
-  "onnxruntime.*",
-]
-ignore_missing_imports = true

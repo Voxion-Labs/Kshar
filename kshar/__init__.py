@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import importlib
 from types import ModuleType
 
 from kshar.config import KsharConfig
@@ -19,15 +20,12 @@ from kshar.exceptions import (
     KsharWatchdogError,
 )
 
-_CORE_MODULE: ModuleType | None
-_CORE_IMPORT_ERROR: ImportError | None
+_CORE_MODULE: ModuleType | None = None
+_CORE_IMPORT_ERROR: ImportError | None = None
 
 try:
-    from kshar import _core as _CORE_MODULE
-
-    _CORE_IMPORT_ERROR = None
+    _CORE_MODULE = importlib.import_module("kshar._core")
 except ImportError as exc:
-    _CORE_MODULE = None
     _CORE_IMPORT_ERROR = exc
 
 __version__: str = (
