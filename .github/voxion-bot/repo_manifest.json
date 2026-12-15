@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "058e47ae850507db525a9c4a25c3430eeb5d013f",
+  "source_commit": "de4b5eecfa676aa9443b6f42c59514a44807da99",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 70,
-    "placeholder_files": 164,
-    "completion_pct": 29.91,
-    "cpp_files_populated": 3,
+    "populated_files": 72,
+    "placeholder_files": 162,
+    "completion_pct": 30.77,
+    "cpp_files_populated": 5,
     "python_files_populated": 8,
-    "cpp_loc": 358,
+    "cpp_loc": 755,
     "python_loc": 610,
-    "cpp_share_pct": 36.98,
-    "python_share_pct": 63.02
+    "cpp_share_pct": 55.31,
+    "python_share_pct": 44.69
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 104956,
-      "loc": 2769
+      "bytes": 107652,
+      "loc": 2820
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 6,
-      "bytes": 17377,
-      "loc": 559
+      "populated": 8,
+      "bytes": 30600,
+      "loc": 956
     },
     "docker": {
       "tracked": 3,
@@ -385,6 +385,12 @@
       "sha256": "05d187a1fe47dc4259de321c26cc5d45eed3c601b9e2af19d24c784db8fbefe0"
     },
     {
+      "path": "core/include/kshar/hal.hpp",
+      "bytes": 3494,
+      "lines": 99,
+      "sha256": "08af74a937e448705ffd728cdde0a7a5a036a2e2b0c5d47fd6ab29503a601e5f"
+    },
+    {
       "path": "core/include/kshar/types.hpp",
       "bytes": 6531,
       "lines": 224,
@@ -395,6 +401,12 @@
       "bytes": 839,
       "lines": 23,
       "sha256": "597d42f38140c521bac03585fe750d9c4b775db5ef5a33115b81562545025da8"
+    },
+    {
+      "path": "core/src/hal/timer.cpp",
+      "bytes": 9729,
+      "lines": 298,
+      "sha256": "1d19d031d307d93091bc5deedc6a3b49798f3e1b329bfd72146f2230938dc2a8"
     },
     {
       "path": "docker/Dockerfile.linux-clang",
