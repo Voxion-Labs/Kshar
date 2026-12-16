@@ -113,8 +113,7 @@ namespace {
 #endif
 
 #if defined(__linux__)
-[[nodiscard]] bool read_sysfs_string(const std::filesystem::path& path,
-                                     std::string& out) noexcept {
+[[nodiscard]] bool read_sysfs_string(const std::filesystem::path& path, std::string& out) noexcept {
     try {
         std::ifstream ifs(path);
         if (!ifs.is_open()) {
@@ -238,8 +237,7 @@ void probe_linux_topology(TopologyInfo& info) noexcept {
         if (node_count > 0U) {
             info.numa_nodes = node_count;
         }
-    } catch (...) {
-    }
+    } catch (...) {}
 }
 #elif defined(_WIN32)
 void probe_windows_topology(TopologyInfo& info) noexcept {
@@ -312,8 +310,7 @@ void probe_windows_topology(TopologyInfo& info) noexcept {
         if (numa_count > 0U) {
             info.numa_nodes = numa_count;
         }
-    } catch (...) {
-    }
+    } catch (...) {}
 }
 #elif defined(__APPLE__)
 template <typename T>
@@ -384,8 +381,7 @@ TopologyInfo probe_topology() noexcept {
         if (info.physical_cores > info.logical_cores) {
             info.physical_cores = info.logical_cores;
         }
-    } catch (...) {
-    }
+    } catch (...) {}
     return info;
 }
 
