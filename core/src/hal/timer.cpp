@@ -7,21 +7,21 @@
 #include <atomic>
 #include <chrono>
 #include <cstdint>
-#include <thread>
+#include <ctime>
 
 #if defined(_WIN32)
 #include <intrin.h>
 #include <windows.h>
 #elif defined(__APPLE__)
 #include <mach/mach_time.h>
-#include <time.h>
-#elif defined(__linux__)
-#include <time.h>
 #endif
 
-#if (defined(__x86_64__) || defined(_M_X64)) && !defined(_MSC_VER)
+#if defined(__x86_64__) || defined(_M_X64)
+#include <thread>
+#if !defined(_MSC_VER)
 #include <cpuid.h>
 #include <x86intrin.h>
+#endif
 #endif
 
 namespace kshar::hal {
@@ -83,33 +83,6 @@ constexpr std::uint64_t kNsPerSec = 1'000'000'000ULL;
 #endif
 }
 
-[[nodiscard]] bool probe_x86_invariant_tsc() noexcept {
-#if defined(_MSC_VER) && defined(_M_X64)
-    std::array<int, 4> info{};
-    __cpuid(info.data(), static_cast<int>(0x80000000U));
-    if (static_cast<std::uint32_t>(info[0]) < 0x80000007U) {
-        return false;
-    }
-    __cpuid(info.data(), static_cast<int>(0x80000007U));
-    return (static_cast<std::uint32_t>(info[3]) & (1U << 8U)) != 0U;
-#elif defined(__x86_64__)
-    unsigned int eax = 0U;
-    unsigned int ebx = 0U;
-    unsigned int ecx = 0U;
-    unsigned int edx = 0U;
-    const unsigned int max_ext = __get_cpuid_max(0x80000000U, nullptr);
-    if (max_ext < 0x80000007U) {
-        return false;
-    }
-    if (__get_cpuid(0x80000007U, &eax, &ebx, &ecx, &edx) == 0) {
-        return false;
-    }
-    return (edx & (1U << 8U)) != 0U;
-#else
-    return false;
-#endif
-}
-
 [[nodiscard]] std::uint64_t read_raw_hw_ticks() noexcept {
 #if defined(_MSC_VER) && defined(_M_X64)
     return static_cast<std::uint64_t>(__rdtsc());
@@ -125,6 +98,32 @@ constexpr std::uint64_t kNsPerSec = 1'000'000'000ULL;
     return counter.QuadPart > 0 ? static_cast<std::uint64_t>(counter.QuadPart) : 0U;
 #else
     return os_monotonic_ns_raw();
+#endif
+}
+
+#if defined(__x86_64__) || defined(_M_X64)
+[[nodiscard]] bool probe_x86_invariant_tsc() noexcept {
+#if defined(_MSC_VER)
+    std::array<int, 4> info{};
+    __cpuid(info.data(), static_cast<int>(0x80000000U));
+    if (static_cast<std::uint32_t>(info[0]) < 0x80000007U) {
+        return false;
+    }
+    __cpuid(info.data(), static_cast<int>(0x80000007U));
+    return (static_cast<std::uint32_t>(info[3]) & (1U << 8U)) != 0U;
+#else
+    unsigned int eax = 0U;
+    unsigned int ebx = 0U;
+    unsigned int ecx = 0U;
+    unsigned int edx = 0U;
+    const unsigned int max_ext = __get_cpuid_max(0x80000000U, nullptr);
+    if (max_ext < 0x80000007U) {
+        return false;
+    }
+    if (__get_cpuid(0x80000007U, &eax, &ebx, &ecx, &edx) == 0) {
+        return false;
+    }
+    return (edx & (1U << 8U)) != 0U;
 #endif
 }
 
@@ -148,6 +147,7 @@ constexpr std::uint64_t kNsPerSec = 1'000'000'000ULL;
     return static_cast<std::uint64_t>(ratio * static_cast<double>(kNsPerSec));
 #endif
 }
+#endif
 
 [[nodiscard]] TimerCalibration compute_calibration() noexcept {
     TimerCalibration cal{};
