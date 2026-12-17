@@ -13,11 +13,13 @@
 #include <unistd.h>
 #elif defined(_WIN32)
 #include <windows.h>
-
-#include <psapi.h>
 #elif defined(__APPLE__)
 #include <mach/mach.h>
 #include <sys/sysctl.h>
+#endif
+
+#if defined(_WIN32)
+#include <psapi.h>
 #endif
 
 namespace kshar::hal {
@@ -151,11 +153,9 @@ double query_cpu_frequency_mhz() noexcept {
 #if defined(__linux__)
     try {
         std::string khz_str;
-        const std::filesystem::path cur_path{
-            "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq"};
-        const std::filesystem::path max_path{
-            "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq"};
-        if (read_single_line(cur_path, khz_str) || read_single_line(max_path, khz_str)) {
+        constexpr const char* kCurFreq = "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq";
+        constexpr const char* kMaxFreq = "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq";
+        if (read_single_line(kCurFreq, khz_str) || read_single_line(kMaxFreq, khz_str)) {
             double khz = 0.0;
             if (parse_double_strict(khz_str, khz) && khz > 0.0) {
                 return khz / 1000.0;
