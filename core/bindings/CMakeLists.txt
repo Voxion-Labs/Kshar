@@ -1,6 +1,3 @@
-# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
-# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
-
 set(_kshar_bind_sources "${CMAKE_CURRENT_SOURCE_DIR}/module.cpp")
 set(_kshar_bind_defs "")
 

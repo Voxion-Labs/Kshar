@@ -194,8 +194,8 @@ void* aligned_alloc_bytes(std::size_t alignment, std::size_t bytes) noexcept {
         return nullptr;
     }
     const std::size_t eff_align =
-        alignment < alignof(std::uintptr_t) ? alignof(std::uintptr_t) : alignment;
-    const std::size_t overhead = eff_align - 1U + sizeof(std::uintptr_t);
+        alignment < alignof(std::size_t) ? alignof(std::size_t) : alignment;
+    const std::size_t overhead = eff_align - 1U + sizeof(std::size_t);
     if (bytes > std::numeric_limits<std::size_t>::max() - overhead) {
         return nullptr;
     }
@@ -204,16 +204,16 @@ void* aligned_alloc_bytes(std::size_t alignment, std::size_t bytes) noexcept {
     if (raw == nullptr) {
         return nullptr;
     }
-    void* cursor = raw + sizeof(std::uintptr_t);
-    std::size_t space = total - sizeof(std::uintptr_t);
+    void* cursor = raw + sizeof(std::size_t);
+    std::size_t space = total - sizeof(std::size_t);
     void* aligned = std::align(eff_align, bytes, cursor, space);
     if (aligned == nullptr) {
         delete[] raw;
         return nullptr;
     }
-    void* header_slot = static_cast<std::byte*>(aligned) - sizeof(std::uintptr_t);
-    const auto raw_addr = reinterpret_cast<std::uintptr_t>(raw);
-    std::memcpy(header_slot, &raw_addr, sizeof(raw_addr));
+    const auto offset = static_cast<std::size_t>(static_cast<std::byte*>(aligned) - raw);
+    void* header_slot = static_cast<std::byte*>(aligned) - sizeof(std::size_t);
+    std::memcpy(header_slot, &offset, sizeof(offset));
     return aligned;
 }
 
@@ -221,10 +221,11 @@ void aligned_free_bytes(void* ptr) noexcept {
     if (ptr == nullptr) {
         return;
     }
-    std::uintptr_t raw_addr = 0U;
-    const void* header_slot = static_cast<const std::byte*>(ptr) - sizeof(std::uintptr_t);
-    std::memcpy(&raw_addr, header_slot, sizeof(raw_addr));
-    delete[] reinterpret_cast<std::byte*>(raw_addr);
+    std::size_t offset = 0U;
+    const void* header_slot = static_cast<const std::byte*>(ptr) - sizeof(std::size_t);
+    std::memcpy(&offset, header_slot, sizeof(offset));
+    auto* raw = static_cast<std::byte*>(ptr) - offset;
+    delete[] raw;
 }
 
 } // namespace kshar::hal

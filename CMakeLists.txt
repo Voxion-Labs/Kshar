@@ -1,6 +1,3 @@
-# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
-# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
-
 cmake_minimum_required(VERSION 3.24)
 
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" _kshar_raw_version)

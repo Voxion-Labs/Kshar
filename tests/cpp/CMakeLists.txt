@@ -1,6 +1,3 @@
-# Copyright (c) 2026 Voxion Labs & Rudranarayan Jena. All rights reserved.
-# Licensed under the Voxion Labs Master Proprietary License (VL-MPL) v2.1; see LICENSE.
-
 set(_kshar_gen_tests_dir "${CMAKE_CURRENT_BINARY_DIR}/generated")
 file(MAKE_DIRECTORY "${_kshar_gen_tests_dir}")
 
