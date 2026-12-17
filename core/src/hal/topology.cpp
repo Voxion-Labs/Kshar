@@ -237,7 +237,9 @@ void probe_linux_topology(TopologyInfo& info) noexcept {
         if (node_count > 0U) {
             info.numa_nodes = node_count;
         }
-    } catch (...) {}
+    } catch (...) {
+        info.logical_cores = std::max(info.logical_cores, std::uint32_t{1U});
+    }
 }
 #elif defined(_WIN32)
 void probe_windows_topology(TopologyInfo& info) noexcept {
@@ -310,7 +312,9 @@ void probe_windows_topology(TopologyInfo& info) noexcept {
         if (numa_count > 0U) {
             info.numa_nodes = numa_count;
         }
-    } catch (...) {}
+    } catch (...) {
+        info.logical_cores = std::max(info.logical_cores, std::uint32_t{1U});
+    }
 }
 #elif defined(__APPLE__)
 template <typename T>
@@ -381,7 +385,9 @@ TopologyInfo probe_topology() noexcept {
         if (info.physical_cores > info.logical_cores) {
             info.physical_cores = info.logical_cores;
         }
-    } catch (...) {}
+    } catch (...) {
+        info.logical_cores = std::max(info.logical_cores, std::uint32_t{1U});
+    }
     return info;
 }
 
