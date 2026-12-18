@@ -4,12 +4,12 @@
 #include "kshar/hal.hpp"
 #include "kshar/types.hpp"
 
+#include <cstddef>
+#include <cstdint>
 #include <nanobind/nanobind.h>
 #include <nanobind/stl/string.h>
 #include <nanobind/stl/vector.h>
-
-#include <cstddef>
-#include <cstdint>
+#include <new>
 #include <stdexcept>
 #include <vector>
 
@@ -19,9 +19,9 @@ namespace kshar::bindings {
 
 namespace {
 
-kshar::SeedKey make_seed_key(std::uint64_t campaign_seed, std::uint64_t run_id,
-                             std::uint32_t worker_id, std::uint32_t op_id) noexcept {
-    return kshar::SeedKey{campaign_seed, run_id, worker_id, op_id};
+void init_seed_key(kshar::SeedKey* self, std::uint64_t campaign_seed, std::uint64_t run_id,
+                   std::uint32_t worker_id, std::uint32_t op_id) noexcept {
+    new (self) kshar::SeedKey{campaign_seed, run_id, worker_id, op_id};
 }
 
 bool eq_uint128(const kshar::UInt128& a, const kshar::UInt128& b) noexcept {
@@ -135,7 +135,7 @@ void register_hal(nb::module_& module) {
         .def("__eq__", &eq_uint128, nb::is_operator());
 
     nb::class_<kshar::SeedKey>(module, "SeedKey")
-        .def(nb::new_(&make_seed_key), nb::arg("campaign_seed") = 0ULL, nb::arg("run_id") = 0ULL,
+        .def("__init__", &init_seed_key, nb::arg("campaign_seed") = 0ULL, nb::arg("run_id") = 0ULL,
              nb::arg("worker_id") = 0U, nb::arg("op_id") = 0U)
         .def_rw("campaign_seed", &kshar::SeedKey::campaign_seed)
         .def_rw("run_id", &kshar::SeedKey::run_id)

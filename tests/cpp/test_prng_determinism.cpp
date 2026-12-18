@@ -47,10 +47,8 @@ int test_substream_bijection() {
     const kshar::SeedKey k4{0x123456789ABCDEF0ULL, 7ULL, 2U, 6U};
 
     const std::array<kshar::UInt128, 5> keys = {
-        kshar::derive_substream_key(k0),
-        kshar::derive_substream_key(k1),
-        kshar::derive_substream_key(k2),
-        kshar::derive_substream_key(k3),
+        kshar::derive_substream_key(k0), kshar::derive_substream_key(k1),
+        kshar::derive_substream_key(k2), kshar::derive_substream_key(k3),
         kshar::derive_substream_key(k4),
     };
 
