@@ -180,8 +180,7 @@ void Watchdog::monitor_loop() {
             running_ = false;
             return;
         }
-        cv_.wait_for(lock, sleep_duration,
-                     [this]() { return stop_requested_ || should_abort(); });
+        cv_.wait_for(lock, sleep_duration, [this]() { return stop_requested_ || should_abort(); });
         if (stop_requested_ || should_abort()) {
             running_ = false;
             return;
