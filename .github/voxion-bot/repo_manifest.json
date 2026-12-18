@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "121429d874bdbf5c91319d6a792950298625c2e0",
+  "source_commit": "9aff9b3fbc7d5fc59ceb490d2f879681925e6610",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 80,
-    "placeholder_files": 154,
-    "completion_pct": 34.19,
-    "cpp_files_populated": 13,
+    "populated_files": 82,
+    "placeholder_files": 152,
+    "completion_pct": 35.04,
+    "cpp_files_populated": 15,
     "python_files_populated": 8,
-    "cpp_loc": 2238,
-    "python_loc": 610,
-    "cpp_share_pct": 78.58,
-    "python_share_pct": 21.42
+    "cpp_loc": 2652,
+    "python_loc": 669,
+    "cpp_share_pct": 79.86,
+    "python_share_pct": 20.14
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 131258,
-      "loc": 3292
+      "bytes": 134399,
+      "loc": 3357
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 15,
-      "bytes": 72964,
-      "loc": 2295
+      "populated": 16,
+      "bytes": 81368,
+      "loc": 2461
     },
     "docker": {
       "tracked": 3,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 5,
-      "bytes": 11226,
-      "loc": 318
+      "populated": 6,
+      "bytes": 22335,
+      "loc": 625
     }
   },
   "files": [
@@ -373,6 +373,12 @@
       "sha256": "650f1f2d7c136530b03f60ecab74daeec2d3920cb18f9f50f88ddcf6932837d7"
     },
     {
+      "path": "core/bindings/bind_hal.cpp",
+      "bytes": 8404,
+      "lines": 166,
+      "sha256": "73b635cd44b8b54a7a4ca318ff63d3087cbaf6d722e633e5c223afb5a1f350cc"
+    },
+    {
       "path": "core/bindings/module.cpp",
       "bytes": 3348,
       "lines": 91,
@@ -571,6 +577,12 @@
       "sha256": "da30b33aa7b73d965135670d40a1c8bac55b3e7f880172907d5c147db2666c2c"
     },
     {
+      "path": "tests/cpp/test_prng_determinism.cpp",
+      "bytes": 8892,
+      "lines": 248,
+      "sha256": "af962e9f1b4c0aa58d5c192a6a03d007f0672dfe94fe1632d7df4645894c2ddd"
+    },
+    {
       "path": "tests/python/conftest.py",
       "bytes": 663,
       "lines": 28,
@@ -578,9 +590,9 @@
     },
     {
       "path": "tests/python/test_bindings_zerocopy.py",
-      "bytes": 1606,
-      "lines": 51,
-      "sha256": "cf4e4eb1eef968869b76fbbd0875d7ab808dc3e7b92b5f6a763dd295c6809334"
+      "bytes": 3823,
+      "lines": 110,
+      "sha256": "6f0ef5828c8427f88fd26933ac026483b4f2b4bc56ce70ff3b64f6af7199a332"
     },
     {
       "path": "vcpkg.json",
