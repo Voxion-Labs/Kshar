@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <limits>
 #include <type_traits>
+#include <vector>
 
 namespace kshar {
 
@@ -214,11 +215,84 @@ struct DurationBounds {
     double max_temp_celsius = 0.0;
 };
 
+struct UInt128 {
+    std::uint64_t lo = 0U;
+    std::uint64_t hi = 0U;
+
+    friend constexpr auto operator<=>(const UInt128&, const UInt128&) noexcept = default;
+};
+
+class KSHAR_API SplitMix64 {
+public:
+    explicit SplitMix64(std::uint64_t seed_val) noexcept : state_(seed_val) {}
+
+    [[nodiscard]] std::uint64_t next_u64() noexcept;
+    [[nodiscard]] std::uint64_t state() const noexcept {
+        return state_;
+    }
+
+private:
+    std::uint64_t state_ = 0U;
+};
+
+[[nodiscard]] KSHAR_API UInt128 derive_substream_key(const SeedKey& key) noexcept;
+
+class KSHAR_API Pcg64 {
+public:
+    explicit Pcg64(std::uint64_t seed_val, std::uint64_t stream = 0xDA3E39CB94B95BDBULL) noexcept;
+    explicit Pcg64(const SeedKey& key) noexcept;
+
+    void seed(std::uint64_t seed_val, std::uint64_t stream = 0xDA3E39CB94B95BDBULL) noexcept;
+    void seed(const SeedKey& key) noexcept;
+
+    [[nodiscard]] std::uint64_t next_u64() noexcept;
+    void advance(std::uint64_t delta) noexcept;
+
+    [[nodiscard]] UInt128 state() const noexcept {
+        return state_;
+    }
+    [[nodiscard]] UInt128 increment() const noexcept {
+        return inc_;
+    }
+
+private:
+    UInt128 state_{};
+    UInt128 inc_{};
+};
+
+class KSHAR_API DeterministicRng {
+public:
+    explicit DeterministicRng(std::uint64_t seed_val) noexcept;
+    explicit DeterministicRng(const SeedKey& key) noexcept;
+
+    void reseed(std::uint64_t seed_val) noexcept;
+    void reseed(const SeedKey& key) noexcept;
+
+    [[nodiscard]] std::uint64_t next_u64() noexcept;
+    [[nodiscard]] std::uint32_t next_u32() noexcept;
+    [[nodiscard]] double next_unit_f64() noexcept;
+    [[nodiscard]] float next_unit_f32() noexcept;
+    [[nodiscard]] std::uint64_t uniform_index(std::uint64_t bound) noexcept;
+    [[nodiscard]] bool bernoulli(double probability) noexcept;
+    [[nodiscard]] double normal_f64() noexcept;
+    void advance(std::uint64_t delta) noexcept;
+
+    [[nodiscard]] StatusCode sample_unique_indices(std::uint64_t population, std::size_t count,
+                                                   std::vector<std::uint64_t>& out) noexcept;
+
+private:
+    Pcg64 engine_;
+    bool has_spare_ = false;
+    double spare_ = 0.0;
+};
+
 [[nodiscard]] KSHAR_API const char* core_build_version() noexcept;
 
 static_assert(kCacheLineBytes == KSHAR_CACHELINE_SIZE, "Cache line size mismatch");
 static_assert(sizeof(SeedKey) == 24U, "Unexpected SeedKey layout size");
+static_assert(sizeof(UInt128) == 16U, "Unexpected UInt128 layout size");
 static_assert(std::is_trivially_copyable_v<SeedKey>, "SeedKey must be trivially copyable");
+static_assert(std::is_trivially_copyable_v<UInt128>, "UInt128 must be trivially copyable");
 static_assert(std::is_trivially_copyable_v<TensorView>, "TensorView must be trivially copyable");
 
 } // namespace kshar
