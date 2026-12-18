@@ -117,7 +117,7 @@ using SandboxFn = StatusCode (*)(void* user_ctx);
 struct SandboxResult {
     StatusCode status = StatusCode::Ok;
     std::int32_t native_signal = 0;
-    std::uint32_t exception_code = 0U;
+    std::uint32_t seh_exception_code = 0U;
     bool fault_trapped = false;
 };
 

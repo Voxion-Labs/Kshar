@@ -103,7 +103,7 @@ void posix_fault_handler(int sig, siginfo_t* info, void* uctx) {
         }
     }
 
-    struct sigaction dfl{};
+    struct sigaction dfl {};
     dfl.sa_handler = SIG_DFL;
     static_cast<void>(sigemptyset(&dfl.sa_mask));
     static_cast<void>(sigaction(sig, &dfl, nullptr));
@@ -114,7 +114,7 @@ public:
     PosixSignalGuard() {
         std::lock_guard<std::mutex> lock(g_signal_mutex);
         if (g_active_sandboxes == 0U) {
-            struct sigaction sa{};
+            struct sigaction sa {};
             sa.sa_sigaction = &posix_fault_handler;
             static_cast<void>(sigemptyset(&sa.sa_mask));
             sa.sa_flags = SA_SIGINFO | SA_NODEFER;
@@ -190,7 +190,7 @@ SandboxResult execute_sandboxed(SandboxFn fn, void* user_ctx) {
     DWORD exc_code = 0UL;
     if (invoke_seh_trapped(fn, user_ctx, &call_status, &exc_code)) {
         result.status = StatusCode::SandboxFault;
-        result.exception_code = static_cast<std::uint32_t>(exc_code);
+        result.seh_exception_code = static_cast<std::uint32_t>(exc_code);
         result.fault_trapped = true;
     } else {
         result.status = call_status;
