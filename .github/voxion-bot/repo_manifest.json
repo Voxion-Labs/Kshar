@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "799ac0451e3864e9080366981b39a67c6f85f466",
+  "source_commit": "121429d874bdbf5c91319d6a792950298625c2e0",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 78,
-    "placeholder_files": 156,
-    "completion_pct": 33.33,
-    "cpp_files_populated": 11,
+    "populated_files": 80,
+    "placeholder_files": 154,
+    "completion_pct": 34.19,
+    "cpp_files_populated": 13,
     "python_files_populated": 8,
-    "cpp_loc": 1851,
+    "cpp_loc": 2238,
     "python_loc": 610,
-    "cpp_share_pct": 75.21,
-    "python_share_pct": 24.79
+    "cpp_share_pct": 78.58,
+    "python_share_pct": 21.42
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 128137,
-      "loc": 3228
+      "bytes": 131258,
+      "loc": 3292
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 13,
-      "bytes": 60674,
-      "loc": 1908
+      "populated": 15,
+      "bytes": 72964,
+      "loc": 2295
     },
     "docker": {
       "tracked": 3,
@@ -392,9 +392,9 @@
     },
     {
       "path": "core/include/kshar/types.hpp",
-      "bytes": 6531,
-      "lines": 224,
-      "sha256": "8d23972cc41d35210e2ab769fd2a15e59db2068c5ab1f3d88d7cb7fff96769e4"
+      "bytes": 8891,
+      "lines": 298,
+      "sha256": "222b70a2edc24356355be076e30a96862b232dd358d9ac58cae666508568c642"
     },
     {
       "path": "core/include/kshar/version.hpp.in",
@@ -403,10 +403,22 @@
       "sha256": "597d42f38140c521bac03585fe750d9c4b775db5ef5a33115b81562545025da8"
     },
     {
+      "path": "core/src/engine/prng.cpp",
+      "bytes": 7980,
+      "lines": 250,
+      "sha256": "818d39046b9684855ebd89f57f2e8e5263802d74bd066077abe354478dc680f8"
+    },
+    {
       "path": "core/src/hal/affinity_linux.cpp",
       "bytes": 1785,
       "lines": 70,
       "sha256": "a51087b39148827d8123f34ba2c4b4b0bef549ec051f91d5dceb896381fa658e"
+    },
+    {
+      "path": "core/src/hal/affinity_macos.cpp",
+      "bytes": 1950,
+      "lines": 63,
+      "sha256": "1e972f56a043cab445ca5bc21b181da7558923c01a815e6df2945719496ef02e"
     },
     {
       "path": "core/src/hal/affinity_windows.cpp",
