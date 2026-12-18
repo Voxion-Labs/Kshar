@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "92f85e319af75d6d6c938efe313ab8a6a7223dc0",
+  "source_commit": "6a4b79d7d5751f4361990d921579c5219718b365",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 82,
-    "placeholder_files": 152,
-    "completion_pct": 35.04,
-    "cpp_files_populated": 15,
+    "populated_files": 84,
+    "placeholder_files": 150,
+    "completion_pct": 35.9,
+    "cpp_files_populated": 17,
     "python_files_populated": 8,
-    "cpp_loc": 2650,
+    "cpp_loc": 3079,
     "python_loc": 669,
-    "cpp_share_pct": 79.84,
-    "python_share_pct": 20.16
+    "cpp_share_pct": 82.15,
+    "python_share_pct": 17.85
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 137564,
-      "loc": 3422
+      "bytes": 140307,
+      "loc": 3474
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 16,
-      "bytes": 81390,
-      "loc": 2461
+      "populated": 18,
+      "bytes": 95175,
+      "loc": 2890
     },
     "docker": {
       "tracked": 3,
@@ -409,10 +409,22 @@
       "sha256": "597d42f38140c521bac03585fe750d9c4b775db5ef5a33115b81562545025da8"
     },
     {
+      "path": "core/include/kshar/watchdog.hpp",
+      "bytes": 7045,
+      "lines": 209,
+      "sha256": "6259e4319e239c998f35db9fb611667e33327e7cc3d07557750e3ec229ad18ec"
+    },
+    {
       "path": "core/src/engine/prng.cpp",
       "bytes": 7980,
       "lines": 250,
       "sha256": "818d39046b9684855ebd89f57f2e8e5263802d74bd066077abe354478dc680f8"
+    },
+    {
+      "path": "core/src/engine/watchdog.cpp",
+      "bytes": 6740,
+      "lines": 220,
+      "sha256": "a601267885d3f7f4843d96b5ccae3c6bdce3b0b24c3a1e2f4009b167e7fc73d8"
     },
     {
       "path": "core/src/hal/affinity_linux.cpp",
