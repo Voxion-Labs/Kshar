@@ -33,8 +33,6 @@ void run_shard_entry(SchedulerConfig config, std::uint32_t worker_id, std::uint6
 DeterministicScheduler::DeterministicScheduler(SchedulerConfig config)
     : config_(config), resolved_workers_(resolve_worker_count(config.num_workers)) {}
 
-DeterministicScheduler::~DeterministicScheduler() = default;
-
 std::uint32_t DeterministicScheduler::worker_count() const noexcept {
     return resolved_workers_;
 }

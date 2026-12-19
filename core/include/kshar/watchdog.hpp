@@ -137,7 +137,7 @@ using ShardedTaskFn = StatusCode (*)(std::uint32_t worker_id, std::uint64_t item
 class KSHAR_API DeterministicScheduler {
 public:
     explicit DeterministicScheduler(SchedulerConfig config = SchedulerConfig{});
-    ~DeterministicScheduler();
+    ~DeterministicScheduler() = default;
 
     DeterministicScheduler(const DeterministicScheduler&) = delete;
     DeterministicScheduler& operator=(const DeterministicScheduler&) = delete;
