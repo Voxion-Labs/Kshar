@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "414ffc88658fcadea063b0b68b5fdc2613d9d7db",
+  "source_commit": "baa8360602d43f9e1c908d1f8d582c715d2133bb",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 88,
-    "placeholder_files": 146,
-    "completion_pct": 37.61,
-    "cpp_files_populated": 21,
+    "populated_files": 90,
+    "placeholder_files": 144,
+    "completion_pct": 38.46,
+    "cpp_files_populated": 23,
     "python_files_populated": 8,
-    "cpp_loc": 3820,
+    "cpp_loc": 4256,
     "python_loc": 669,
-    "cpp_share_pct": 85.1,
-    "python_share_pct": 14.9
+    "cpp_share_pct": 86.42,
+    "python_share_pct": 13.58
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 154700,
-      "loc": 3757
+      "bytes": 157809,
+      "loc": 3821
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 21,
-      "bytes": 108760,
-      "loc": 3337
+      "populated": 23,
+      "bytes": 124809,
+      "loc": 3773
     },
     "docker": {
       "tracked": 3,
@@ -391,6 +391,12 @@
       "sha256": "05d187a1fe47dc4259de321c26cc5d45eed3c601b9e2af19d24c784db8fbefe0"
     },
     {
+      "path": "core/include/kshar/fault.hpp",
+      "bytes": 7239,
+      "lines": 190,
+      "sha256": "f64c74a5911632a7c9650c130e097a6504db219e6db57bd7fe54b6f3aaa3ccd8"
+    },
+    {
       "path": "core/include/kshar/hal.hpp",
       "bytes": 3494,
       "lines": 99,
@@ -443,6 +449,12 @@
       "bytes": 6719,
       "lines": 219,
       "sha256": "f04d3cea84de74547496e56fa75d59fc2f15643f6e57bc2b4af3b0f40c26de9f"
+    },
+    {
+      "path": "core/src/fault/ieee754_injector.cpp",
+      "bytes": 8810,
+      "lines": 246,
+      "sha256": "9a5cdc9928405645c81dd3fc6107767be7b79449a428eca589bc6cb50ab19688"
     },
     {
       "path": "core/src/hal/affinity_linux.cpp",
