@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "906dd8681052ca986cd2a94e899ab9f363602dc4",
+  "source_commit": "55c640c5592d980e6b566bc5947e55f60ec9110f",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 92,
-    "placeholder_files": 142,
-    "completion_pct": 39.32,
-    "cpp_files_populated": 25,
+    "populated_files": 93,
+    "placeholder_files": 141,
+    "completion_pct": 39.74,
+    "cpp_files_populated": 26,
     "python_files_populated": 8,
-    "cpp_loc": 4832,
-    "python_loc": 669,
-    "cpp_share_pct": 87.84,
-    "python_share_pct": 12.16
+    "cpp_loc": 5173,
+    "python_loc": 750,
+    "cpp_share_pct": 87.34,
+    "python_share_pct": 12.66
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 160929,
-      "loc": 3885
+      "bytes": 164059,
+      "loc": 3949
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 24,
-      "bytes": 133535,
-      "loc": 4014
+      "populated": 25,
+      "bytes": 146019,
+      "loc": 4355
     },
     "docker": {
       "tracked": 3,
@@ -115,8 +115,8 @@
     "tests": {
       "tracked": 23,
       "populated": 8,
-      "bytes": 46306,
-      "loc": 1252
+      "bytes": 49498,
+      "loc": 1333
     }
   },
   "files": [
@@ -373,6 +373,12 @@
       "sha256": "650f1f2d7c136530b03f60ecab74daeec2d3920cb18f9f50f88ddcf6932837d7"
     },
     {
+      "path": "core/bindings/bind_fault.cpp",
+      "bytes": 12314,
+      "lines": 337,
+      "sha256": "5b2e2f9ee133f0a974a1b6a306ae9d4815c42fee1245e1bc19d9121d0c938cfc"
+    },
+    {
       "path": "core/bindings/bind_hal.cpp",
       "bytes": 8426,
       "lines": 166,
@@ -458,9 +464,9 @@
     },
     {
       "path": "core/src/fault/tensor_mutator.cpp",
-      "bytes": 8726,
-      "lines": 241,
-      "sha256": "fc4172ec63616a746adf7aceeafd03344f52c1027e5906690b84bb1b1a4b63ae"
+      "bytes": 8896,
+      "lines": 245,
+      "sha256": "07ebabfa2457243be01aee45db7b821a01465e6e807bc8b7c63658850dcaa8fa"
     },
     {
       "path": "core/src/hal/affinity_linux.cpp",
@@ -628,7 +634,7 @@
       "path": "tests/cpp/test_ieee754_injector.cpp",
       "bytes": 13011,
       "lines": 335,
-      "sha256": "c8078d539b89efb702f96aee708fb35b29de028372d55bc0f672ace98c3d2adf"
+      "sha256": "f06cea9c96f19f0a9692eaa9c344bf2bceaedfd485f282efd3f3d5a98cf09f54"
     },
     {
       "path": "tests/cpp/test_prng_determinism.cpp",
@@ -650,9 +656,9 @@
     },
     {
       "path": "tests/python/test_bindings_zerocopy.py",
-      "bytes": 3823,
-      "lines": 110,
-      "sha256": "6f0ef5828c8427f88fd26933ac026483b4f2b4bc56ce70ff3b64f6af7199a332"
+      "bytes": 7015,
+      "lines": 191,
+      "sha256": "76ec68f617be89d4840b8a75cb14e528f262d1d2db2c026ae6aced9cbc289a1a"
     },
     {
       "path": "vcpkg.json",
