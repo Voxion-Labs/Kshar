@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "76ce37ca52dbe1aec42a018bb9bbe9ba8f394b94",
+  "source_commit": "f85a3a3117f91ee285dd1ad49d89a578f023c366",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 95,
-    "placeholder_files": 139,
-    "completion_pct": 40.6,
-    "cpp_files_populated": 28,
+    "populated_files": 97,
+    "placeholder_files": 137,
+    "completion_pct": 41.45,
+    "cpp_files_populated": 30,
     "python_files_populated": 8,
-    "cpp_loc": 5447,
+    "cpp_loc": 6129,
     "python_loc": 750,
-    "cpp_share_pct": 87.9,
-    "python_share_pct": 12.1
+    "cpp_share_pct": 89.1,
+    "python_share_pct": 10.9
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 172156,
-      "loc": 4105
+      "bytes": 175413,
+      "loc": 4172
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 27,
-      "bytes": 155709,
-      "loc": 4628
+      "populated": 29,
+      "bytes": 183609,
+      "loc": 5310
     },
     "docker": {
       "tracked": 3,
@@ -469,10 +469,22 @@
       "sha256": "9a5cdc9928405645c81dd3fc6107767be7b79449a428eca589bc6cb50ab19688"
     },
     {
+      "path": "core/src/fault/precision_decay.cpp",
+      "bytes": 13410,
+      "lines": 330,
+      "sha256": "2ed73a7b3fab524e2c8efdfe231876a459a8890b13613c6f50ce219d8935980e"
+    },
+    {
       "path": "core/src/fault/stuck_bit_model.cpp",
       "bytes": 4847,
       "lines": 144,
       "sha256": "0aeb99671105797ab984570099117ccd2c85d87cf13dd98f7d671f87d7da71de"
+    },
+    {
+      "path": "core/src/fault/synthetic_anomalies.cpp",
+      "bytes": 14490,
+      "lines": 352,
+      "sha256": "7a3d9e484118bb30e2a690758347f26b9862ba5efe9b3ed45a95dc3542987d44"
     },
     {
       "path": "core/src/fault/tensor_mutator.cpp",
