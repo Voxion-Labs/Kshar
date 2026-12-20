@@ -16,8 +16,7 @@ namespace kshar::fault {
 
 namespace {
 
-[[nodiscard]] StatusCode validate_writable_view(const TensorView& view,
-                                              std::uint64_t& out_numel) noexcept {
+StatusCode validate_writable_view(const TensorView& view, std::uint64_t& out_numel) noexcept {
     out_numel = 0U;
     if (!view.is_valid()) {
         return StatusCode::InvalidArgument;
@@ -70,9 +69,9 @@ namespace {
     return base + byte_offset;
 }
 
-[[nodiscard]] StatusCode
-apply_bitflip_at_elem(void* element_ptr, std::uint64_t linear_index, DType dtype,
-                      DeterministicRng& rng, const void* spec_ctx, FaultReport& report) noexcept {
+StatusCode apply_bitflip_at_elem(void* element_ptr, std::uint64_t linear_index, DType dtype,
+                                 DeterministicRng& rng, const void* spec_ctx,
+                                 FaultReport& report) noexcept {
     static_cast<void>(linear_index);
     const auto* spec = static_cast<const BitFlipSpec*>(spec_ctx);
     if (!rng.bernoulli(spec->injection_rate)) {
@@ -89,6 +88,10 @@ apply_bitflip_at_elem(void* element_ptr, std::uint64_t linear_index, DType dtype
     report.nan_inf_induced += elem_report.nan_inf_induced;
     report.subnormals_induced += elem_report.subnormals_induced;
     return StatusCode::Ok;
+}
+
+[[nodiscard]] bool valid_injection_rate(double rate) noexcept {
+    return std::isfinite(rate) && rate >= 0.0 && rate <= 1.0;
 }
 
 } // namespace
@@ -152,10 +155,9 @@ StatusCode mutate_strided_tensor(const TensorView& view, ElementTransformFn fn,
                     break;
                 }
                 coords[dim] = 0;
-                const std::ptrdiff_t rewind =
-                    static_cast<std::ptrdiff_t>(view.shape[dim] - 1) *
-                    static_cast<std::ptrdiff_t>(view.byte_strides[dim]);
-                cursor -= rewind;
+                const auto span_count = static_cast<std::ptrdiff_t>(view.shape[dim] - 1);
+                const auto step_bytes = static_cast<std::ptrdiff_t>(view.byte_strides[dim]);
+                cursor -= (span_count * step_bytes);
             }
         }
     }
@@ -177,9 +179,7 @@ StatusCode inject_tensor_bitflips(const TensorView& view, const BitFlipSpec& spe
         return view_rc;
     }
 
-    if (spec.target_count == 0U &&
-        (!std::isfinite(spec.injection_rate) || spec.injection_rate < 0.0 ||
-         spec.injection_rate > 1.0)) {
+    if (spec.target_count == 0U && !valid_injection_rate(spec.injection_rate)) {
         out_report.status = StatusCode::InvalidArgument;
         return StatusCode::InvalidArgument;
     }
@@ -236,6 +236,10 @@ StatusCode inject_tensor_bitflips(const TensorView& view, const BitFlipSpec& spe
     out_report.elapsed_ns = (end_ns >= start_ns) ? (end_ns - start_ns) : 0U;
     out_report.status = inject_rc;
     return inject_rc;
+}
+
+[[nodiscard]] bool valid_injection_rate(double rate) noexcept {
+    return std::isfinite(rate) && rate >= 0.0 && rate <= 1.0;
 }
 
 } // namespace kshar::fault

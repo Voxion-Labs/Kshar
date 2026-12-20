@@ -27,8 +27,8 @@ int test_layouts_and_classifiers() {
     using kshar::fault::is_bits_subnormal;
 
     const std::array<DType, 6> fp_dtypes = {
-        DType::Float64, DType::Float32, DType::Float16,
-        DType::BFloat16, DType::Float8E4M3, DType::Float8E5M2,
+        DType::Float64, DType::Float32, DType::Float16, DType::BFloat16, DType::Float8E4M3,
+        DType::Float8E5M2,
     };
     for (const DType dt : fp_dtypes) {
         const auto layout = float_bit_layout(dt);

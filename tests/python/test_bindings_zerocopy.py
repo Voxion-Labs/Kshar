@@ -9,6 +9,7 @@ import subprocess
 import sys
 from types import ModuleType
 
+import numpy as np
 import pytest
 
 import kshar
@@ -108,3 +109,83 @@ def test_deterministic_rng_and_substream_bindings(core_module: ModuleType) -> No
 
     with pytest.raises(ValueError):
         r_a.sample_unique_indices(4, 5)
+
+
+def test_zero_copy_numpy_bitflip_mutation(core_module: ModuleType) -> None:
+    arr = np.arange(1, 17, dtype=np.float32).reshape(4, 4)
+    ptr_before = arr.ctypes.data
+    expected = -arr.copy()
+
+    spec = core_module.BitFlipSpec(
+        region=core_module.BitRegion.SIGN,
+        injection_rate=1.0,
+    )
+    rng = core_module.DeterministicRng(2026)
+    report = core_module.inject_tensor_bitflips(arr, spec, rng)
+
+    assert report.status == core_module.StatusCode.OK
+    assert report.total_elements == 16
+    assert report.elements_mutated == 16
+    assert report.bits_flipped == 16
+    assert arr.ctypes.data == ptr_before
+    np.testing.assert_array_equal(arr, expected)
+
+
+def test_zero_copy_strided_negative_and_readonly_numpy(core_module: ModuleType) -> None:
+    backing = np.arange(1, 25, dtype=np.float32)
+    strided_view = backing[::2].reshape(3, 4)
+    spec = core_module.BitFlipSpec(
+        region=core_module.BitRegion.SIGN,
+        injection_rate=1.0,
+    )
+
+    rng = core_module.DeterministicRng(77)
+    rep_strided = core_module.inject_tensor_bitflips(strided_view, spec, rng)
+    assert rep_strided.status == core_module.StatusCode.OK
+    assert rep_strided.total_elements == 12
+    assert rep_strided.elements_mutated == 12
+    assert np.all(backing[::2] < 0.0)
+    assert np.all(backing[1::2] > 0.0)
+
+    neg_view = backing[11:0:-2]
+    rep_neg = core_module.inject_tensor_bitflips(neg_view, spec, rng)
+    assert rep_neg.status == core_module.StatusCode.OK
+    assert rep_neg.elements_mutated == 6
+    assert np.all(backing[1:12:2] < 0.0)
+    assert np.all(backing[13::2] > 0.0)
+
+    readonly_arr = np.ones((2, 2), dtype=np.float64)
+    readonly_arr.setflags(write=False)
+    rep_ro = core_module.inject_tensor_bitflips(readonly_arr, spec, rng)
+    assert rep_ro.status == core_module.StatusCode.READ_ONLY_BUFFER
+    np.testing.assert_array_equal(readonly_arr, np.ones((2, 2), dtype=np.float64))
+
+
+def test_kshot_determinism_and_bit_classifiers(core_module: ModuleType) -> None:
+    a = np.linspace(1.0, 32.0, 32, dtype=np.float64)
+    b = a.copy()
+
+    spec = core_module.BitFlipSpec(
+        region=core_module.BitRegion.MANTISSA,
+        bits_per_element=2,
+        target_count=7,
+    )
+    rep_a = core_module.inject_tensor_bitflips(a, spec, core_module.DeterministicRng(999))
+    rep_b = core_module.inject_tensor_bitflips(b, spec, core_module.DeterministicRng(999))
+
+    assert rep_a.status == core_module.StatusCode.OK
+    assert rep_a.elements_mutated == 7
+    assert rep_a.bits_flipped == 14
+    assert rep_b.elements_mutated == 7
+    np.testing.assert_array_equal(a.view(np.uint64), b.view(np.uint64))
+
+    assert core_module.is_bits_nan_or_inf(0x7F800000, core_module.DType.FLOAT32)
+    assert not core_module.is_bits_nan_or_inf(0x7E, core_module.DType.FLOAT8_E4M3)
+    assert core_module.is_bits_nan_or_inf(0x7F, core_module.DType.FLOAT8_E4M3)
+    assert core_module.is_bits_subnormal(0x00000001, core_module.DType.FLOAT32)
+
+    mask = core_module.resolve_bit_mask(
+        core_module.DType.FLOAT32, spec, core_module.DeterministicRng(1)
+    )
+    assert int(mask).bit_count() == 2
+    assert (int(mask) & ~((1 << 23) - 1)) == 0
