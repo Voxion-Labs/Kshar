@@ -96,6 +96,15 @@ StatusCode apply_bitflip_at_elem(void* element_ptr, std::uint64_t linear_index, 
 
 } // namespace
 
+StatusCode validate_writable_tensor(const TensorView& view, std::uint64_t& out_numel) noexcept {
+    return validate_writable_view(view, out_numel);
+}
+
+void* tensor_element_ptr(const TensorView& view, std::uint64_t linear_index) noexcept {
+    const std::size_t elem_bytes = dtype_size_bytes(view.dtype);
+    return linear_index_to_ptr(view, linear_index, elem_bytes, view.is_c_contiguous());
+}
+
 StatusCode mutate_strided_tensor(const TensorView& view, ElementTransformFn fn,
                                  const void* spec_ctx, DeterministicRng& rng,
                                  FaultReport& out_report) {

@@ -46,6 +46,16 @@ struct FloatBitLayout {
     return FloatBitLayout{};
 }
 
+[[nodiscard]] constexpr std::uint64_t dtype_bitmask(std::uint8_t width_bits) noexcept {
+    if (width_bits >= 64U) {
+        return ~0ULL;
+    }
+    if (width_bits == 0U) {
+        return 0ULL;
+    }
+    return (1ULL << width_bits) - 1ULL;
+}
+
 enum class BitRegion : std::uint8_t {
     Any = 0,
     Sign = 1,
@@ -150,6 +160,12 @@ inject_bitflip_scalar(void* element_ptr, DType dtype, const BitFlipSpec& spec,
 using ElementTransformFn = StatusCode (*)(void* element_ptr, std::uint64_t linear_index,
                                           DType dtype, DeterministicRng& rng, const void* spec_ctx,
                                           FaultReport& report) noexcept;
+
+[[nodiscard]] KSHAR_API StatusCode validate_writable_tensor(const TensorView& view,
+                                                            std::uint64_t& out_numel) noexcept;
+
+[[nodiscard]] KSHAR_API void* tensor_element_ptr(const TensorView& view,
+                                                 std::uint64_t linear_index) noexcept;
 
 [[nodiscard]] KSHAR_API StatusCode mutate_strided_tensor(const TensorView& view,
                                                          ElementTransformFn fn,

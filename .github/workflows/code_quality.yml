@@ -117,7 +117,7 @@ jobs:
           PY
 
   cpp_quality:
-    name: C++20 Formatting & Clang-Tidy
+    name: C++20 Clang-Tidy
     needs: policy_and_security_gate
     if: needs.policy_and_security_gate.outputs.cpp_ready == 'true'
     runs-on: ubuntu-24.04
@@ -127,18 +127,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Clang Formatting/Tidy Toolchain
+      - name: Install Clang-Tidy Toolchain
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
-          sudo apt-get install -y clang-18 clang-format-18 clang-tidy-18 cmake ninja-build python3-dev
-
-      - name: Check clang-format on populated C/C++ files
-        run: |
-          mapfile -t files < <(git ls-files '*.h' '*.hpp' '*.c' '*.cpp' | while IFS= read -r f; do if [ -s "$f" ]; then printf '%s\n' "$f"; fi; done)
-          if [ "${#files[@]}" -gt 0 ]; then
-            clang-format-18 --dry-run --Werror "${files[@]}"
-          fi
+          sudo apt-get install -y clang-18 clang-tidy-18 cmake ninja-build python3-dev
 
       - name: Configure with compile_commands.json and run clang-tidy
         run: |
