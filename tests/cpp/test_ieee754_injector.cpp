@@ -20,25 +20,22 @@
 
 namespace {
 
+bool has_valid_fp_layout(kshar::DType dt) noexcept {
+    const auto layout = kshar::fault::float_bit_layout(dt);
+    return (layout.sign_bits + layout.exponent_bits + layout.mantissa_bits) == layout.total_bits;
+}
+
 int test_layouts_and_classifiers() {
     using kshar::DType;
-    using kshar::fault::float_bit_layout;
     using kshar::fault::is_bits_nan_or_inf;
     using kshar::fault::is_bits_subnormal;
 
-    const std::array<DType, 6> fp_dtypes = {
-        DType::Float64,
-        DType::Float32,
-        DType::Float16,
-        DType::BFloat16,
-        DType::Float8E4M3,
-        DType::Float8E5M2,
-    };
-    for (const DType dt : fp_dtypes) {
-        const auto layout = float_bit_layout(dt);
-        KSHAR_CHECK(layout.sign_bits + layout.exponent_bits + layout.mantissa_bits ==
-                    layout.total_bits);
-    }
+    KSHAR_CHECK(has_valid_fp_layout(DType::Float64));
+    KSHAR_CHECK(has_valid_fp_layout(DType::Float32));
+    KSHAR_CHECK(has_valid_fp_layout(DType::Float16));
+    KSHAR_CHECK(has_valid_fp_layout(DType::BFloat16));
+    KSHAR_CHECK(has_valid_fp_layout(DType::Float8E4M3));
+    KSHAR_CHECK(has_valid_fp_layout(DType::Float8E5M2));
 
     KSHAR_CHECK(is_bits_nan_or_inf(0x7FF0000000000000ULL, DType::Float64));
     KSHAR_CHECK(is_bits_nan_or_inf(0x7FF8000000000001ULL, DType::Float64));
