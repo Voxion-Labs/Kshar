@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "aa65f83f00bf04a218892b71e5e54b35c7d94a58",
+  "source_commit": "76ce37ca52dbe1aec42a018bb9bbe9ba8f394b94",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 93,
-    "placeholder_files": 141,
-    "completion_pct": 39.74,
-    "cpp_files_populated": 26,
+    "populated_files": 95,
+    "placeholder_files": 139,
+    "completion_pct": 40.6,
+    "cpp_files_populated": 28,
     "python_files_populated": 8,
-    "cpp_loc": 5170,
+    "cpp_loc": 5447,
     "python_loc": 750,
-    "cpp_share_pct": 87.33,
-    "python_share_pct": 12.67
+    "cpp_share_pct": 87.9,
+    "python_share_pct": 12.1
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 169833,
-      "loc": 4061
+      "bytes": 172156,
+      "loc": 4105
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 25,
-      "bytes": 145890,
-      "loc": 4351
+      "populated": 27,
+      "bytes": 155709,
+      "loc": 4628
     },
     "docker": {
       "tracked": 3,
@@ -236,9 +236,9 @@
     },
     {
       "path": ".github/workflows/code_quality.yml",
-      "bytes": 7610,
-      "lines": 190,
-      "sha256": "0dce1ef78187b3a5921bee86d0985c6ad3b2e77cae4606cc3c4a90c62fd23aee"
+      "bytes": 7228,
+      "lines": 183,
+      "sha256": "658c60baf13643f87acfd4af8c7115ee0fa98567be68cbbc0b6a92145a08597c"
     },
     {
       "path": ".github/workflows/docs_deploy.yml",
@@ -398,9 +398,9 @@
     },
     {
       "path": "core/include/kshar/fault.hpp",
-      "bytes": 7239,
-      "lines": 190,
-      "sha256": "f64c74a5911632a7c9650c130e097a6504db219e6db57bd7fe54b6f3aaa3ccd8"
+      "bytes": 7824,
+      "lines": 206,
+      "sha256": "fc00d3288ce0162049fc418e0549da0f5020f7323052f452df226ace9b9affb2"
     },
     {
       "path": "core/include/kshar/hal.hpp",
@@ -457,16 +457,28 @@
       "sha256": "f04d3cea84de74547496e56fa75d59fc2f15643f6e57bc2b4af3b0f40c26de9f"
     },
     {
+      "path": "core/src/fault/burst_fault_model.cpp",
+      "bytes": 3991,
+      "lines": 108,
+      "sha256": "505df0301f831ee01d65a8b758c3ab66d852e07378565952a21d7cb83c2d8ff5"
+    },
+    {
       "path": "core/src/fault/ieee754_injector.cpp",
       "bytes": 8810,
       "lines": 246,
       "sha256": "9a5cdc9928405645c81dd3fc6107767be7b79449a428eca589bc6cb50ab19688"
     },
     {
+      "path": "core/src/fault/stuck_bit_model.cpp",
+      "bytes": 4847,
+      "lines": 144,
+      "sha256": "0aeb99671105797ab984570099117ccd2c85d87cf13dd98f7d671f87d7da71de"
+    },
+    {
       "path": "core/src/fault/tensor_mutator.cpp",
-      "bytes": 8767,
-      "lines": 241,
-      "sha256": "0cedcfa3ec26e21d69fcad6384622921b644d6d8aab730cbe0de40dad6fd8d10"
+      "bytes": 9163,
+      "lines": 250,
+      "sha256": "8bdbfa57fc3c30a0c0c004adb0280443d1abf8fb4b18d1f1b21f1bc5f01b439f"
     },
     {
       "path": "core/src/hal/affinity_linux.cpp",
