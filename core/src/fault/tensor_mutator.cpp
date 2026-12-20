@@ -238,8 +238,4 @@ StatusCode inject_tensor_bitflips(const TensorView& view, const BitFlipSpec& spe
     return inject_rc;
 }
 
-[[nodiscard]] bool valid_injection_rate(double rate) noexcept {
-    return std::isfinite(rate) && rate >= 0.0 && rate <= 1.0;
-}
-
 } // namespace kshar::fault
