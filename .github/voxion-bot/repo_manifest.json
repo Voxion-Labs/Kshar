@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "f1a0f4f40a45da870725d0880a1b5c88e96490a4",
+  "source_commit": "3bf6fa143bd09ece91decd228fc4f61415b1a001",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 103,
-    "placeholder_files": 131,
-    "completion_pct": 44.02,
-    "cpp_files_populated": 36,
+    "populated_files": 105,
+    "placeholder_files": 129,
+    "completion_pct": 44.87,
+    "cpp_files_populated": 38,
     "python_files_populated": 8,
-    "cpp_loc": 7305,
-    "python_loc": 750,
-    "cpp_share_pct": 90.69,
-    "python_share_pct": 9.31
+    "cpp_loc": 7682,
+    "python_loc": 802,
+    "cpp_share_pct": 90.55,
+    "python_share_pct": 9.45
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 190712,
-      "loc": 4481
+      "bytes": 193417,
+      "loc": 4532
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 34,
-      "bytes": 211774,
-      "loc": 6085
+      "populated": 36,
+      "bytes": 228175,
+      "loc": 6462
     },
     "docker": {
       "tracked": 3,
@@ -115,8 +115,8 @@
     "tests": {
       "tracked": 23,
       "populated": 9,
-      "bytes": 64309,
-      "loc": 1735
+      "bytes": 66003,
+      "loc": 1787
     }
   },
   "files": [
@@ -385,6 +385,12 @@
       "sha256": "650a9bbe71450f9c5a47f841ec6f51b20313d767efbbec5ec8393f89518ff1b3"
     },
     {
+      "path": "core/bindings/bind_stress.cpp",
+      "bytes": 9450,
+      "lines": 189,
+      "sha256": "8efd709c6dba96e5e91b9d4ffacf5127d13012968d582371166c6ce21f562207"
+    },
+    {
       "path": "core/bindings/module.cpp",
       "bytes": 3348,
       "lines": 91,
@@ -545,6 +551,12 @@
       "bytes": 13555,
       "lines": 394,
       "sha256": "89c35d3cbb86f5c9582d82bc04a3f251339d62c7a0f4ecadd763bfefdef538f2"
+    },
+    {
+      "path": "core/src/stress/branch_misprediction.cpp",
+      "bytes": 6951,
+      "lines": 188,
+      "sha256": "23e515a6090ac8758beb21399343c85be4a1eb9f326888887c242f60e8558244"
     },
     {
       "path": "core/src/stress/cache_ladder.cpp",
@@ -716,9 +728,9 @@
     },
     {
       "path": "tests/python/test_bindings_zerocopy.py",
-      "bytes": 7015,
-      "lines": 191,
-      "sha256": "76ec68f617be89d4840b8a75cb14e528f262d1d2db2c026ae6aced9cbc289a1a"
+      "bytes": 8709,
+      "lines": 243,
+      "sha256": "104f93a7f4b0b75d7e8b674567f14f8d2d5135a8788fa87adfa066dc83df151c"
     },
     {
       "path": "vcpkg.json",
