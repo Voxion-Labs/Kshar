@@ -50,11 +50,11 @@ struct alignas(kCacheLineBytes) SimdWorkerMetrics {
 }
 
 #if defined(__x86_64__) || defined(_M_X64)
+[[nodiscard]]
 #if defined(__GNUC__) || defined(__clang__)
 __attribute__((target("avx2")))
 #endif
-[[nodiscard]] float
-avx2_pass(float* buf, std::size_t len, float seed_acc) noexcept {
+float avx2_pass(float* buf, std::size_t len, float seed_acc) noexcept {
     const __m256 v_scale = _mm256_set1_ps(kScaleDecay);
     const __m256 v_bias = _mm256_set1_ps(kBiasGain);
     __m256 acc0 = _mm256_set1_ps(seed_acc);
