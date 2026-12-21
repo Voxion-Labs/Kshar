@@ -189,3 +189,55 @@ def test_kshot_determinism_and_bit_classifiers(core_module: ModuleType) -> None:
     )
     assert int(mask).bit_count() == 2
     assert (int(mask) & ~((1 << 23) - 1)) == 0
+
+
+def test_hardware_stress_phase10_bindings(core_module: ModuleType) -> None:
+    common = core_module.StressCommonConfig(
+        threads=2,
+        duration_ms=0,
+        max_iterations=2048,
+        pin_threads=False,
+        seed=42,
+    )
+
+    fs_res = core_module.run_false_sharing(
+        core_module.FalseSharingSpec(common=common, padded_baseline=False, stride_bytes=8)
+    )
+    assert fs_res.status == core_module.StatusCode.OK
+    assert fs_res.threads_used == 2
+    assert fs_res.total_ops >= 2048
+
+    lc_res = core_module.run_lock_contention(
+        core_module.LockContentionSpec(
+            common=common,
+            primitive=core_module.ContentionPrimitive.ATOMIC_CAS,
+            critical_section_work=4,
+        )
+    )
+    assert lc_res.status == core_module.StatusCode.OK
+    assert lc_res.total_ops >= 2048
+
+    cl_res = core_module.run_cache_ladder(
+        core_module.CacheLadderSpec(
+            common=common,
+            working_set_bytes=4096,
+            stride_bytes=64,
+            hops_per_batch=128,
+        )
+    )
+    assert cl_res.status == core_module.StatusCode.OK
+    assert cl_res.total_ops >= 2048
+
+    bm_res = core_module.run_branch_misprediction(
+        core_module.BranchMispredictionSpec(
+            common=common,
+            table_len=1024,
+            taken_probability=0.5,
+        )
+    )
+    assert bm_res.status == core_module.StatusCode.OK
+    assert bm_res.total_ops >= 2048
+
+    bad_common = core_module.StressCommonConfig(threads=1, duration_ms=0, max_iterations=0)
+    bad_res = core_module.run_false_sharing(core_module.FalseSharingSpec(common=bad_common))
+    assert bad_res.status == core_module.StatusCode.INVALID_ARGUMENT
