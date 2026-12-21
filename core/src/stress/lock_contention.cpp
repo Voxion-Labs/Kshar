@@ -56,10 +56,10 @@ private:
 };
 
 struct alignas(kCacheLineBytes) SharedContentionState {
-    std::mutex std_mtx;
     TtasSpinLock spinlock;
     std::uint64_t guarded_val = 0U;
     std::atomic<std::uint64_t> cas_val{0U};
+    std::mutex std_mtx;
 };
 
 struct alignas(kCacheLineBytes) WorkerMetrics {
