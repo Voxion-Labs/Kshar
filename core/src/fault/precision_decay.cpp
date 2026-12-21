@@ -288,13 +288,11 @@ StatusCode apply_precision_decay(const TensorView& view, const PrecisionDecaySpe
         std::memcpy(&raw_bits, elem_ptr, nbytes);
 
         const double orig_val = decode_fp_bits_to_f64(raw_bits, view.dtype);
-        double quantized_val = orig_val;
-        if (spec.simulated_dtype == DType::Int8) {
-            quantized_val = quantize_to_int8_symmetric(orig_val, int8_scale, spec.rounding, rng);
-        } else {
-            quantized_val = quantize_to_fp_target(orig_val, target_layout, spec.rounding,
-                                                  spec.flush_subnormals_to_zero, rng);
-        }
+        const double quantized_val =
+            (spec.simulated_dtype == DType::Int8)
+                ? quantize_to_int8_symmetric(orig_val, int8_scale, spec.rounding, rng)
+                : quantize_to_fp_target(orig_val, target_layout, spec.rounding,
+                                        spec.flush_subnormals_to_zero, rng);
 
         double decayed_val = quantized_val;
         if (std::isfinite(orig_val) && std::isfinite(quantized_val) && spec.drift_scale != 1.0) {

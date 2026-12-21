@@ -240,7 +240,7 @@ void write_element_with_stats(void* elem_ptr, DType dtype, std::size_t nbytes,
                 total_elems, std::max<std::uint64_t>(1ULL, spec.target_count));
             std::vector<std::uint64_t> ulp_sites;
             const StatusCode ulp_rc = rng.sample_unique_indices(
-                total_elems, static_cast<std::size_t>(ulp_flip_count), ulp_sites);
+                total_elems, static_cast<std::size_t>(lsb_flip_count), ulp_sites);
             if (ulp_rc != StatusCode::Ok) {
                 return ulp_rc;
             }
