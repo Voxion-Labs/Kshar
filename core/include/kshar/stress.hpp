@@ -7,7 +7,9 @@
 #include "kshar/types.hpp"
 #include "kshar/watchdog.hpp"
 
+#include <atomic>
 #include <cstdint>
+#include <thread>
 
 namespace kshar::stress {
 
@@ -91,6 +93,20 @@ struct StressResult {
     std::uint64_t checksum = 0U;
     bool aborted_by_watchdog = false;
 };
+
+inline bool wait_stress_barrier(std::atomic<std::uint64_t>& barrier, std::uint32_t total_threads,
+                                const std::atomic<bool>& cancel_flag,
+                                engine::Watchdog* watchdog) {
+    barrier.fetch_add(1U, std::memory_order_acq_rel);
+    while (barrier.load(std::memory_order_acquire) < total_threads) {
+        if (cancel_flag.load(std::memory_order_acquire) ||
+            (watchdog != nullptr && watchdog->should_abort())) {
+            return false;
+        }
+        std::this_thread::yield();
+    }
+    return true;
+}
 
 inline void finalize_stress_metrics(StressResult& result, std::uint64_t elapsed_ns) noexcept {
     result.elapsed_ns = elapsed_ns;
