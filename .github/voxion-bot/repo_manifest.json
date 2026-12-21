@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "ba8fa1736d5917eaa9a87dec34fedf625f3c6d56",
+  "source_commit": "a136ba7bd3b8a51dd9fa88cf75a25747b4914157",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 101,
-    "placeholder_files": 133,
-    "completion_pct": 43.16,
-    "cpp_files_populated": 34,
+    "populated_files": 103,
+    "placeholder_files": 131,
+    "completion_pct": 44.02,
+    "cpp_files_populated": 36,
     "python_files_populated": 8,
-    "cpp_loc": 6843,
+    "cpp_loc": 7305,
     "python_loc": 750,
-    "cpp_share_pct": 90.12,
-    "python_share_pct": 9.88
+    "cpp_share_pct": 90.69,
+    "python_share_pct": 9.31
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 184429,
-      "loc": 4352
+      "bytes": 187545,
+      "loc": 4416
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 32,
-      "bytes": 195185,
-      "loc": 5623
+      "populated": 34,
+      "bytes": 211774,
+      "loc": 6085
     },
     "docker": {
       "tracked": 3,
@@ -416,9 +416,9 @@
     },
     {
       "path": "core/include/kshar/stress.hpp",
-      "bytes": 4833,
-      "lines": 134,
-      "sha256": "c88b3fcfc59175c8884f8a5ef7c86fb30a9d692706051eca073b2424d7949d26"
+      "bytes": 5444,
+      "lines": 150,
+      "sha256": "d144c2b6b25cd9436c36b66c6af0af3b34b50f925dc9df703260e75bf8ed25db"
     },
     {
       "path": "core/include/kshar/types.hpp",
@@ -547,10 +547,22 @@
       "sha256": "89c35d3cbb86f5c9582d82bc04a3f251339d62c7a0f4ecadd763bfefdef538f2"
     },
     {
+      "path": "core/src/stress/cache_ladder.cpp",
+      "bytes": 8272,
+      "lines": 221,
+      "sha256": "79bc3b97b4253006de22b6ff8659d4676ff4607af7c77b73f2cc31a2dedb5194"
+    },
+    {
       "path": "core/src/stress/false_sharing.cpp",
       "bytes": 6371,
       "lines": 168,
       "sha256": "5574abccc4c2567dd15c33dcbb44131b3ec7ee45c2d18bd904b49f4fd94abde5"
+    },
+    {
+      "path": "core/src/stress/lock_contention.cpp",
+      "bytes": 7706,
+      "lines": 225,
+      "sha256": "0bd88e8b81156cbb8cfc296aa8012978830ecc4535165dc62b34e1fd9f783485"
     },
     {
       "path": "docker/Dockerfile.linux-clang",
