@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "3bf6fa143bd09ece91decd228fc4f61415b1a001",
+  "source_commit": "bf62070a5bb503127220b625185ecd66ff6f1737",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 105,
-    "placeholder_files": 129,
-    "completion_pct": 44.87,
-    "cpp_files_populated": 38,
+    "populated_files": 106,
+    "placeholder_files": 128,
+    "completion_pct": 45.3,
+    "cpp_files_populated": 39,
     "python_files_populated": 8,
-    "cpp_loc": 7682,
+    "cpp_loc": 7988,
     "python_loc": 802,
-    "cpp_share_pct": 90.55,
-    "python_share_pct": 9.45
+    "cpp_share_pct": 90.88,
+    "python_share_pct": 9.12
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 193417,
-      "loc": 4532
+      "bytes": 196597,
+      "loc": 4597
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 36,
-      "bytes": 228175,
-      "loc": 6462
+      "populated": 37,
+      "bytes": 239113,
+      "loc": 6768
     },
     "docker": {
       "tracked": 3,
@@ -575,6 +575,12 @@
       "bytes": 7706,
       "lines": 225,
       "sha256": "3945360df3d60a9dbd23e9b8185e1ca24b69edc95099bcf743ccdf488c0d747c"
+    },
+    {
+      "path": "core/src/stress/simd_throughput.cpp",
+      "bytes": 10938,
+      "lines": 306,
+      "sha256": "141d2515416e778acac9407d4dadbf3e4d84986222cee844d6c9f603771b75ab"
     },
     {
       "path": "docker/Dockerfile.linux-clang",
