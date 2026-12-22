@@ -9,7 +9,9 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <type_traits>
+#include <vector>
 
 namespace kshar::telemetry {
 
@@ -119,6 +121,60 @@ private:
     alignas(kCacheLineBytes) std::atomic<std::uint64_t> enqueue_pos_{0U};
     alignas(kCacheLineBytes) std::atomic<std::uint64_t> dequeue_pos_{0U};
     alignas(kCacheLineBytes) std::atomic<std::uint64_t> dropped_{0U};
+};
+
+struct HdrHistogramConfig {
+    std::uint64_t lowest_discernible_value = 1U;
+    std::uint64_t highest_trackable_value = 60'000'000'000ULL;
+    std::uint8_t significant_digits = 3U;
+};
+
+struct HdrSummary {
+    std::uint64_t total_count = 0U;
+    std::uint64_t min_value = 0U;
+    std::uint64_t max_value = 0U;
+    double mean = 0.0;
+    double stddev = 0.0;
+    double p50 = 0.0;
+    double p95 = 0.0;
+    double p99 = 0.0;
+    double p99_9 = 0.0;
+    double p99_99 = 0.0;
+};
+
+// Logarithmic-linear bounded High Dynamic Range histogram for tail-latency analytics.
+class KSHAR_API HdrHistogram {
+public:
+    explicit HdrHistogram(HdrHistogramConfig config = HdrHistogramConfig{}) noexcept;
+
+    [[nodiscard]] bool is_valid() const noexcept;
+    [[nodiscard]] bool record(std::uint64_t value, std::uint64_t count = 1U) noexcept;
+    [[nodiscard]] bool record_corrected(std::uint64_t value,
+                                        std::uint64_t expected_interval) noexcept;
+    void reset() noexcept;
+
+    [[nodiscard]] double value_at_percentile(double percentile) const noexcept;
+    [[nodiscard]] HdrSummary summarize() const noexcept;
+    [[nodiscard]] StatusCode merge(const HdrHistogram& other) noexcept;
+
+    [[nodiscard]] std::size_t bucket_count() const noexcept;
+    [[nodiscard]] std::uint64_t total_count() const noexcept;
+    [[nodiscard]] std::uint64_t min_value() const noexcept;
+    [[nodiscard]] std::uint64_t max_value() const noexcept;
+    [[nodiscard]] const HdrHistogramConfig& config() const noexcept;
+
+private:
+    HdrHistogramConfig config_{};
+    bool valid_ = false;
+    std::uint32_t unit_magnitude_ = 0U;
+    std::uint32_t sub_bucket_half_count_magnitude_ = 0U;
+    std::uint32_t sub_bucket_half_count_ = 0U;
+    std::uint32_t sub_bucket_count_ = 0U;
+    std::uint32_t bucket_count_ = 0U;
+    std::uint64_t total_count_ = 0U;
+    std::uint64_t min_value_ = std::numeric_limits<std::uint64_t>::max();
+    std::uint64_t max_value_ = 0U;
+    std::vector<std::uint64_t> counts_;
 };
 
 } // namespace kshar::telemetry

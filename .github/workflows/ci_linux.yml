@@ -43,7 +43,11 @@ jobs:
   cpp_matrix:
     name: C++20 (${{ matrix.compiler }} / ${{ matrix.build_type }})
     needs: preflight
-    if: needs.preflight.outputs.cpp_ready == 'true'
+    if: >-
+      needs.preflight.outputs.cpp_ready == 'true' &&
+      (github.event_name != 'push' ||
+       matrix.compiler == 'gcc-14' ||
+       matrix.compiler == 'clang-18')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -56,17 +60,38 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Cache Compiler Objects
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ccache
+          key: ccache-linux-${{ matrix.compiler }}-${{ matrix.build_type }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'core/CMakeLists.txt') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-linux-${{ matrix.compiler }}-${{ matrix.build_type }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'core/CMakeLists.txt') }}-
+            ccache-linux-${{ matrix.compiler }}-${{ matrix.build_type }}-
+
       - name: Install Toolchain
         run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
-          sudo apt-get update
-          sudo apt-get install -y cmake ninja-build python3-dev ${{ matrix.compiler }}
+          pkgs="ccache python3-dev"
+          command -v cmake >/dev/null || pkgs="$pkgs cmake"
+          command -v ninja >/dev/null || pkgs="$pkgs ninja-build"
+          if ! command -v "${{ matrix.compiler }}" >/dev/null; then
+            pkgs="$pkgs ${{ matrix.compiler }}"
+          fi
           if [[ "${{ matrix.compiler }}" == gcc-* ]]; then
             ver="${{ matrix.compiler }}"
-            sudo apt-get install -y "${ver/gcc/g++}"
+            gxx="${ver/gcc/g++}"
+            if ! command -v "$gxx" >/dev/null; then
+              pkgs="$pkgs $gxx"
+            fi
           fi
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
+          sudo apt-get update
+          sudo apt-get install -y $pkgs
 
       - name: Configure & Build (WERROR=ON)
+        env:
+          CCACHE_DIR: /tmp/ccache
+          CCACHE_MAXSIZE: 500M
         run: |
           comp="${{ matrix.compiler }}"
           if [[ "$comp" == gcc-* ]]; then
@@ -79,6 +104,8 @@ jobs:
           cmake -S . -B build -G Ninja \
             -DCMAKE_C_COMPILER="$CC" \
             -DCMAKE_CXX_COMPILER="$CXX" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DCMAKE_BUILD_TYPE="${{ matrix.build_type }}" \
             -DKSHAR_WERROR=ON \
             -DKSHAR_BUILD_TESTS=ON \
@@ -104,13 +131,29 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Cache Sanitizer Objects
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ccache
+          key: ccache-linux-san-${{ matrix.sanitizer }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'core/CMakeLists.txt') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-linux-san-${{ matrix.sanitizer }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'core/CMakeLists.txt') }}-
+            ccache-linux-san-${{ matrix.sanitizer }}-
+
       - name: Install Clang-18 & Ninja
         run: |
+          pkgs="ccache python3-dev"
+          command -v cmake >/dev/null || pkgs="$pkgs cmake"
+          command -v ninja >/dev/null || pkgs="$pkgs ninja-build"
+          command -v clang-18 >/dev/null || pkgs="$pkgs clang-18"
           sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build clang-18 python3-dev
+          sudo apt-get install -y $pkgs
 
       - name: Configure & Build (${{ matrix.sanitizer }})
+        env:
+          CCACHE_DIR: /tmp/ccache
+          CCACHE_MAXSIZE: 500M
         run: |
           if [ "${{ matrix.sanitizer }}" = "asan_ubsan" ]; then
             SAN_FLAGS="-DKSHAR_ENABLE_ASAN=ON -DKSHAR_ENABLE_UBSAN=ON"
@@ -120,6 +163,8 @@ jobs:
           cmake -S . -B build-san -G Ninja \
             -DCMAKE_C_COMPILER=clang-18 \
             -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DKSHAR_WERROR=ON \
             -DKSHAR_BUILD_TESTS=ON \
@@ -137,7 +182,10 @@ jobs:
   python_matrix:
     name: Python ${{ matrix.python_version }} (nanobind + pytest)
     needs: preflight
-    if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
+    if: >-
+      needs.preflight.outputs.python_ready == 'true' &&
+      needs.preflight.outputs.cpp_ready == 'true' &&
+      (github.event_name != 'push' || matrix.python_version == '3.12')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -152,12 +200,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python_version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Cache Native Extension Objects
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ccache
+          key: ccache-linux-py${{ matrix.python_version }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'pyproject.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-linux-py${{ matrix.python_version }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'pyproject.toml') }}-
+            ccache-linux-py${{ matrix.python_version }}-
 
       - name: Install Build & Test Dependencies
         run: |
+          pkgs="ccache"
+          command -v cmake >/dev/null || pkgs="$pkgs cmake"
+          command -v ninja >/dev/null || pkgs="$pkgs ninja-build"
+          command -v g++-13 >/dev/null || pkgs="$pkgs g++-13"
           sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++-13
+          sudo apt-get install -y $pkgs
           python -m pip install --upgrade pip
           pip install scikit-build-core nanobind numpy pytest pytest-cov jsonschema
 
@@ -165,8 +228,16 @@ jobs:
         env:
           CXX: g++-13
           CC: gcc-13
+          CCACHE_DIR: /tmp/ccache
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: "1"
+          CCACHE_MAXSIZE: 500M
         run: |
-          pip install --no-build-isolation -e .
+          pip install --no-build-isolation \
+            -C cmake.define.KSHAR_ENABLE_LTO=OFF \
+            -C cmake.define.CMAKE_C_COMPILER_LAUNCHER=ccache \
+            -C cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -e .
 
       - name: Run Pytest Suite
         run: |
