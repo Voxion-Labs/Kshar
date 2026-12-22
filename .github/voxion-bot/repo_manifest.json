@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "661c2ab52ba3d81aaedc8df8dc8f3bda76b1c3e6",
+  "source_commit": "57c42ac40e29e3eab493eaf94cfacb3f21e468bd",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 114,
-    "placeholder_files": 120,
-    "completion_pct": 48.72,
-    "cpp_files_populated": 47,
+    "populated_files": 116,
+    "placeholder_files": 118,
+    "completion_pct": 49.57,
+    "cpp_files_populated": 48,
     "python_files_populated": 8,
-    "cpp_loc": 10305,
+    "cpp_loc": 10793,
     "python_loc": 911,
-    "cpp_share_pct": 91.88,
-    "python_share_pct": 8.12
+    "cpp_share_pct": 92.22,
+    "python_share_pct": 7.78
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 223273,
-      "loc": 5128
+      "bytes": 226466,
+      "loc": 5193
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 43,
-      "bytes": 302838,
-      "loc": 8515
+      "populated": 44,
+      "bytes": 319988,
+      "loc": 9003
     },
     "docker": {
       "tracked": 3,
@@ -102,9 +102,9 @@
     },
     "schemas": {
       "tracked": 4,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 1,
+      "bytes": 5122,
+      "loc": 103
     },
     "scripts": {
       "tracked": 4,
@@ -440,9 +440,9 @@
     },
     {
       "path": "core/include/kshar/telemetry.hpp",
-      "bytes": 6558,
-      "lines": 180,
-      "sha256": "50e27ec123863ad1e642680810710d327000a7e6af0c7e1a11d345199252a5ae"
+      "bytes": 10921,
+      "lines": 275,
+      "sha256": "7f91cf346f15b94df42d6e45a8b581eac9fc21d7e261f6397c09076413fde36f"
     },
     {
       "path": "core/include/kshar/types.hpp",
@@ -625,6 +625,12 @@
       "sha256": "6ae6e813c7b2df983252a78a85644a807ae974dc2775588a6858dc1f40e77dc7"
     },
     {
+      "path": "core/src/telemetry/trace_writer.cpp",
+      "bytes": 12787,
+      "lines": 393,
+      "sha256": "369eff4233f856ed55cfdab4405516ee8e88e3d7638794985b05c9b2af578474"
+    },
+    {
       "path": "docker/Dockerfile.linux-clang",
       "bytes": 1230,
       "lines": 47,
@@ -701,6 +707,12 @@
       "bytes": 2766,
       "lines": 102,
       "sha256": "66119e42cae8ca91062688ba5ce9fd70d4f7418247387fc8296f79b7a00db05d"
+    },
+    {
+      "path": "schemas/ksharbin_v1.spec.md",
+      "bytes": 5122,
+      "lines": 103,
+      "sha256": "bb319877b284cfacaafb1650df6ed4f82585d6191a6251fac2b2996318cd8e4e"
     },
     {
       "path": "scripts/build_all.ps1",
