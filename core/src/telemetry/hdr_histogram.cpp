@@ -112,7 +112,8 @@ HdrHistogram::HdrHistogram(HdrHistogramConfig config) noexcept : config_(config)
         return;
     }
 
-    unit_magnitude_ = static_cast<std::uint32_t>(std::bit_width(config_.lowest_discernible_value) - 1U);
+    unit_magnitude_ =
+        static_cast<std::uint32_t>(std::bit_width(config_.lowest_discernible_value)) - 1U;
     sub_bucket_half_count_magnitude_ = sub_bucket_half_mag_for_digits(config_.significant_digits);
     sub_bucket_half_count_ = 1U << sub_bucket_half_count_magnitude_;
     sub_bucket_count_ = sub_bucket_half_count_ * 2U;
