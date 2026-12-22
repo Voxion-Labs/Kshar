@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "ceb88551bc99122d33cfaa80585e8237a939b613",
+  "source_commit": "beae90a63c3a015f73b7e5ab418a230b0199211c",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 108,
-    "placeholder_files": 126,
-    "completion_pct": 46.15,
-    "cpp_files_populated": 41,
+    "populated_files": 110,
+    "placeholder_files": 124,
+    "completion_pct": 47.01,
+    "cpp_files_populated": 43,
     "python_files_populated": 8,
-    "cpp_loc": 8702,
+    "cpp_loc": 9144,
     "python_loc": 853,
-    "cpp_share_pct": 91.07,
-    "python_share_pct": 8.93
+    "cpp_share_pct": 91.47,
+    "python_share_pct": 8.53
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 205086,
-      "loc": 4762
+      "bytes": 208077,
+      "loc": 4821
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 39,
-      "bytes": 265696,
-      "loc": 7482
+      "populated": 41,
+      "bytes": 280069,
+      "loc": 7924
     },
     "docker": {
       "tracked": 3,
@@ -427,6 +427,12 @@
       "sha256": "d144c2b6b25cd9436c36b66c6af0af3b34b50f925dc9df703260e75bf8ed25db"
     },
     {
+      "path": "core/include/kshar/telemetry.hpp",
+      "bytes": 4518,
+      "lines": 124,
+      "sha256": "41d827a9d07b57f48d7c870d05a5bdd16f9571f1c8f9b5d7b470a78b2428530b"
+    },
+    {
       "path": "core/include/kshar/types.hpp",
       "bytes": 8891,
       "lines": 298,
@@ -593,6 +599,12 @@
       "bytes": 11268,
       "lines": 307,
       "sha256": "1a08a9ea1ac99fa8b56daf80edbd6e0092e313ce79285abb49f638b8572b8b8b"
+    },
+    {
+      "path": "core/src/telemetry/ring_buffer.cpp",
+      "bytes": 9855,
+      "lines": 318,
+      "sha256": "6ae6e813c7b2df983252a78a85644a807ae974dc2775588a6858dc1f40e77dc7"
     },
     {
       "path": "docker/Dockerfile.linux-clang",
