@@ -24,6 +24,8 @@ jobs:
     outputs:
       cpp_ready: ${{ steps.check.outputs.cpp_ready }}
       python_ready: ${{ steps.check.outputs.python_ready }}
+      compilers: ${{ steps.check.outputs.compilers }}
+      pythons: ${{ steps.check.outputs.pythons }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,24 +38,29 @@ jobs:
           python_ready="false"
           if [ -s CMakeLists.txt ]; then cpp_ready="true"; fi
           if [ -s pyproject.toml ]; then python_ready="true"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            compilers='["gcc-14","clang-18"]'
+            pythons='["3.12"]'
+          else
+            compilers='["gcc-13","gcc-14","clang-17","clang-18"]'
+            pythons='["3.11","3.12","3.13"]'
+          fi
           echo "cpp_ready=${cpp_ready}" >> "$GITHUB_OUTPUT"
           echo "python_ready=${python_ready}" >> "$GITHUB_OUTPUT"
+          echo "compilers=${compilers}" >> "$GITHUB_OUTPUT"
+          echo "pythons=${pythons}" >> "$GITHUB_OUTPUT"
           echo "Linux preflight: cpp_ready=${cpp_ready}, python_ready=${python_ready}"
 
   cpp_matrix:
     name: C++20 (${{ matrix.compiler }} / ${{ matrix.build_type }})
     needs: preflight
-    if: >-
-      needs.preflight.outputs.cpp_ready == 'true' &&
-      (github.event_name != 'push' ||
-       matrix.compiler == 'gcc-14' ||
-       matrix.compiler == 'clang-18')
+    if: needs.preflight.outputs.cpp_ready == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        compiler: [gcc-13, gcc-14, clang-17, clang-18]
+        compiler: ${{ fromJson(needs.preflight.outputs.compilers) }}
         build_type: [Debug, Release]
     steps:
       - uses: actions/checkout@v4
@@ -182,16 +189,13 @@ jobs:
   python_matrix:
     name: Python ${{ matrix.python_version }} (nanobind + pytest)
     needs: preflight
-    if: >-
-      needs.preflight.outputs.python_ready == 'true' &&
-      needs.preflight.outputs.cpp_ready == 'true' &&
-      (github.event_name != 'push' || matrix.python_version == '3.12')
+    if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        python_version: ["3.11", "3.12", "3.13"]
+        python_version: ${{ fromJson(needs.preflight.outputs.pythons) }}
     steps:
       - uses: actions/checkout@v4
         with:
