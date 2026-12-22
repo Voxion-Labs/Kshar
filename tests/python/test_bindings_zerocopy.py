@@ -292,3 +292,61 @@ def test_hardware_stress_phase11_bindings(core_module: ModuleType) -> None:
         core_module.MemoryBandwidthSpec(common=common, buffer_bytes_per_thread=65536, pattern=99)
     )
     assert bad_bw.status == core_module.StatusCode.INVALID_ARGUMENT
+
+
+def test_telemetry_phase12_bindings(core_module: ModuleType) -> None:
+    spsc = core_module.SpscRingBuffer(5)
+    assert spsc.is_valid()
+    assert spsc.capacity() == 8
+    assert spsc.empty()
+
+    events = [
+        core_module.TelemetryEvent(
+            timestamp_ns=100 + idx,
+            run_id=1,
+            op_id=idx,
+            payload_u64=idx * 11,
+            metric_value=float(idx),
+            kind=core_module.EventKind.LATENCY_SAMPLE,
+            seq=idx,
+        )
+        for idx in range(10)
+    ]
+    assert spsc.try_push_batch(events) == 8
+    assert spsc.dropped_count() == 2
+    assert spsc.approximate_size() == 8
+
+    popped = spsc.try_pop_batch(10)
+    assert len(popped) == 8
+    assert [ev.seq for ev in popped] == list(range(8))
+    assert spsc.try_pop() is None
+
+    mpsc = core_module.MpscRingBuffer(16)
+    assert mpsc.is_valid()
+    assert mpsc.try_push(events[3])
+    item = mpsc.try_pop()
+    assert item is not None
+    assert item.seq == 3
+    assert item.kind == core_module.EventKind.LATENCY_SAMPLE
+
+    cfg = core_module.HdrHistogramConfig(
+        lowest_discernible_value=1,
+        highest_trackable_value=1_000_000,
+        significant_digits=3,
+    )
+    hist = core_module.HdrHistogram(cfg)
+    assert hist.is_valid()
+    assert hist.record_batch(list(range(1, 1001))) == 1000
+    summary = hist.summarize()
+    assert summary.total_count == 1000
+    assert summary.min_value == 1
+    assert summary.max_value == 1000
+    assert 490.0 <= summary.p50 <= 510.0
+    assert 980.0 <= summary.p99 <= 1000.0
+
+    other = core_module.HdrHistogram(cfg)
+    assert other.record_corrected(1000, 250)
+    assert hist.merge(other) == core_module.StatusCode.OK
+    assert hist.total_count() == 1004
+    hist.reset()
+    assert hist.total_count() == 0
