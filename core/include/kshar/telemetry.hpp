@@ -6,10 +6,13 @@
 #include "kshar/export.h"
 #include "kshar/types.hpp"
 
+#include <array>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <limits>
+#include <string_view>
 #include <type_traits>
 #include <vector>
 
@@ -175,6 +178,98 @@ private:
     std::uint64_t min_value_ = std::numeric_limits<std::uint64_t>::max();
     std::uint64_t max_value_ = 0U;
     std::vector<std::uint64_t> counts_;
+};
+
+inline constexpr std::array<std::uint8_t, 8> kTraceFileMagic{'K', 'S', 'H', 'B',
+                                                             'I', 'N', '0', '1'};
+inline constexpr std::array<std::uint8_t, 4> kTraceChunkMagic{'K', 'C', 'H', 'K'};
+inline constexpr std::uint16_t kTraceFormatMajor = 1U;
+inline constexpr std::uint16_t kTraceFormatMinor = 0U;
+inline constexpr std::uint32_t kTraceFlagLittleEndian = 1U;
+inline constexpr std::size_t kTraceFileHeaderBytes = 64U;
+inline constexpr std::size_t kTraceChunkHeaderBytes = 32U;
+inline constexpr std::size_t kTraceHdrSummaryPayloadBytes = 80U;
+inline constexpr std::size_t kTraceEosPayloadBytes = 16U;
+inline constexpr std::uint32_t kMaxTraceChunkBytes = 16U * 1024U * 1024U;
+inline constexpr std::uint32_t kMaxTraceMetadataBytes = 1024U * 1024U;
+
+enum class TraceChunkType : std::uint16_t {
+    Events = 1U,
+    HdrSummary = 2U,
+    MetadataText = 3U,
+    EndOfStream = 4U,
+};
+
+struct TraceFileHeader {
+    std::uint16_t format_major = kTraceFormatMajor;
+    std::uint16_t format_minor = kTraceFormatMinor;
+    std::uint32_t flags = kTraceFlagLittleEndian;
+    std::uint64_t campaign_seed = 0U;
+    std::uint64_t run_id = 0U;
+    std::uint64_t created_unix_ns = 0U;
+    std::uint32_t header_size = static_cast<std::uint32_t>(kTraceFileHeaderBytes);
+    std::uint32_t event_record_size = static_cast<std::uint32_t>(sizeof(TelemetryEvent));
+    std::uint32_t header_crc32c = 0U;
+};
+
+struct TraceChunkHeader {
+    TraceChunkType chunk_type = TraceChunkType::Events;
+    std::uint16_t chunk_flags = 0U;
+    std::uint32_t record_count = 0U;
+    std::uint32_t payload_bytes = 0U;
+    std::uint64_t chunk_seq = 0U;
+    std::uint32_t payload_crc32c = 0U;
+    std::uint32_t header_crc32c = 0U;
+};
+
+// Compute reflected Castagnoli CRC-32C checksum over a raw byte span.
+[[nodiscard]] KSHAR_API std::uint32_t crc32c(const void* data, std::size_t len) noexcept;
+
+// Chunked, CRC-32C-verified binary trace writer for .ksharbin v1 streams and memory buffers.
+class KSHAR_API TraceWriter {
+public:
+    explicit TraceWriter(std::size_t flush_threshold_events = 256U) noexcept;
+    ~TraceWriter();
+
+    TraceWriter(const TraceWriter&) = delete;
+    TraceWriter& operator=(const TraceWriter&) = delete;
+    TraceWriter(TraceWriter&&) = delete;
+    TraceWriter& operator=(TraceWriter&&) = delete;
+
+    [[nodiscard]] StatusCode open(std::string_view path, std::uint64_t campaign_seed,
+                                  std::uint64_t run_id, std::uint64_t created_unix_ns = 0U);
+    [[nodiscard]] StatusCode open_memory(std::vector<std::uint8_t>* sink,
+                                         std::uint64_t campaign_seed, std::uint64_t run_id,
+                                         std::uint64_t created_unix_ns = 0U);
+
+    [[nodiscard]] bool is_open() const noexcept;
+    [[nodiscard]] StatusCode write_event(const TelemetryEvent& event);
+    [[nodiscard]] StatusCode write_events(const TelemetryEvent* events, std::size_t count);
+    [[nodiscard]] StatusCode write_hdr_summary(const HdrSummary& summary);
+    [[nodiscard]] StatusCode write_metadata(std::string_view utf8_metadata);
+    [[nodiscard]] StatusCode flush();
+    [[nodiscard]] StatusCode close();
+
+    [[nodiscard]] std::uint64_t events_written() const noexcept;
+    [[nodiscard]] std::uint64_t chunks_written() const noexcept;
+    [[nodiscard]] std::uint64_t bytes_written() const noexcept;
+
+private:
+    [[nodiscard]] StatusCode init_stream_header(std::uint64_t campaign_seed, std::uint64_t run_id,
+                                                std::uint64_t created_unix_ns);
+    [[nodiscard]] StatusCode emit_event_slices(const TelemetryEvent* events, std::size_t count);
+    [[nodiscard]] StatusCode emit_chunk(TraceChunkType chunk_type, std::uint32_t record_count,
+                                        const std::uint8_t* payload, std::size_t payload_bytes);
+    [[nodiscard]] StatusCode write_raw(const std::uint8_t* bytes, std::size_t count);
+
+    std::size_t flush_threshold_events_ = 256U;
+    std::FILE* file_ = nullptr;
+    std::vector<std::uint8_t>* memory_sink_ = nullptr;
+    std::vector<TelemetryEvent> batch_buf_;
+    std::vector<std::uint8_t> wire_scratch_;
+    std::uint64_t events_written_ = 0U;
+    std::uint64_t chunks_written_ = 0U;
+    std::uint64_t bytes_written_ = 0U;
 };
 
 } // namespace kshar::telemetry
