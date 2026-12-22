@@ -241,3 +241,54 @@ def test_hardware_stress_phase10_bindings(core_module: ModuleType) -> None:
     bad_common = core_module.StressCommonConfig(threads=1, duration_ms=0, max_iterations=0)
     bad_res = core_module.run_false_sharing(core_module.FalseSharingSpec(common=bad_common))
     assert bad_res.status == core_module.StatusCode.INVALID_ARGUMENT
+
+
+def test_hardware_stress_phase11_bindings(core_module: ModuleType) -> None:
+    common = core_module.StressCommonConfig(
+        threads=2,
+        duration_ms=0,
+        max_iterations=2048,
+        pin_threads=False,
+        seed=99,
+    )
+
+    simd_vec = core_module.run_simd_throughput(
+        core_module.SimdThroughputSpec(common=common, vector_elements=1024, force_scalar=False)
+    )
+    assert simd_vec.status == core_module.StatusCode.OK
+    assert simd_vec.kind == core_module.StressKind.SIMD_THROUGHPUT
+    assert simd_vec.total_ops >= 2048
+
+    simd_scalar = core_module.run_simd_throughput(
+        core_module.SimdThroughputSpec(common=common, vector_elements=1024, force_scalar=True)
+    )
+    assert simd_scalar.status == core_module.StatusCode.OK
+    assert simd_scalar.total_ops >= 2048
+
+    tlb_res = core_module.run_tlb_pressure(
+        core_module.TlbPressureSpec(
+            common=common,
+            span_bytes=1 << 20,
+            page_stride_bytes=4096,
+        )
+    )
+    assert tlb_res.status == core_module.StatusCode.OK
+    assert tlb_res.kind == core_module.StressKind.TLB_PRESSURE
+    assert tlb_res.total_ops >= 2048
+
+    for pattern in (0, 1, 2, 3):
+        bw_res = core_module.run_memory_bandwidth(
+            core_module.MemoryBandwidthSpec(
+                common=common,
+                buffer_bytes_per_thread=65536,
+                pattern=pattern,
+            )
+        )
+        assert bw_res.status == core_module.StatusCode.OK
+        assert bw_res.kind == core_module.StressKind.MEMORY_BANDWIDTH
+        assert bw_res.total_ops >= 2048
+
+    bad_bw = core_module.run_memory_bandwidth(
+        core_module.MemoryBandwidthSpec(common=common, buffer_bytes_per_thread=65536, pattern=99)
+    )
+    assert bad_bw.status == core_module.StatusCode.INVALID_ARGUMENT

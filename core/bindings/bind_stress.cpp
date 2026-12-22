@@ -69,6 +69,37 @@ void init_branch_misprediction_spec(kshar::stress::BranchMispredictionSpec* self
     };
 }
 
+void init_simd_throughput_spec(kshar::stress::SimdThroughputSpec* self,
+                               const kshar::stress::StressCommonConfig& common,
+                               std::uint32_t vector_elements, bool force_scalar) noexcept {
+    new (self) kshar::stress::SimdThroughputSpec{
+        .common = common,
+        .vector_elements = vector_elements,
+        .force_scalar = force_scalar,
+    };
+}
+
+void init_tlb_pressure_spec(kshar::stress::TlbPressureSpec* self,
+                            const kshar::stress::StressCommonConfig& common,
+                            std::uint64_t span_bytes, std::uint32_t page_stride_bytes) noexcept {
+    new (self) kshar::stress::TlbPressureSpec{
+        .common = common,
+        .span_bytes = span_bytes,
+        .page_stride_bytes = page_stride_bytes,
+    };
+}
+
+void init_memory_bandwidth_spec(kshar::stress::MemoryBandwidthSpec* self,
+                                const kshar::stress::StressCommonConfig& common,
+                                std::uint64_t buffer_bytes_per_thread,
+                                std::uint32_t pattern) noexcept {
+    new (self) kshar::stress::MemoryBandwidthSpec{
+        .common = common,
+        .buffer_bytes_per_thread = buffer_bytes_per_thread,
+        .pattern = pattern,
+    };
+}
+
 kshar::stress::StressResult run_false_sharing_py(const kshar::stress::FalseSharingSpec& spec) {
     kshar::stress::StressResult res{};
     static_cast<void>(kshar::stress::run_false_sharing(spec, res, nullptr));
@@ -91,6 +122,26 @@ kshar::stress::StressResult
 run_branch_misprediction_py(const kshar::stress::BranchMispredictionSpec& spec) {
     kshar::stress::StressResult res{};
     static_cast<void>(kshar::stress::run_branch_misprediction(spec, res, nullptr));
+    return res;
+}
+
+kshar::stress::StressResult
+run_simd_throughput_py(const kshar::stress::SimdThroughputSpec& spec) {
+    kshar::stress::StressResult res{};
+    static_cast<void>(kshar::stress::run_simd_throughput(spec, res, nullptr));
+    return res;
+}
+
+kshar::stress::StressResult run_tlb_pressure_py(const kshar::stress::TlbPressureSpec& spec) {
+    kshar::stress::StressResult res{};
+    static_cast<void>(kshar::stress::run_tlb_pressure(spec, res, nullptr));
+    return res;
+}
+
+kshar::stress::StressResult
+run_memory_bandwidth_py(const kshar::stress::MemoryBandwidthSpec& spec) {
+    kshar::stress::StressResult res{};
+    static_cast<void>(kshar::stress::run_memory_bandwidth(spec, res, nullptr));
     return res;
 }
 
@@ -158,6 +209,33 @@ void register_stress(nb::module_& module) {
         .def_rw("table_len", &kshar::stress::BranchMispredictionSpec::table_len)
         .def_rw("taken_probability", &kshar::stress::BranchMispredictionSpec::taken_probability);
 
+    nb::class_<kshar::stress::SimdThroughputSpec>(module, "SimdThroughputSpec")
+        .def("__init__", &init_simd_throughput_spec,
+             nb::arg("common") = kshar::stress::StressCommonConfig{},
+             nb::arg("vector_elements") = 4096U, nb::arg("force_scalar") = false)
+        .def_rw("common", &kshar::stress::SimdThroughputSpec::common)
+        .def_rw("vector_elements", &kshar::stress::SimdThroughputSpec::vector_elements)
+        .def_rw("force_scalar", &kshar::stress::SimdThroughputSpec::force_scalar);
+
+    nb::class_<kshar::stress::TlbPressureSpec>(module, "TlbPressureSpec")
+        .def("__init__", &init_tlb_pressure_spec,
+             nb::arg("common") = kshar::stress::StressCommonConfig{},
+             nb::arg("span_bytes") = 64ULL * 1024ULL * 1024ULL,
+             nb::arg("page_stride_bytes") = 4096U)
+        .def_rw("common", &kshar::stress::TlbPressureSpec::common)
+        .def_rw("span_bytes", &kshar::stress::TlbPressureSpec::span_bytes)
+        .def_rw("page_stride_bytes", &kshar::stress::TlbPressureSpec::page_stride_bytes);
+
+    nb::class_<kshar::stress::MemoryBandwidthSpec>(module, "MemoryBandwidthSpec")
+        .def("__init__", &init_memory_bandwidth_spec,
+             nb::arg("common") = kshar::stress::StressCommonConfig{},
+             nb::arg("buffer_bytes_per_thread") = 16ULL * 1024ULL * 1024ULL,
+             nb::arg("pattern") = 0U)
+        .def_rw("common", &kshar::stress::MemoryBandwidthSpec::common)
+        .def_rw("buffer_bytes_per_thread",
+                &kshar::stress::MemoryBandwidthSpec::buffer_bytes_per_thread)
+        .def_rw("pattern", &kshar::stress::MemoryBandwidthSpec::pattern);
+
     nb::class_<kshar::stress::StressResult>(module, "StressResult")
         .def(nb::init<>())
         .def_ro("status", &kshar::stress::StressResult::status)
@@ -184,6 +262,15 @@ void register_stress(nb::module_& module) {
     module.def("run_branch_misprediction", &run_branch_misprediction_py, nb::arg("spec"),
                nb::call_guard<nb::gil_scoped_release>(),
                "Execute entropy-driven branch-predictor thrashing stress kernel.");
+    module.def("run_simd_throughput", &run_simd_throughput_py, nb::arg("spec"),
+               nb::call_guard<nb::gil_scoped_release>(),
+               "Execute AVX2/NEON/scalar SIMD execution-port stress kernel.");
+    module.def("run_tlb_pressure", &run_tlb_pressure_py, nb::arg("spec"),
+               nb::call_guard<nb::gil_scoped_release>(),
+               "Execute guarded virtual-page Sattolo D-TLB pressure kernel.");
+    module.def("run_memory_bandwidth", &run_memory_bandwidth_py, nb::arg("spec"),
+               nb::call_guard<nb::gil_scoped_release>(),
+               "Execute STREAM-pattern multi-threaded memory bandwidth saturation kernel.");
 }
 
 } // namespace kshar::bindings
