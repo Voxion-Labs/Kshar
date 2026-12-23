@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "978b7b269d2d3d950c5af3ed15f2629d19ac3f77",
+  "source_commit": "baf393820980afa3fd46d21de6b0a347199bc7d7",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 122,
-    "placeholder_files": 112,
-    "completion_pct": 52.14,
-    "cpp_files_populated": 54,
+    "populated_files": 125,
+    "placeholder_files": 109,
+    "completion_pct": 53.42,
+    "cpp_files_populated": 57,
     "python_files_populated": 8,
-    "cpp_loc": 13046,
+    "cpp_loc": 13698,
     "python_loc": 911,
-    "cpp_share_pct": 93.47,
-    "python_share_pct": 6.53
+    "cpp_share_pct": 93.76,
+    "python_share_pct": 6.24
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 242683,
-      "loc": 5524
+      "bytes": 245376,
+      "loc": 5575
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 48,
-      "bytes": 385992,
-      "loc": 10857
+      "populated": 51,
+      "bytes": 409182,
+      "loc": 11509
     },
     "docker": {
       "tracked": 3,
@@ -439,6 +439,12 @@
       "sha256": "c48801f352f238c9329624a0289f586986e03357d75fa31e86cebb3805a8524b"
     },
     {
+      "path": "core/include/kshar/plugin_abi.hpp",
+      "bytes": 6277,
+      "lines": 167,
+      "sha256": "988b68232860cc3c5bed7eedb1326a4e2d78a0323dfba1592a8b66b8613f5c3a"
+    },
+    {
       "path": "core/include/kshar/stress.hpp",
       "bytes": 5444,
       "lines": 150,
@@ -587,6 +593,18 @@
       "bytes": 13555,
       "lines": 394,
       "sha256": "89c35d3cbb86f5c9582d82bc04a3f251339d62c7a0f4ecadd763bfefdef538f2"
+    },
+    {
+      "path": "core/src/plugins/registry.cpp",
+      "bytes": 6752,
+      "lines": 217,
+      "sha256": "34a52713a8f104efba259c64dd97efc4c63b2dc6b4d1119df5e109a0648f5f3f"
+    },
+    {
+      "path": "core/src/plugins/validator.cpp",
+      "bytes": 10161,
+      "lines": 268,
+      "sha256": "d1ee6a8ff8ee0f2b55e95f68331c4af28cfdefccffe155a891dcb99fc2a66c1b"
     },
     {
       "path": "core/src/stress/branch_misprediction.cpp",
