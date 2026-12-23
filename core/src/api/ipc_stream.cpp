@@ -259,7 +259,7 @@ std::string IpcFrameEncoder::format_event_ndjson(const TelemetryEvent& event) {
     if (n <= 0) {
         return "{}";
     }
-    return std::string(line_buf, static_cast<std::size_t>(std::min<int>(n, 319)));
+    return {line_buf, static_cast<std::size_t>(std::min<int>(n, 319))};
 }
 
 IpcFrameDecoder::IpcFrameDecoder(std::size_t max_buffer_bytes) noexcept
