@@ -331,6 +331,10 @@ StatusCode TraceReader::next_chunk(TraceChunk& out_chunk, bool& out_eof) {
         return StatusCode::CorruptTrace;
     }
 
+    if (file_ == nullptr && (memory_size_ - memory_offset_) < chdr.payload_bytes) {
+        return StatusCode::CorruptTrace;
+    }
+
     wire_scratch_.resize(static_cast<std::size_t>(chdr.payload_bytes));
     if (chdr.payload_bytes > 0U &&
         read_exact_bytes(wire_scratch_.data(), wire_scratch_.size()) != ReadStatus::Ok) {

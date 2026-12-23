@@ -344,4 +344,78 @@ private:
     std::vector<std::uint8_t> wire_scratch_;
 };
 
+inline constexpr std::array<std::uint8_t, 4> kIpcFrameMagic{'K', 'I', 'P', 'C'};
+inline constexpr std::uint16_t kIpcProtocolVersion = 1U;
+inline constexpr std::size_t kIpcFrameHeaderBytes = 28U;
+inline constexpr std::uint32_t kMaxIpcFramePayloadBytes = 4U * 1024U * 1024U;
+inline constexpr std::size_t kDefaultIpcDecoderMaxBytes = 8U * 1024U * 1024U;
+
+enum class IpcFrameKind : std::uint16_t {
+    EventsBatch = 1U,
+    HdrSummary = 2U,
+    Heartbeat = 3U,
+    ControlAck = 4U,
+};
+
+struct IpcDecodedFrame {
+    IpcFrameKind kind = IpcFrameKind::EventsBatch;
+    std::uint64_t sequence = 0U;
+    std::vector<TelemetryEvent> events;
+    HdrSummary hdr_summary{};
+    std::uint64_t heartbeat_timestamp_ns = 0U;
+    std::uint32_t ack_code = 0U;
+};
+
+using IpcEmitFn = StatusCode (*)(const std::uint8_t* frame_bytes, std::size_t frame_len,
+                                 void* user_ctx);
+
+// Stateless little-endian wire encoder for localhost telemetry IPC frames and NDJSON lines.
+class KSHAR_API IpcFrameEncoder {
+public:
+    [[nodiscard]] static StatusCode encode_events(const TelemetryEvent* events, std::size_t count,
+                                                  std::uint64_t sequence,
+                                                  std::vector<std::uint8_t>& out_frame);
+    [[nodiscard]] static StatusCode encode_hdr_summary(const HdrSummary& summary,
+                                                       std::uint64_t sequence,
+                                                       std::vector<std::uint8_t>& out_frame);
+    [[nodiscard]] static StatusCode encode_heartbeat(std::uint64_t timestamp_ns,
+                                                     std::uint64_t sequence,
+                                                     std::vector<std::uint8_t>& out_frame);
+    [[nodiscard]] static StatusCode encode_control_ack(std::uint32_t ack_code,
+                                                       std::uint64_t sequence,
+                                                       std::vector<std::uint8_t>& out_frame);
+    [[nodiscard]] static std::string format_event_ndjson(const TelemetryEvent& event);
+};
+
+// Bounded incremental CRC-32C-verifying decoder for chunked localhost IPC telemetry streams.
+class KSHAR_API IpcFrameDecoder {
+public:
+    explicit IpcFrameDecoder(std::size_t max_buffer_bytes = kDefaultIpcDecoderMaxBytes) noexcept;
+
+    [[nodiscard]] StatusCode feed(const std::uint8_t* data, std::size_t len);
+    [[nodiscard]] StatusCode next_frame(IpcDecodedFrame& out_frame, bool& out_need_more);
+    void reset() noexcept;
+
+    [[nodiscard]] std::size_t buffered_bytes() const noexcept;
+
+private:
+    void compact_if_needed() noexcept;
+
+    std::size_t max_buffer_bytes_ = kDefaultIpcDecoderMaxBytes;
+    std::vector<std::uint8_t> buffer_;
+    std::size_t read_offset_ = 0U;
+};
+
+[[nodiscard]] KSHAR_API StatusCode drain_spsc_to_ipc(SpscRingBuffer& ring,
+                                                     std::size_t max_events,
+                                                     std::uint64_t& next_sequence,
+                                                     IpcEmitFn emit_fn, void* user_ctx,
+                                                     std::size_t& out_drained);
+
+[[nodiscard]] KSHAR_API StatusCode drain_mpsc_to_ipc(MpscRingBuffer& ring,
+                                                     std::size_t max_events,
+                                                     std::uint64_t& next_sequence,
+                                                     IpcEmitFn emit_fn, void* user_ctx,
+                                                     std::size_t& out_drained);
+
 } // namespace kshar::telemetry

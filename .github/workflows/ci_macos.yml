@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: ci-macos-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   preflight:
@@ -24,6 +24,8 @@ jobs:
     outputs:
       cpp_ready: ${{ steps.check.outputs.cpp_ready }}
       python_ready: ${{ steps.check.outputs.python_ready }}
+      build_types: ${{ steps.check.outputs.build_types }}
+      pythons: ${{ steps.check.outputs.pythons }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,8 +38,17 @@ jobs:
           python_ready="false"
           if [ -s CMakeLists.txt ]; then cpp_ready="true"; fi
           if [ -s pyproject.toml ]; then python_ready="true"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            build_types='["Release"]'
+            pythons='["3.12"]'
+          else
+            build_types='["Debug","Release"]'
+            pythons='["3.11","3.12"]'
+          fi
           echo "cpp_ready=${cpp_ready}" >> "$GITHUB_OUTPUT"
           echo "python_ready=${python_ready}" >> "$GITHUB_OUTPUT"
+          echo "build_types=${build_types}" >> "$GITHUB_OUTPUT"
+          echo "pythons=${pythons}" >> "$GITHUB_OUTPUT"
 
   cpp_arm64:
     name: AppleClang ARM64 (${{ matrix.build_type }})
@@ -48,14 +59,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build_type: [Debug, Release]
+        build_type: ${{ fromJson(needs.preflight.outputs.build_types) }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - name: Install Ninja
-        run: brew install ninja
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          command -v ninja >/dev/null || brew install ninja
 
       - name: Configure & Build C++20 (ARM64)
         run: |
@@ -79,7 +93,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python_version: ["3.11", "3.12"]
+        python_version: ${{ fromJson(needs.preflight.outputs.pythons) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,11 +102,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python_version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
 
       - name: Build & Test Python Package (ARM64)
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          brew install ninja
+          command -v ninja >/dev/null || brew install ninja
           python -m pip install --upgrade pip
           pip install scikit-build-core nanobind numpy pytest jsonschema
-          pip install --no-build-isolation -e .
+          pip install --no-build-isolation -C cmake.define.KSHAR_ENABLE_LTO=OFF -e .
           pytest tests/python tests/integration -v --strict-markers

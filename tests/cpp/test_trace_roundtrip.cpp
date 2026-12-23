@@ -3,6 +3,7 @@
 
 #include "kshar/telemetry.hpp"
 
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cstddef>
@@ -256,6 +257,67 @@ int test_corruption_and_truncation_guards() {
     return 0;
 }
 
+StatusCode collect_ipc_frames(const std::uint8_t* frame_bytes, std::size_t frame_len,
+                              void* user_ctx) {
+    auto* sink = static_cast<std::vector<std::uint8_t>*>(user_ctx);
+    sink->insert(sink->end(), frame_bytes, frame_bytes + frame_len);
+    return StatusCode::Ok;
+}
+
+int test_ipc_stream_framing() {
+    using kshar::telemetry::IpcDecodedFrame;
+    using kshar::telemetry::IpcFrameDecoder;
+    using kshar::telemetry::IpcFrameEncoder;
+    using kshar::telemetry::IpcFrameKind;
+    using kshar::telemetry::SpscRingBuffer;
+
+    SpscRingBuffer rb(16U);
+    for (std::size_t i = 0U; i < 6U; ++i) {
+        KSHAR_CHECK(rb.try_push(make_sample_event(i)));
+    }
+
+    std::vector<std::uint8_t> wire_stream;
+    std::uint64_t next_seq = 0U;
+    std::size_t drained = 0U;
+    KSHAR_CHECK(kshar::telemetry::drain_spsc_to_ipc(rb, 16U, next_seq, &collect_ipc_frames,
+                                                    &wire_stream, drained) == StatusCode::Ok);
+    KSHAR_CHECK(drained == 6U);
+    KSHAR_CHECK(next_seq == 1U);
+
+    std::vector<std::uint8_t> hb_frame;
+    KSHAR_CHECK(IpcFrameEncoder::encode_heartbeat(999'999ULL, next_seq++, hb_frame) ==
+                StatusCode::Ok);
+    wire_stream.insert(wire_stream.end(), hb_frame.begin(), hb_frame.end());
+
+    // Feed in awkward 7-byte slices to verify incremental frame assembly.
+    IpcFrameDecoder decoder;
+    std::vector<IpcDecodedFrame> decoded;
+    for (std::size_t off = 0U; off < wire_stream.size(); off += 7U) {
+        const std::size_t n = std::min<std::size_t>(7U, wire_stream.size() - off);
+        KSHAR_CHECK(decoder.feed(wire_stream.data() + off, n) == StatusCode::Ok);
+        bool need_more = false;
+        while (true) {
+            IpcDecodedFrame frame{};
+            KSHAR_CHECK(decoder.next_frame(frame, need_more) == StatusCode::Ok);
+            if (need_more) {
+                break;
+            }
+            decoded.push_back(frame);
+        }
+    }
+
+    KSHAR_CHECK(decoded.size() == 2U);
+    KSHAR_CHECK(decoded[0].kind == IpcFrameKind::EventsBatch);
+    KSHAR_CHECK(decoded[0].events.size() == 6U);
+    KSHAR_CHECK(decoded[0].events[3].payload_u64 == make_sample_event(3U).payload_u64);
+    KSHAR_CHECK(decoded[1].kind == IpcFrameKind::Heartbeat);
+    KSHAR_CHECK(decoded[1].heartbeat_timestamp_ns == 999'999ULL);
+
+    const std::string ndjson = IpcFrameEncoder::format_event_ndjson(make_sample_event(0U));
+    KSHAR_CHECK(ndjson.find("\"metric_value\":null") != std::string::npos);
+    return 0;
+}
+
 } // namespace
 
 int main() {
@@ -266,6 +328,9 @@ int main() {
         return 1;
     }
     if (test_corruption_and_truncation_guards() != 0) {
+        return 1;
+    }
+    if (test_ipc_stream_framing() != 0) {
         return 1;
     }
     return 0;
