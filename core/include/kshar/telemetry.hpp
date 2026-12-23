@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <limits>
+#include <string>
 #include <string_view>
 #include <type_traits>
 #include <vector>
@@ -270,6 +271,77 @@ private:
     std::uint64_t events_written_ = 0U;
     std::uint64_t chunks_written_ = 0U;
     std::uint64_t bytes_written_ = 0U;
+};
+
+struct TraceEndOfStream {
+    std::uint64_t total_events_written = 0U;
+    std::uint64_t total_chunks_written = 0U;
+};
+
+struct TraceChunk {
+    TraceChunkHeader header{};
+    std::vector<TelemetryEvent> events;
+    HdrSummary hdr_summary{};
+    std::string metadata_text;
+    TraceEndOfStream eos{};
+};
+
+struct TraceStreamData {
+    TraceFileHeader file_header{};
+    std::vector<TelemetryEvent> events;
+    std::vector<HdrSummary> hdr_summaries;
+    std::vector<std::string> metadata_entries;
+    bool saw_end_of_stream = false;
+    TraceEndOfStream eos{};
+    std::uint64_t chunks_read = 0U;
+};
+
+// CRC-32C-verifying reader for .ksharbin v1 trace files and fuzzable in-memory byte spans.
+class KSHAR_API TraceReader {
+public:
+    TraceReader() noexcept = default;
+    ~TraceReader();
+
+    TraceReader(const TraceReader&) = delete;
+    TraceReader& operator=(const TraceReader&) = delete;
+    TraceReader(TraceReader&&) = delete;
+    TraceReader& operator=(TraceReader&&) = delete;
+
+    [[nodiscard]] StatusCode open(std::string_view path);
+    [[nodiscard]] StatusCode open_memory(const std::uint8_t* data, std::size_t size);
+    void close() noexcept;
+
+    [[nodiscard]] bool is_open() const noexcept;
+    [[nodiscard]] const TraceFileHeader& file_header() const noexcept;
+
+    [[nodiscard]] StatusCode next_chunk(TraceChunk& out_chunk, bool& out_eof);
+    [[nodiscard]] StatusCode read_all(TraceStreamData& out_stream);
+
+    [[nodiscard]] std::uint64_t events_read() const noexcept;
+    [[nodiscard]] std::uint64_t chunks_read() const noexcept;
+
+private:
+    enum class ReadStatus : std::uint8_t {
+        Ok = 0,
+        ExactEof = 1,
+        ShortOrError = 2,
+    };
+
+    [[nodiscard]] StatusCode parse_and_validate_header();
+    [[nodiscard]] ReadStatus read_exact_bytes(std::uint8_t* dst, std::size_t count) noexcept;
+    [[nodiscard]] bool at_stream_end() noexcept;
+
+    std::FILE* file_ = nullptr;
+    const std::uint8_t* memory_data_ = nullptr;
+    std::size_t memory_size_ = 0U;
+    std::size_t memory_offset_ = 0U;
+    bool open_ = false;
+    bool saw_eos_ = false;
+    TraceFileHeader file_header_{};
+    std::uint64_t expected_chunk_seq_ = 0U;
+    std::uint64_t events_read_ = 0U;
+    std::uint64_t chunks_read_ = 0U;
+    std::vector<std::uint8_t> wire_scratch_;
 };
 
 } // namespace kshar::telemetry
