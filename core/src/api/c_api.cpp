@@ -48,11 +48,11 @@ void copy_fixed_str(char* dst, std::size_t dst_cap, const std::string& src) noex
     if (dst == nullptr || dst_cap == 0U) {
         return;
     }
-    std::memset(dst, 0, dst_cap);
     const std::size_t n = std::min<std::size_t>(src.size(), dst_cap - 1U);
     if (n > 0U) {
-        std::memcpy(dst, src.data(), n);
+        std::copy_n(src.data(), n, dst);
     }
+    std::fill_n(dst + n, dst_cap - n, '\0');
 }
 
 [[nodiscard]] bool valid_dtype(std::uint8_t raw) noexcept {
