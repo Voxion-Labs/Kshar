@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "57c42ac40e29e3eab493eaf94cfacb3f21e468bd",
+  "source_commit": "b5a056fea015ed1ebc6bf5c8ed76d02f95b539a9",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 116,
-    "placeholder_files": 118,
-    "completion_pct": 49.57,
-    "cpp_files_populated": 48,
+    "populated_files": 118,
+    "placeholder_files": 116,
+    "completion_pct": 50.43,
+    "cpp_files_populated": 50,
     "python_files_populated": 8,
-    "cpp_loc": 10793,
+    "cpp_loc": 11571,
     "python_loc": 911,
-    "cpp_share_pct": 92.22,
-    "python_share_pct": 7.78
+    "cpp_share_pct": 92.7,
+    "python_share_pct": 7.3
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 226466,
-      "loc": 5193
+      "bytes": 229634,
+      "loc": 5258
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 44,
-      "bytes": 319988,
-      "loc": 9003
+      "populated": 45,
+      "bytes": 336131,
+      "loc": 9509
     },
     "docker": {
       "tracked": 3,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 10,
-      "bytes": 79013,
-      "loc": 2166
+      "populated": 11,
+      "bytes": 89423,
+      "loc": 2438
     }
   },
   "files": [
@@ -440,9 +440,9 @@
     },
     {
       "path": "core/include/kshar/telemetry.hpp",
-      "bytes": 10921,
-      "lines": 275,
-      "sha256": "7f91cf346f15b94df42d6e45a8b581eac9fc21d7e261f6397c09076413fde36f"
+      "bytes": 13221,
+      "lines": 347,
+      "sha256": "7022135c22b6f55c767f7465f3e10ecbf2922f3d024e1526b1a33904c5c2b36c"
     },
     {
       "path": "core/include/kshar/types.hpp",
@@ -625,6 +625,12 @@
       "sha256": "6ae6e813c7b2df983252a78a85644a807ae974dc2775588a6858dc1f40e77dc7"
     },
     {
+      "path": "core/src/telemetry/trace_reader.cpp",
+      "bytes": 13843,
+      "lines": 434,
+      "sha256": "5ca76481edc7e7beed574719236bbcb3268a19b6774b7f4540ec3ec8556a998b"
+    },
+    {
       "path": "core/src/telemetry/trace_writer.cpp",
       "bytes": 12787,
       "lines": 393,
@@ -779,6 +785,12 @@
       "bytes": 14700,
       "lines": 401,
       "sha256": "24fb40873eceb2e7c3d61b4754b33d783e7a5ff1a182b029aa2ded6d0613e180"
+    },
+    {
+      "path": "tests/cpp/test_trace_roundtrip.cpp",
+      "bytes": 10410,
+      "lines": 272,
+      "sha256": "f440245dcc5b9734c7b14d58e22958c4ad0a379ef9efe98f52b8793ee5892f48"
     },
     {
       "path": "tests/cpp/test_watchdog_abort.cpp",
