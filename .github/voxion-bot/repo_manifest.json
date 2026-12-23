@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "b5a056fea015ed1ebc6bf5c8ed76d02f95b539a9",
+  "source_commit": "f27bff73a030002551f769475b85782b67d56ee2",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 118,
-    "placeholder_files": 116,
-    "completion_pct": 50.43,
-    "cpp_files_populated": 50,
+    "populated_files": 120,
+    "placeholder_files": 114,
+    "completion_pct": 51.28,
+    "cpp_files_populated": 52,
     "python_files_populated": 8,
-    "cpp_loc": 11571,
+    "cpp_loc": 12191,
     "python_loc": 911,
-    "cpp_share_pct": 92.7,
-    "python_share_pct": 7.3
+    "cpp_share_pct": 93.05,
+    "python_share_pct": 6.95
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 229634,
-      "loc": 5258
+      "bytes": 233589,
+      "loc": 5341
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 45,
-      "bytes": 336131,
-      "loc": 9509
+      "populated": 46,
+      "bytes": 356184,
+      "loc": 10002
     },
     "docker": {
       "tracked": 3,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 11,
-      "bytes": 89423,
-      "loc": 2438
+      "populated": 12,
+      "bytes": 94131,
+      "loc": 2565
     }
   },
   "files": [
@@ -224,9 +224,9 @@
     },
     {
       "path": ".github/workflows/ci_macos.yml",
-      "bytes": 2731,
-      "lines": 98,
-      "sha256": "f5f9c00abd41dcd980e871c64dcb3beb1e762db2242c211b11450a7cadcce986"
+      "bytes": 3513,
+      "lines": 116,
+      "sha256": "dcf4aa20a085461b7de47ec779fcfd46bc660bb090fb50cd391df8345ac911e0"
     },
     {
       "path": ".github/workflows/ci_windows.yml",
@@ -440,9 +440,9 @@
     },
     {
       "path": "core/include/kshar/telemetry.hpp",
-      "bytes": 13221,
-      "lines": 347,
-      "sha256": "7022135c22b6f55c767f7465f3e10ecbf2922f3d024e1526b1a33904c5c2b36c"
+      "bytes": 16845,
+      "lines": 421,
+      "sha256": "2a103219ccaa24427b5bca148971092c1e0759ac57915be3b2a33a0e514ca48e"
     },
     {
       "path": "core/include/kshar/types.hpp",
@@ -461,6 +461,12 @@
       "bytes": 7059,
       "lines": 209,
       "sha256": "22d77cf1c19e3fefab1723e7647ae290ba2bcc8b8887f0cf68b0abac4c601c0b"
+    },
+    {
+      "path": "core/src/api/ipc_stream.cpp",
+      "bytes": 16297,
+      "lines": 415,
+      "sha256": "b51cba5f2768774945980415c8269017d9a878a32b5500ea987472474b367861"
     },
     {
       "path": "core/src/engine/prng.cpp",
@@ -626,9 +632,9 @@
     },
     {
       "path": "core/src/telemetry/trace_reader.cpp",
-      "bytes": 13843,
-      "lines": 434,
-      "sha256": "5ca76481edc7e7beed574719236bbcb3268a19b6774b7f4540ec3ec8556a998b"
+      "bytes": 13975,
+      "lines": 438,
+      "sha256": "aba88f39a8aba553a6320823d0565d97c46b9cd75f60346d67b0894ec3860f9e"
     },
     {
       "path": "core/src/telemetry/trace_writer.cpp",
@@ -788,15 +794,21 @@
     },
     {
       "path": "tests/cpp/test_trace_roundtrip.cpp",
-      "bytes": 10410,
-      "lines": 272,
-      "sha256": "f440245dcc5b9734c7b14d58e22958c4ad0a379ef9efe98f52b8793ee5892f48"
+      "bytes": 13011,
+      "lines": 337,
+      "sha256": "f751427a07c612f03aa6bf8acdaffd67f2f3e2e5ee14b3a6267da1e7d8791818"
     },
     {
       "path": "tests/cpp/test_watchdog_abort.cpp",
       "bytes": 10976,
       "lines": 294,
       "sha256": "8cd6f3f9db00af3dbba1c02e8514dd08539eec14112609bd292686e5065346e8"
+    },
+    {
+      "path": "tests/fuzz/fuzz_trace_reader.cpp",
+      "bytes": 2107,
+      "lines": 62,
+      "sha256": "96259ed461920581365c6b7855ce2fba9649a8650aceef0b5899f915cd11d1b0"
     },
     {
       "path": "tests/python/conftest.py",
