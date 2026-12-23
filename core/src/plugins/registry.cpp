@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <mutex>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -146,8 +147,8 @@ void PluginRegistry::clear() noexcept {
         drained.swap(plugins_);
     }
 
-    for (auto it = drained.rbegin(); it != drained.rend(); ++it) {
-        release_record_resources(*it);
+    for (auto& record : std::ranges::reverse_view(drained)) {
+        release_record_resources(record);
     }
 }
 
