@@ -164,4 +164,10 @@ private:
     std::vector<LoadedPluginRecord> plugins_;
 };
 
+// Dynamically load, ABI-validate, initialize, and register a native shared plugin (.so/.dylib/.dll).
+[[nodiscard]] KSHAR_API StatusCode load_native_plugin(PluginRegistry& registry,
+                                                      std::string_view library_path,
+                                                      std::string* out_plugin_id = nullptr,
+                                                      std::string* out_error = nullptr);
+
 } // namespace kshar::plugins
