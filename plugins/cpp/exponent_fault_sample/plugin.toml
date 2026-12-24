@@ -1,0 +1,16 @@
+schema_version = 1
+
+[plugin]
+id = "voxion.exponent_fault_sample"
+name = "IEEE-754 High-Order Exponent Fault Sample"
+version = "1.0.0"
+author = "Voxion Labs"
+kind = "fault_model"
+runtime = "cpp20"
+entrypoint = "kshar_plugin_entry"
+library = "exponent_fault_sample"
+description = "Zero-copy strided tensor plugin flipping upper IEEE-754 exponent bits in FP32/FP64 buffers."
+
+[defaults]
+intensity = 0.25
+supported_dtypes = ["float32", "float64"]

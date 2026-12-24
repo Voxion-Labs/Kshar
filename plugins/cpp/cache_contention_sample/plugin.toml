@@ -1,0 +1,18 @@
+schema_version = 1
+
+[plugin]
+id = "voxion.cache_contention_sample"
+name = "Cache-Line Coherency Contention Sample"
+version = "1.0.0"
+author = "Voxion Labs"
+kind = "stress_kernel"
+runtime = "cpp20"
+entrypoint = "kshar_plugin_entry"
+library = "cache_contention_sample"
+description = "Co-scheduled multi-threaded 64-byte cache-line false-sharing contention stress plugin."
+
+[defaults]
+threads = 2
+duration_ms = 50
+max_iterations = 4096
+shared_counters = 8
