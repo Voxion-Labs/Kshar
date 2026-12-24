@@ -51,8 +51,6 @@ class NumpyModelAdapter(BaseModelAdapter):
                 raise KsharValidationError(f"Duplicate target name '{name}'")
 
             arr = np.array(raw_val, copy=True) if copy_inputs else np.asarray(raw_val)
-            if not isinstance(arr, np.ndarray):
-                raise KsharValidationError(f"Target '{name}' did not convert to numpy.ndarray")
             if arr.ndim > 8:
                 raise KsharValidationError(
                     f"Target '{name}' exceeds maximum supported tensor rank 8 (got {arr.ndim})"

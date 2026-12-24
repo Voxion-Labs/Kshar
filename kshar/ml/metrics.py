@@ -165,7 +165,7 @@ def compute_ulp_distance(baseline: ArrayLike, perturbed: ArrayLike) -> NDArray[n
     non_finite = (~np.isfinite(b_cont)) | (~np.isfinite(p_cont))
     if np.any(non_finite):
         identical_bits = b_bits == p_bits
-        sentinel = np.uint64(np.iinfo(np.uint64).max)
+        sentinel = np.uint64(0xFFFFFFFFFFFFFFFF)
         dist = np.where(non_finite & (~identical_bits), sentinel, dist).astype(
             np.uint64, copy=False
         )
