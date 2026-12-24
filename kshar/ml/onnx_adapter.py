@@ -77,6 +77,23 @@ class OnnxModelAdapter(BaseModelAdapter):
         self._model_proto: Any = None
         self._initializer_protos: dict[str, Any] = {}
         self._dirty_initializers: set[str] = set()
+        self._targets: dict[str, NDArray[Any]] = {}
+        self._snapshots: dict[str, NDArray[Any]] = {}
+        self._input_keys: set[str] = set()
+
+        if input_tensors:
+            for raw_name, raw_arr in input_tensors.items():
+                name = str(raw_name).strip()
+                if not name:
+                    raise KsharValidationError("Input target names must be non-empty")
+                arr = np.array(raw_arr, copy=True)
+                if arr.ndim > 8:
+                    raise KsharValidationError(f"Input '{name}' exceeds max tensor rank 8")
+                if not arr.flags.writeable:
+                    raise KsharBufferError(f"Input '{name}' must be writable")
+                self._targets[name] = arr
+                self._snapshots[name] = arr.copy()
+                self._input_keys.add(name)
 
         if isinstance(session_or_path, (str, Path)):
             model_path = Path(session_or_path)
@@ -96,36 +113,6 @@ class OnnxModelAdapter(BaseModelAdapter):
                 )
             self._session = session_or_path
 
-        self._targets: dict[str, NDArray[Any]] = {}
-        self._snapshots: dict[str, NDArray[Any]] = {}
-        self._input_keys: set[str] = set()
-
-        if input_tensors:
-            for raw_name, raw_arr in input_tensors.items():
-                name = str(raw_name).strip()
-                if not name:
-                    raise KsharValidationError("Input target names must be non-empty")
-                arr = np.array(raw_arr, copy=True)
-                if arr.ndim > 8:
-                    raise KsharValidationError(f"Input '{name}' exceeds max tensor rank 8")
-                if not arr.flags.writeable:
-                    raise KsharBufferError(f"Input '{name}' must be writable")
-                self._targets[name] = arr
-                self._snapshots[name] = arr.copy()
-                self._input_keys.add(name)
-
-        if self._model_proto is not None:
-            for init_name, proto in self._initializer_protos.items():
-                arr = np.array(self._onnx_nb.to_array(proto), copy=True)
-                if arr.ndim <= 8 and np.issubdtype(arr.dtype, np.floating):
-                    target_key = (
-                        init_name if init_name not in self._targets else f"init.{init_name}"
-                    )
-                    self._targets[target_key] = arr
-                    self._snapshots[target_key] = arr.copy()
-                    if target_key != init_name:
-                        self._initializer_protos[target_key] = proto
-
         if not self._targets:
             raise KsharValidationError(
                 "OnnxModelAdapter has no injectable targets; supply input_tensors or enable "
@@ -137,7 +124,13 @@ class OnnxModelAdapter(BaseModelAdapter):
         self._onnx_nb = importlib.import_module("onnx.numpy_helper")
         self._model_proto = self._onnx.load(str(model_path))
         for initializer in self._model_proto.graph.initializer:
-            self._initializer_protos[str(initializer.name)] = initializer
+            init_name = str(initializer.name)
+            arr = np.array(self._onnx_nb.to_array(initializer), copy=True)
+            if arr.ndim <= 8 and np.issubdtype(arr.dtype, np.floating):
+                target_key = init_name if init_name not in self._targets else f"init.{init_name}"
+                self._initializer_protos[target_key] = initializer
+                self._targets[target_key] = arr
+                self._snapshots[target_key] = arr.copy()
 
     @property
     def backend_name(self) -> str:
