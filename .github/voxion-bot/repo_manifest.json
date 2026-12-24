@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "2b4d3ca8ef382e620067d372cd8e259331a106c8",
+  "source_commit": "dbf0ba70feb98e3f6568757d8dc57d616217ae83",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 131,
-    "placeholder_files": 103,
-    "completion_pct": 55.98,
-    "cpp_files_populated": 62,
+    "populated_files": 137,
+    "placeholder_files": 97,
+    "completion_pct": 58.55,
+    "cpp_files_populated": 64,
     "python_files_populated": 8,
-    "cpp_loc": 14579,
+    "cpp_loc": 14923,
     "python_loc": 939,
-    "cpp_share_pct": 93.95,
-    "python_share_pct": 6.05
+    "cpp_share_pct": 94.08,
+    "python_share_pct": 5.92
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 254916,
-      "loc": 5770
+      "bytes": 258392,
+      "loc": 5844
     },
     "_root": {
       "tracked": 22,
@@ -90,9 +90,9 @@
     },
     "plugins": {
       "tracked": 8,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 6,
+      "bytes": 15975,
+      "loc": 467
     },
     "profiles": {
       "tracked": 5,
@@ -761,6 +761,42 @@
       "bytes": 1324,
       "lines": 32,
       "sha256": "940828a1a6a2a4f5597fd28b36929026ce24272279602da0b9ea9ec7640fa760"
+    },
+    {
+      "path": "plugins/cpp/cache_contention_sample/CMakeLists.txt",
+      "bytes": 1625,
+      "lines": 46,
+      "sha256": "f7f0701320e27e9d6be50c46256ce2c2cb2d2bf0a1538724be4dcd8d8ee5ecc0"
+    },
+    {
+      "path": "plugins/cpp/cache_contention_sample/plugin.cpp",
+      "bytes": 6144,
+      "lines": 177,
+      "sha256": "b60d9c8eddad4bb9ea24be5a2802c9bffca3ec8a1545cb818fc038ccb200b3cf"
+    },
+    {
+      "path": "plugins/cpp/cache_contention_sample/plugin.toml",
+      "bytes": 453,
+      "lines": 18,
+      "sha256": "94f5fce68c6ad40ecfaaf778b24a4d84005ad28d9976bb181be7cdb0bbcf1fd6"
+    },
+    {
+      "path": "plugins/cpp/exponent_fault_sample/CMakeLists.txt",
+      "bytes": 1503,
+      "lines": 43,
+      "sha256": "67a58d651f355786edf2d146c1df20090f1a88092220e7b6c2aae8347aca3574"
+    },
+    {
+      "path": "plugins/cpp/exponent_fault_sample/plugin.cpp",
+      "bytes": 5807,
+      "lines": 167,
+      "sha256": "e0766f872454982dcbfd7ec8cd256be9d9036d5557caee7832768c407aff653b"
+    },
+    {
+      "path": "plugins/cpp/exponent_fault_sample/plugin.toml",
+      "bytes": 443,
+      "lines": 16,
+      "sha256": "5f88d29d1a1adb2357feb9c71eae7a1110ed366377ea0daf2f3bbc81ec9d923e"
     },
     {
       "path": "pyproject.toml",
