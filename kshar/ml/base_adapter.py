@@ -15,6 +15,7 @@ from numpy.typing import NDArray
 from kshar import require_core
 from kshar.config import DEFAULT_SEED
 from kshar.exceptions import KsharBufferError, KsharValidationError
+from kshar.ml.metrics import NumericalDriftReport, compute_numerical_drift
 
 
 @dataclass(frozen=True, slots=True)
@@ -182,6 +183,37 @@ class BaseModelAdapter(ABC):
     @abstractmethod
     def restore_all(self) -> None:
         """Restore every registered target tensor back to its clean baseline snapshot."""
+
+    def evaluate_fault(
+        self,
+        inputs: Any,
+        target_name: str,
+        *,
+        region: Any = "any",
+        explicit_bit_index: int = 0,
+        bits_per_element: int = 1,
+        injection_rate: float = 0.0,
+        target_count: int = 0,
+        seed: int | None = None,
+        baseline_output: NDArray[Any] | None = None,
+    ) -> tuple[InjectionOutcome, NumericalDriftReport]:
+        """Inject one reversible fault on ``target_name`` and measure output drift."""
+        ref = baseline_output if baseline_output is not None else self.forward(inputs)
+        try:
+            outcome = self.inject_bitflips(
+                target_name,
+                region=region,
+                explicit_bit_index=explicit_bit_index,
+                bits_per_element=bits_per_element,
+                injection_rate=injection_rate,
+                target_count=target_count,
+                seed=seed,
+            )
+            perturbed = self.forward(inputs)
+            drift = compute_numerical_drift(ref, perturbed)
+            return outcome, drift
+        finally:
+            self.restore_target(target_name)
 
     def __enter__(self) -> BaseModelAdapter:
         return self

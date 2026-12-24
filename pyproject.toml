@@ -100,3 +100,7 @@ python_version = "3.11"
 strict = true
 warn_unused_configs = true
 warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "onnxruntime", "onnxruntime.*", "onnx", "onnx.*"]
+ignore_missing_imports = true

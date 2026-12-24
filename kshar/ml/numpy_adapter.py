@@ -19,7 +19,6 @@ from kshar.ml.base_adapter import (
     TensorTargetSpec,
     inject_host_buffer,
 )
-from kshar.ml.metrics import NumericalDriftReport, compute_numerical_drift
 
 NumpyForwardFn = Callable[[Mapping[str, NDArray[Any]], Any], ArrayLike]
 
@@ -125,34 +124,3 @@ class NumpyModelAdapter(BaseModelAdapter):
     def restore_all(self) -> None:
         for name, buf in self._params.items():
             np.copyto(buf, self._snapshots[name])
-
-    def evaluate_fault(
-        self,
-        inputs: Any,
-        target_name: str,
-        *,
-        region: Any = "any",
-        explicit_bit_index: int = 0,
-        bits_per_element: int = 1,
-        injection_rate: float = 0.0,
-        target_count: int = 0,
-        seed: int | None = None,
-        baseline_output: NDArray[Any] | None = None,
-    ) -> tuple[InjectionOutcome, NumericalDriftReport]:
-        """Inject a single reversible fault on ``target_name`` and measure output drift."""
-        ref = baseline_output if baseline_output is not None else self.forward(inputs)
-        try:
-            outcome = self.inject_bitflips(
-                target_name,
-                region=region,
-                explicit_bit_index=explicit_bit_index,
-                bits_per_element=bits_per_element,
-                injection_rate=injection_rate,
-                target_count=target_count,
-                seed=seed,
-            )
-            perturbed = self.forward(inputs)
-            drift = compute_numerical_drift(ref, perturbed)
-            return outcome, drift
-        finally:
-            self.restore_target(target_name)
