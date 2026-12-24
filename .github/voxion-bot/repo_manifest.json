@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "de42489052a30b719fa9a8451ae9e981482a729c",
+  "source_commit": "2b4d3ca8ef382e620067d372cd8e259331a106c8",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 128,
-    "placeholder_files": 106,
-    "completion_pct": 54.7,
-    "cpp_files_populated": 60,
+    "populated_files": 131,
+    "placeholder_files": 103,
+    "completion_pct": 55.98,
+    "cpp_files_populated": 62,
     "python_files_populated": 8,
-    "cpp_loc": 14260,
-    "python_loc": 911,
-    "cpp_share_pct": 94.0,
-    "python_share_pct": 6.0
+    "cpp_loc": 14579,
+    "python_loc": 939,
+    "cpp_share_pct": 93.95,
+    "python_share_pct": 6.05
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 251519,
-      "loc": 5698
+      "bytes": 254916,
+      "loc": 5770
     },
     "_root": {
       "tracked": 22,
@@ -54,9 +54,9 @@
     },
     "core": {
       "tracked": 54,
-      "populated": 53,
-      "bytes": 418721,
-      "loc": 11783
+      "populated": 54,
+      "bytes": 427641,
+      "loc": 12021
     },
     "docker": {
       "tracked": 3,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 13,
-      "bytes": 105351,
-      "loc": 2853
+      "populated": 15,
+      "bytes": 110549,
+      "loc": 2986
     }
   },
   "files": [
@@ -380,15 +380,21 @@
     },
     {
       "path": "core/bindings/bind_fault.cpp",
-      "bytes": 12314,
-      "lines": 337,
-      "sha256": "5b2e2f9ee133f0a974a1b6a306ae9d4815c42fee1245e1bc19d9121d0c938cfc"
+      "bytes": 12571,
+      "lines": 346,
+      "sha256": "39fc9e35bbfcc3500099cd8f1a387ce100f2fcfaf57ab94046758d917d864c64"
     },
     {
       "path": "core/bindings/bind_hal.cpp",
       "bytes": 8426,
       "lines": 166,
       "sha256": "650a9bbe71450f9c5a47f841ec6f51b20313d767efbbec5ec8393f89518ff1b3"
+    },
+    {
+      "path": "core/bindings/bind_plugins.cpp",
+      "bytes": 8417,
+      "lines": 218,
+      "sha256": "82865ad0cde945f3f9dec5f79405358de1e71f2e92b0b2d9377072d9dee025f0"
     },
     {
       "path": "core/bindings/bind_stress.cpp",
@@ -602,9 +608,9 @@
     },
     {
       "path": "core/src/plugins/loader_win32.cpp",
-      "bytes": 5081,
-      "lines": 142,
-      "sha256": "ea19f553291346ce0b267410e6992153c4cd4f0a98a17ff4ea85da231663a74a"
+      "bytes": 5327,
+      "lines": 153,
+      "sha256": "c4f47b9c6ea9041dbeed383078b301ab323c2d1566fa3611c7d7663f3a47a7c2"
     },
     {
       "path": "core/src/plugins/registry.cpp",
@@ -853,6 +859,18 @@
       "sha256": "8cd6f3f9db00af3dbba1c02e8514dd08539eec14112609bd292686e5065346e8"
     },
     {
+      "path": "tests/fuzz/CMakeLists.txt",
+      "bytes": 775,
+      "lines": 24,
+      "sha256": "602818c1b72b3243ac2ff619567ab0601e0e00250d2262cb326e0d19bb2484be"
+    },
+    {
+      "path": "tests/fuzz/fuzz_plugin_validator.cpp",
+      "bytes": 3297,
+      "lines": 81,
+      "sha256": "4210f5f8f01706389df8317851257e688b572c97d69677b0badf812472f272d2"
+    },
+    {
       "path": "tests/fuzz/fuzz_trace_reader.cpp",
       "bytes": 2107,
       "lines": 62,
@@ -866,9 +884,9 @@
     },
     {
       "path": "tests/python/test_bindings_zerocopy.py",
-      "bytes": 12306,
-      "lines": 352,
-      "sha256": "72dae010e5f33378efac49d8701fae229dd18d118c29b4c38569048b2aa42694"
+      "bytes": 13432,
+      "lines": 380,
+      "sha256": "34e463c6e6717df203ecba5b85f5b88491318804fb499064bf8720ffe2905bc6"
     },
     {
       "path": "vcpkg.json",
