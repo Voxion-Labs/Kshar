@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "dbf0ba70feb98e3f6568757d8dc57d616217ae83",
+  "source_commit": "3146714959402b908236e961b093daef75957d9f",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 137,
-    "placeholder_files": 97,
-    "completion_pct": 58.55,
-    "cpp_files_populated": 64,
-    "python_files_populated": 8,
-    "cpp_loc": 14923,
-    "python_loc": 939,
-    "cpp_share_pct": 94.08,
-    "python_share_pct": 5.92
+    "populated_files": 147,
+    "placeholder_files": 87,
+    "completion_pct": 62.82,
+    "cpp_files_populated": 69,
+    "python_files_populated": 9,
+    "cpp_loc": 15884,
+    "python_loc": 1083,
+    "cpp_share_pct": 93.62,
+    "python_share_pct": 6.38
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 258392,
-      "loc": 5844
+      "bytes": 262610,
+      "loc": 5936
     },
     "_root": {
       "tracked": 22,
@@ -36,9 +36,9 @@
     },
     "apps": {
       "tracked": 5,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 5,
+      "bytes": 31722,
+      "loc": 822
     },
     "benchmarks": {
       "tracked": 3,
@@ -72,9 +72,9 @@
     },
     "examples": {
       "tracked": 7,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 4,
+      "bytes": 6954,
+      "loc": 214
     },
     "kshar": {
       "tracked": 53,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 15,
-      "bytes": 110549,
-      "loc": 2986
+      "populated": 16,
+      "bytes": 115893,
+      "loc": 3130
     }
   },
   "files": [
@@ -323,6 +323,36 @@
       "bytes": 6,
       "lines": 1,
       "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
+    {
+      "path": "apps/CMakeLists.txt",
+      "bytes": 192,
+      "lines": 4,
+      "sha256": "df3368eadbf3c8a30007d7297907e4839e2c6824493f0c79f8c7d4ebacc5d413"
+    },
+    {
+      "path": "apps/kshar-cli/CMakeLists.txt",
+      "bytes": 608,
+      "lines": 23,
+      "sha256": "b2733fd7f69a33be4065e763073dd19bf0f7aad6a3b9e68d25da2affdce2a5a9"
+    },
+    {
+      "path": "apps/kshar-cli/arg_parser.cpp",
+      "bytes": 10909,
+      "lines": 327,
+      "sha256": "0c3dfb352e91f9bc85ed77c82ae34e63478c541dbab37117b3a33b96f063c978"
+    },
+    {
+      "path": "apps/kshar-cli/console_sink.cpp",
+      "bytes": 9290,
+      "lines": 172,
+      "sha256": "07207c3d077e9d7b4e7ac39c314e348a2af6648255d9cca87816f4ccc03bb9c2"
+    },
+    {
+      "path": "apps/kshar-cli/main.cpp",
+      "bytes": 10723,
+      "lines": 296,
+      "sha256": "b10176d87896ffbb3d50fb813ff288e8aac8ed1cc590738aff2d9c058582834b"
     },
     {
       "path": "benchmarks/bench_ringbuffer_latency.cpp",
@@ -709,6 +739,30 @@
       "sha256": "77b8da557751d2a2a2503ac49cc6f1c15c660beeaf8e67c031f51bea133b43f2"
     },
     {
+      "path": "examples/01_cpp_embed/CMakeLists.txt",
+      "bytes": 858,
+      "lines": 24,
+      "sha256": "8ca1d2a6e26e625d8ab4662dfc5800a1eff71d6324744b56955ce98a46a354b2"
+    },
+    {
+      "path": "examples/01_cpp_embed/main.cpp",
+      "bytes": 2677,
+      "lines": 78,
+      "sha256": "77faf03bcaec7ee5cb4348ceae2b67f16a1838ed4ebbd737db2517c6ce055779"
+    },
+    {
+      "path": "examples/02_c_ffi_minimal/CMakeLists.txt",
+      "bytes": 850,
+      "lines": 24,
+      "sha256": "796b18d8d0e90c900f87ae0279cd921ce28d24155b35b775e188058ab544fbf5"
+    },
+    {
+      "path": "examples/02_c_ffi_minimal/main.c",
+      "bytes": 2569,
+      "lines": 88,
+      "sha256": "f991722df46fd7e0eadcc303b47fca9f380c4c75d619d0710046f99e44921a4b"
+    },
+    {
       "path": "kshar/__init__.py",
       "bytes": 2178,
       "lines": 77,
@@ -911,6 +965,12 @@
       "bytes": 2107,
       "lines": 62,
       "sha256": "96259ed461920581365c6b7855ce2fba9649a8650aceef0b5899f915cd11d1b0"
+    },
+    {
+      "path": "tests/integration/test_c_api_abi_compat.py",
+      "bytes": 5344,
+      "lines": 144,
+      "sha256": "01056c0f4d58c1f94eeff50cf96a9da65bcb35a1c694f01d55fa8b346af4df7c"
     },
     {
       "path": "tests/python/conftest.py",
