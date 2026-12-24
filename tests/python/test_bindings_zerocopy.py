@@ -350,3 +350,31 @@ def test_telemetry_phase12_bindings(core_module: ModuleType) -> None:
     assert hist.total_count() == 1004
     hist.reset()
     assert hist.total_count() == 0
+
+
+def test_plugins_phase15_bindings(core_module: ModuleType) -> None:
+    assert core_module.is_valid_plugin_id("voxion.cache_contention_sample")
+    assert not core_module.is_valid_plugin_id("../bad_id")
+    assert core_module.is_valid_semver("1.0.0")
+    assert not core_module.is_valid_semver("01.0.0")
+
+    status_short, err_short = core_module.validate_plugin_descriptor_bytes(b"short")
+    assert status_short == core_module.StatusCode.PLUGIN_ABI_MISMATCH
+    assert err_short
+
+    reg = core_module.PluginRegistry()
+    assert len(reg) == 0
+    assert reg.count() == 0
+    assert not reg.contains("voxion.missing")
+    assert reg.list_plugins() == []
+    assert reg.unload("voxion.missing") == core_module.StatusCode.OUT_OF_BOUNDS
+
+    rc_empty, pid_empty, err_empty = reg.try_load_native("")
+    assert rc_empty == core_module.StatusCode.INVALID_ARGUMENT
+    assert pid_empty == ""
+    assert err_empty
+
+    rc_missing, pid_missing, err_missing = reg.try_load_native("/nonexistent_kshar/plugin.so")
+    assert rc_missing == core_module.StatusCode.PLUGIN_LOAD_FAILED
+    assert pid_missing == ""
+    assert err_missing

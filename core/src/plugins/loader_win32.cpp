@@ -9,7 +9,10 @@
 #include <limits>
 #include <string>
 #include <string_view>
+
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 
 namespace kshar::plugins {
 
@@ -21,6 +24,7 @@ void set_loader_error(std::string* out_error, std::string_view msg) {
     }
 }
 
+#if defined(_WIN32)
 [[nodiscard]] std::string format_win32_error(DWORD err_code, std::string_view fallback) {
     LPSTR msg_buf = nullptr;
     const DWORD flags =
@@ -60,6 +64,7 @@ void win32_unload_handle(void* native_handle) noexcept {
         static_cast<void>(FreeLibrary(static_cast<HMODULE>(native_handle)));
     }
 }
+#endif
 
 } // namespace
 
@@ -76,6 +81,7 @@ StatusCode load_native_plugin(PluginRegistry& registry, std::string_view library
         return StatusCode::InvalidArgument;
     }
 
+#if defined(_WIN32)
     std::wstring wide_path;
     if (!utf8_to_wide(library_path, wide_path)) {
         set_loader_error(out_error, "invalid UTF-8 native plugin library path");
@@ -137,6 +143,11 @@ StatusCode load_native_plugin(PluginRegistry& registry, std::string_view library
         out_plugin_id->assign(desc->plugin_id);
     }
     return StatusCode::Ok;
+#else
+    static_cast<void>(registry);
+    set_loader_error(out_error, "Win32 plugin loader unavailable on non-Windows host");
+    return StatusCode::NotSupported;
+#endif
 }
 
 } // namespace kshar::plugins

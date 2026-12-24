@@ -231,6 +231,15 @@ kshar::StatusCode build_view_from_ndarray(const nb::ndarray<nb::device::cpu>& ar
     return kshar::StatusCode::Ok;
 }
 
+} // namespace
+
+kshar::StatusCode tensor_view_from_ndarray_py(const nb::ndarray<nb::device::cpu>& arr,
+                                               kshar::TensorView& out_view) noexcept {
+    return build_view_from_ndarray(arr, out_view);
+}
+
+namespace {
+
 std::uint64_t resolve_bit_mask_py(kshar::DType dtype, const kshar::fault::BitFlipSpec& spec,
                                   kshar::DeterministicRng& rng) {
     std::uint64_t mask = 0ULL;
