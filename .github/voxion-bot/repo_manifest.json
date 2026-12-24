@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "93b9d6d1b1ca4a1bf803077c8868ca851df660a8",
+  "source_commit": "cdd7c118f3e25a5cffa78a4e73c94bfa7312aae0",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 154,
-    "placeholder_files": 80,
-    "completion_pct": 65.81,
+    "populated_files": 158,
+    "placeholder_files": 76,
+    "completion_pct": 67.52,
     "cpp_files_populated": 69,
-    "python_files_populated": 16,
+    "python_files_populated": 20,
     "cpp_loc": 15884,
-    "python_loc": 2905,
-    "cpp_share_pct": 84.54,
-    "python_share_pct": 15.46
+    "python_loc": 3447,
+    "cpp_share_pct": 82.17,
+    "python_share_pct": 17.83
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 280057,
-      "loc": 6314
+      "bytes": 282779,
+      "loc": 6366
     },
     "_root": {
       "tracked": 22,
@@ -42,9 +42,9 @@
     },
     "benchmarks": {
       "tracked": 3,
-      "populated": 1,
-      "bytes": 11295,
-      "loc": 300
+      "populated": 2,
+      "bytes": 16216,
+      "loc": 447
     },
     "cmake": {
       "tracked": 6,
@@ -72,9 +72,9 @@
     },
     "examples": {
       "tracked": 7,
-      "populated": 4,
-      "bytes": 6954,
-      "loc": 214
+      "populated": 6,
+      "bytes": 11909,
+      "loc": 362
     },
     "kshar": {
       "tracked": 53,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 16,
-      "bytes": 115939,
-      "loc": 3133
+      "populated": 17,
+      "bytes": 124837,
+      "loc": 3380
     }
   },
   "files": [
@@ -353,6 +353,12 @@
       "bytes": 10723,
       "lines": 296,
       "sha256": "b10176d87896ffbb3d50fb813ff288e8aac8ed1cc590738aff2d9c058582834b"
+    },
+    {
+      "path": "benchmarks/bench_injector_overhead.py",
+      "bytes": 4921,
+      "lines": 147,
+      "sha256": "f89e5deeafcbcc2206364de269b143234b39cf696f4694884e9de427c5bd48d7"
     },
     {
       "path": "benchmarks/bench_ringbuffer_latency.cpp",
@@ -763,6 +769,18 @@
       "sha256": "f991722df46fd7e0eadcc303b47fca9f380c4c75d619d0710046f99e44921a4b"
     },
     {
+      "path": "examples/03_python_numpy_sdc.py",
+      "bytes": 3121,
+      "lines": 91,
+      "sha256": "87ae97fbf7be973c9aee1875fbe4879c1e00ae0a8608ca51be40d292679db9c3"
+    },
+    {
+      "path": "examples/04_pytorch_sensitivity_scan.py",
+      "bytes": 1834,
+      "lines": 57,
+      "sha256": "0dae9d8103280279739a4a3fc8a751c5399c2df976b7c9801e3f7442a7684db2"
+    },
+    {
       "path": "kshar/__init__.py",
       "bytes": 2178,
       "lines": 77,
@@ -1025,6 +1043,12 @@
       "bytes": 13432,
       "lines": 380,
       "sha256": "34e463c6e6717df203ecba5b85f5b88491318804fb499064bf8720ffe2905bc6"
+    },
+    {
+      "path": "tests/python/test_ml_sensitivity.py",
+      "bytes": 8898,
+      "lines": 247,
+      "sha256": "25cf47899469ec555612c7ef984c72d1ea4beec3cba2b1b25ef8e6217d4bfa45"
     },
     {
       "path": "vcpkg.json",
