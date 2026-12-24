@@ -9,9 +9,9 @@ import ctypes
 import os
 import re
 from pathlib import Path
-from types import ModuleType
-
 import pytest
+
+import kshar
 
 
 class _SeedKeyCT(ctypes.Structure):
@@ -83,7 +83,9 @@ class _TopologyCT(ctypes.Structure):
 
 
 @pytest.mark.integration
-def test_c_api_header_and_struct_abi_parity(repo_root: Path, core_module: ModuleType) -> None:
+def test_c_api_header_and_struct_abi_parity() -> None:
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    core_module = kshar.require_core()
     header_path = repo_root / "core" / "include" / "kshar" / "kshar_c_api.h"
     header_text = header_path.read_text(encoding="utf-8")
 
