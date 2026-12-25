@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "c2b91f19359bd1a3d1f655fe82bbdc5b12a3e684",
+  "source_commit": "1b1ff107e5a8b8865b67a6c0fe1952205178a71f",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 158,
-    "placeholder_files": 76,
-    "completion_pct": 67.52,
+    "populated_files": 161,
+    "placeholder_files": 73,
+    "completion_pct": 68.8,
     "cpp_files_populated": 69,
     "python_files_populated": 20,
     "cpp_loc": 15884,
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 286390,
-      "loc": 6444
+      "bytes": 288816,
+      "loc": 6483
     },
     "_root": {
       "tracked": 22,
@@ -102,9 +102,9 @@
     },
     "schemas": {
       "tracked": 4,
-      "populated": 1,
-      "bytes": 5122,
-      "loc": 103
+      "populated": 4,
+      "bytes": 27462,
+      "loc": 1116
     },
     "scripts": {
       "tracked": 4,
@@ -224,9 +224,9 @@
     },
     {
       "path": ".github/workflows/ci_macos.yml",
-      "bytes": 3569,
-      "lines": 116,
-      "sha256": "2ff326d20cbd8e3b7a76efc8948954bd9e030acf79d3bbf628ea85ae2c6e2117"
+      "bytes": 3253,
+      "lines": 103,
+      "sha256": "d09e24943a9c885b86298435ba5f16ddd815d6c9b9afcb75f285045b03843a58"
     },
     {
       "path": ".github/workflows/ci_windows.yml",
@@ -919,10 +919,28 @@
       "sha256": "66119e42cae8ca91062688ba5ce9fd70d4f7418247387fc8296f79b7a00db05d"
     },
     {
+      "path": "schemas/campaign_v1.schema.json",
+      "bytes": 9822,
+      "lines": 428,
+      "sha256": "065ee6286ec2fb56acffdeece9e402091dfa5c57e1c0b37332e5b98422786ae3"
+    },
+    {
       "path": "schemas/ksharbin_v1.spec.md",
       "bytes": 5122,
       "lines": 103,
       "sha256": "bb319877b284cfacaafb1650df6ed4f82585d6191a6251fac2b2996318cd8e4e"
+    },
+    {
+      "path": "schemas/plugin_manifest_v1.schema.json",
+      "bytes": 3726,
+      "lines": 164,
+      "sha256": "d7f36705896ca310611e10078d1376e050b6e0dc267017a8121746637e4375b6"
+    },
+    {
+      "path": "schemas/report_v1.schema.json",
+      "bytes": 8792,
+      "lines": 421,
+      "sha256": "925cbb654599029c08da3aa6c062c9c73abbb88e452b13692ccab023fb96fcba"
     },
     {
       "path": "scripts/build_all.ps1",
