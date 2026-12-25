@@ -251,11 +251,9 @@
         "primitive": {
           "type": "string",
           "enum": [
-            "mutex",
-            "spinlock_tas",
-            "spinlock_ttas",
-            "atomic_cas",
-            "atomic_fetch_add"
+            "std_mutex",
+            "spin_lock_ttas",
+            "atomic_cas"
           ]
         },
         "padded_baseline": {
