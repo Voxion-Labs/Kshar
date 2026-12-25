@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "1b1ff107e5a8b8865b67a6c0fe1952205178a71f",
+  "source_commit": "ccb9683a2f6deb06508f2745b10b2519ab5efa51",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 161,
-    "placeholder_files": 73,
-    "completion_pct": 68.8,
+    "populated_files": 166,
+    "placeholder_files": 68,
+    "completion_pct": 70.94,
     "cpp_files_populated": 69,
-    "python_files_populated": 20,
+    "python_files_populated": 25,
     "cpp_loc": 15884,
-    "python_loc": 3446,
-    "cpp_share_pct": 82.17,
-    "python_share_pct": 17.83
+    "python_loc": 4859,
+    "cpp_share_pct": 76.58,
+    "python_share_pct": 23.42
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 288816,
-      "loc": 6483
+      "bytes": 292215,
+      "loc": 6555
     },
     "_root": {
       "tracked": 22,
@@ -78,9 +78,9 @@
     },
     "kshar": {
       "tracked": 53,
-      "populated": 12,
-      "bytes": 73790,
-      "loc": 2051
+      "populated": 17,
+      "bytes": 125792,
+      "loc": 3464
     },
     "packaging": {
       "tracked": 4,
@@ -103,8 +103,8 @@
     "schemas": {
       "tracked": 4,
       "populated": 4,
-      "bytes": 27462,
-      "loc": 1116
+      "bytes": 27407,
+      "loc": 1114
     },
     "scripts": {
       "tracked": 4,
@@ -793,6 +793,36 @@
       "sha256": "5b6a30c8e286f94fe4aab58168046ee0d9fcfac4da08dfaf57e97281386fa2a1"
     },
     {
+      "path": "kshar/campaigns/__init__.py",
+      "bytes": 1984,
+      "lines": 78,
+      "sha256": "13a726832f73c19660b87390f9eb9dbb2544511be00558e704ca44837e304fff"
+    },
+    {
+      "path": "kshar/campaigns/loader.py",
+      "bytes": 8319,
+      "lines": 220,
+      "sha256": "6f806656d17ae45d727007082c3f599e8611e9e611629815145225eed937dc63"
+    },
+    {
+      "path": "kshar/campaigns/monte_carlo.py",
+      "bytes": 14029,
+      "lines": 407,
+      "sha256": "767077f6147bde57b46edf23110d9dda8915b9f662459055f74fe18584f8be66"
+    },
+    {
+      "path": "kshar/campaigns/replay.py",
+      "bytes": 8924,
+      "lines": 232,
+      "sha256": "c4afca8fa9844bf01bd3859025275b8a5a4a9a91b416df40173b88ef971e5a4b"
+    },
+    {
+      "path": "kshar/campaigns/runner.py",
+      "bytes": 18746,
+      "lines": 476,
+      "sha256": "e25c0526d7a7f1518269dd8c6af068c8b67c42477cd6b169445ff6c24d3cffb7"
+    },
+    {
       "path": "kshar/config.py",
       "bytes": 2502,
       "lines": 65,
@@ -920,9 +950,9 @@
     },
     {
       "path": "schemas/campaign_v1.schema.json",
-      "bytes": 9822,
-      "lines": 428,
-      "sha256": "065ee6286ec2fb56acffdeece9e402091dfa5c57e1c0b37332e5b98422786ae3"
+      "bytes": 9767,
+      "lines": 426,
+      "sha256": "1faaf3a2579e47e2d687ebd62066c87c8d47e487272ff676653bc5d8fd3d94f2"
     },
     {
       "path": "schemas/ksharbin_v1.spec.md",
