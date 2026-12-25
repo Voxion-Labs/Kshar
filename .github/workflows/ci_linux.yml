@@ -27,7 +27,7 @@ jobs:
       compilers: ${{ steps.check.outputs.compilers }}
       pythons: ${{ steps.check.outputs.pythons }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -63,12 +63,12 @@ jobs:
         compiler: ${{ fromJson(needs.preflight.outputs.compilers) }}
         build_type: [Debug, Release]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Cache Compiler Objects
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/ccache
           key: ccache-linux-${{ matrix.compiler }}-${{ matrix.build_type }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'core/CMakeLists.txt') }}-${{ github.sha }}
@@ -134,12 +134,12 @@ jobs:
       matrix:
         sanitizer: [asan_ubsan, tsan]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Cache Sanitizer Objects
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/ccache
           key: ccache-linux-san-${{ matrix.sanitizer }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'core/CMakeLists.txt') }}-${{ github.sha }}
@@ -197,18 +197,18 @@ jobs:
       matrix:
         python_version: ${{ fromJson(needs.preflight.outputs.pythons) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python_version }}
           cache: pip
           cache-dependency-path: pyproject.toml
 
       - name: Cache Native Extension Objects
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/ccache
           key: ccache-linux-py${{ matrix.python_version }}-${{ hashFiles('CMakeLists.txt', 'cmake/**', 'pyproject.toml') }}-${{ github.sha }}
