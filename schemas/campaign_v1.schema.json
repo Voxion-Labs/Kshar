@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://voxionlabs.com/schemas/kshar/campaign_v1.schema.json",
+  "title": "Kshar Experiment Campaign Specification v1",
+  "description": "Schema validating deterministic fault-injection, hardware-stress, ML sensitivity, and matrix sweep campaigns.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "campaign"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "mode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "baseline",
+            "fault",
+            "stress",
+            "ml_sensitivity",
+            "monte_carlo",
+            "matrix",
+            "replay"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "campaign_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "run_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "strict_determinism": {
+          "type": "boolean",
+          "default": true
+        },
+        "pin_threads": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "watchdogs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wall_timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "max_rss_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_temp_celsius": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 150.0
+        },
+        "abort_on_nan_cascade": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "bit_flip",
+            "stuck_at_zero",
+            "stuck_at_one",
+            "burst",
+            "precision_decay",
+            "nan_cascade",
+            "subnormal_storm",
+            "bit_rot",
+            "reduction_scramble"
+          ]
+        },
+        "region": {
+          "type": "string",
+          "enum": [
+            "any",
+            "sign",
+            "exponent",
+            "mantissa",
+            "exponent_msb",
+            "mantissa_msb",
+            "explicit_bit"
+          ],
+          "default": "any"
+        },
+        "dtype": {
+          "type": "string",
+          "enum": [
+            "float64",
+            "float32",
+            "float16",
+            "bfloat16",
+            "float8_e4m3",
+            "float8_e5m2",
+            "int32",
+            "int16",
+            "int8",
+            "uint8"
+          ]
+        },
+        "explicit_bit_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "bits_per_element": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 1
+        },
+        "injection_rate": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "target_count": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "burst_width_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "target_mantissa_bits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 52
+        },
+        "rounding_mode": {
+          "type": "string",
+          "enum": [
+            "nearest_even",
+            "truncate_zero",
+            "stochastic"
+          ]
+        },
+        "plugin_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "plugin_params": {
+          "type": "object"
+        }
+      }
+    },
+    "stress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "false_sharing",
+            "lock_contention",
+            "cache_ladder",
+            "branch_misprediction",
+            "simd_throughput",
+            "tlb_pressure",
+            "memory_bandwidth"
+          ]
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 2
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600000,
+          "default": 100
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "working_set_bytes": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "stride_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "primitive": {
+          "type": "string",
+          "enum": [
+            "mutex",
+            "spinlock_tas",
+            "spinlock_ttas",
+            "atomic_cas",
+            "atomic_fetch_add"
+          ]
+        },
+        "padded_baseline": {
+          "type": "boolean"
+        },
+        "taken_probability": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "vector_elements": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "force_scalar": {
+          "type": "boolean"
+        },
+        "num_pages": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "ml": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "type": "string",
+          "enum": [
+            "numpy",
+            "torch",
+            "onnxruntime"
+          ]
+        },
+        "target_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "trials_per_target": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "kl_axis": {
+          "type": "integer",
+          "default": -1
+        },
+        "topk": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "compute_kl": {
+          "type": "boolean",
+          "default": true
+        },
+        "non_finite_penalty": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1000000.0
+        },
+        "drift_thresholds": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_relative_l2": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "max_kl_divergence": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "max_top1_flip_rate": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "max_non_finite_rate": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
+          }
+        }
+      }
+    },
+    "sweep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "any",
+              "sign",
+              "exponent",
+              "mantissa",
+              "exponent_msb",
+              "mantissa_msb",
+              "explicit_bit"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "injection_rates": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "minItems": 1
+        },
+        "target_counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        "thread_counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "emit_ksharbin": {
+          "type": "boolean",
+          "default": true
+        },
+        "trace_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ring_capacity": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "significant_digits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 3
+        }
+      }
+    }
+  }
+}

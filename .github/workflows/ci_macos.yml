@@ -1,25 +1,27 @@
 name: CI macOS (Apple Silicon ARM64)
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
+  push:
+    tags:
+      - "v*.*.*"
+  schedule:
+    - cron: "30 2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-macos-${{ github.ref }}-${{ github.sha }}
+  group: ci-macos-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   preflight:
     name: macOS Preflight
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       cpp_ready: ${{ steps.check.outputs.cpp_ready }}
@@ -38,32 +40,40 @@ jobs:
           python_ready="false"
           if [ -s CMakeLists.txt ]; then cpp_ready="true"; fi
           if [ -s pyproject.toml ]; then python_ready="true"; fi
-          if [ "${{ github.event_name }}" = "push" ]; then
-            build_types='["Release"]'
-            pythons='["3.12"]'
-          else
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             build_types='["Debug","Release"]'
             pythons='["3.11","3.12"]'
+          else
+            build_types='["Release"]'
+            pythons='["3.12"]'
           fi
           echo "cpp_ready=${cpp_ready}" >> "$GITHUB_OUTPUT"
           echo "python_ready=${python_ready}" >> "$GITHUB_OUTPUT"
           echo "build_types=${build_types}" >> "$GITHUB_OUTPUT"
           echo "pythons=${pythons}" >> "$GITHUB_OUTPUT"
 
-  cpp_arm64:
-    name: AppleClang ARM64 (${{ matrix.build_type }})
+  arm64_suite:
+    name: AppleClang ARM64 (${{ matrix.build_type }}) + Python ${{ matrix.python_version }}
     needs: preflight
     if: needs.preflight.outputs.cpp_ready == 'true'
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
         build_type: ${{ fromJson(needs.preflight.outputs.build_types) }}
+        python_version: ${{ fromJson(needs.preflight.outputs.pythons) }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        if: needs.preflight.outputs.python_ready == 'true'
+        with:
+          python-version: ${{ matrix.python_version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
 
       - name: Install Ninja
         env:
@@ -84,32 +94,9 @@ jobs:
         run: |
           ctest --test-dir build --output-on-failure --parallel
 
-  python_arm64:
-    name: Python ${{ matrix.python_version }} macOS ARM64
-    needs: preflight
-    if: needs.preflight.outputs.python_ready == 'true' && needs.preflight.outputs.cpp_ready == 'true'
-    runs-on: macos-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        python_version: ${{ fromJson(needs.preflight.outputs.pythons) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python_version }}
-          cache: pip
-          cache-dependency-path: pyproject.toml
-
       - name: Build & Test Python Package (ARM64)
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
+        if: needs.preflight.outputs.python_ready == 'true'
         run: |
-          command -v ninja >/dev/null || brew install ninja
           python -m pip install --upgrade pip
           pip install scikit-build-core nanobind numpy pytest jsonschema
           pip install --no-build-isolation -C cmake.define.KSHAR_ENABLE_LTO=OFF -e .

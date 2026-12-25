@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://voxionlabs.com/schemas/kshar/report_v1.schema.json",
+  "title": "Kshar Experiment Report Schema v1",
+  "description": "Schema validating structured telemetry, fault, hardware-stress, and ML sensitivity JSON reports.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "campaign_id",
+    "status",
+    "created_utc",
+    "seed",
+    "environment"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "campaign_name": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "aborted",
+        "failed",
+        "watchdog_abort"
+      ]
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "config_digest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "trace_path": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kshar_version",
+        "core_abi_version",
+        "os",
+        "arch"
+      ],
+      "properties": {
+        "kshar_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "core_abi_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logical_cores": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "physical_cores": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cache_line_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "has_avx2": {
+          "type": "boolean"
+        },
+        "has_neon": {
+          "type": "boolean"
+        }
+      }
+    },
+    "hdr_summary": {
+      "$ref": "#/$defs/hdr_summary"
+    },
+    "fault_reports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fault_report"
+      }
+    },
+    "stress_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stress_result"
+      }
+    },
+    "ml_sensitivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend_name",
+        "total_trials",
+        "layers"
+      ],
+      "properties": {
+        "backend_name": {
+          "type": "string"
+        },
+        "baseline_shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "most_sensitive_target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "total_trials": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_nan_inf_trials": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ml_layer_summary"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "hdr_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_count",
+        "min_value",
+        "max_value",
+        "mean",
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "properties": {
+        "total_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "stddev": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "p50": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "p95": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "p99": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "p99_9": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "p99_99": {
+          "type": "number",
+          "minimum": 0.0
+        }
+      }
+    },
+    "fault_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_name",
+        "dtype",
+        "total_elements",
+        "elements_mutated",
+        "bits_flipped",
+        "elapsed_ns",
+        "seed"
+      ],
+      "properties": {
+        "target_name": {
+          "type": "string"
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "total_elements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elements_mutated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bits_flipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nan_inf_induced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subnormals_induced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsed_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      }
+    },
+    "stress_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "threads_used",
+        "total_ops",
+        "elapsed_ns",
+        "ops_per_sec"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "threads_used": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_ops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsed_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ops_per_sec": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "bytes_transferred": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gib_per_sec": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "latency_hdr": {
+          "$ref": "#/$defs/hdr_summary"
+        }
+      }
+    },
+    "ml_layer_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_name",
+        "dtype",
+        "numel",
+        "trials",
+        "non_finite_trial_count",
+        "non_finite_trial_rate",
+        "sensitivity_score",
+        "rank"
+      ],
+      "properties": {
+        "target_name": {
+          "type": "string"
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "numel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trials": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mean_l2_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_l2_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p95_l2_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_relative_l2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_relative_l2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_cosine_similarity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_cosine_similarity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_kl_divergence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_topk_flip_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "non_finite_trial_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "non_finite_trial_rate": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "sensitivity_score": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}
