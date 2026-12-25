@@ -52,11 +52,10 @@ def derive_trial_seed(
         key = core.SeedKey(
             campaign_seed=base_seed,
             run_id=target_index,
-            worker_id=trial_index,
-            op_id=region_tag,
+            worker_id=trial_index & 0xFFFFFFFF,
+            op_id=region_tag & 0xFFFFFFFF,
         )
-        subkey = core.derive_substream_key(key, target_index, trial_index, region_tag)
-        rng = core.DeterministicRng(subkey)
+        rng = core.DeterministicRng(key)
         return int(rng.next_u64())
 
     acc = _splitmix64(base_seed ^ ((target_index + 1) * 0x9E3779B9))

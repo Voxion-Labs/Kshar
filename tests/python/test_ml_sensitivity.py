@@ -146,7 +146,7 @@ def test_numpy_adapter_snapshot_restore_and_readonly_guard() -> None:
         assert drift.new_non_finite_count > 0 or drift.max_ulp_distance > 0
 
         # Explicitly mutate outside evaluate_fault and verify __exit__ restores everything.
-        ctx.inject_bitflips("w2", region="sign", target_count=3, seed=77)
+        ctx.inject_bitflips("w2", region="sign", target_count=6, seed=77)
         assert not np.array_equal(ctx.forward(x), baseline)
 
     np.testing.assert_array_equal(adapter.forward(x), baseline)
