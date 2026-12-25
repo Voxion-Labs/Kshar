@@ -30,13 +30,13 @@ jobs:
       commit_msg_body: ${{ steps.ledger.outputs.commit_msg_body }}
     steps:
       - name: Checkout repository (read-only token)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 2
           persist-credentials: false
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -271,14 +271,14 @@ jobs:
           PY
 
       - name: Upload Immutable Commit Snapshot
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: voxion-bot-ledger-${{ steps.ledger.outputs.short_sha }}
           path: voxion-bot-ledger-${{ steps.ledger.outputs.short_sha }}.json
           retention-days: 90
 
       - name: Upload Provenance Files for Main Publish
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: voxion-bot-provenance-${{ steps.ledger.outputs.short_sha }}
           path: |
@@ -301,7 +301,7 @@ jobs:
       - name: Mint Scoped voxion-bot App Token (if configured)
         id: app_token
         if: vars.VOXION_BOT_ENABLED == 'true'
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.VOXION_BOT_APP_ID }}
           private-key: ${{ secrets.VOXION_BOT_PRIVATE_KEY }}
@@ -309,13 +309,13 @@ jobs:
           repositories: Kshar
 
       - name: Checkout main for Scoped Ledger Update
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           token: ${{ steps.app_token.outputs.token != '' && steps.app_token.outputs.token || github.token }}
 
       - name: Download Provenance Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: voxion-bot-provenance-${{ needs.analyze_and_generate.outputs.short_sha }}
           path: .github/voxion-bot/
