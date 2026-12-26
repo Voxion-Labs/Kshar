@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "ccb9683a2f6deb06508f2745b10b2519ab5efa51",
+  "source_commit": "7208ee2121946f6bb437beb43affa4d4eec95b25",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 166,
-    "placeholder_files": 68,
-    "completion_pct": 70.94,
+    "populated_files": 172,
+    "placeholder_files": 62,
+    "completion_pct": 73.5,
     "cpp_files_populated": 69,
-    "python_files_populated": 25,
+    "python_files_populated": 26,
     "cpp_loc": 15884,
-    "python_loc": 4859,
-    "cpp_share_pct": 76.58,
-    "python_share_pct": 23.42
+    "python_loc": 5002,
+    "cpp_share_pct": 76.05,
+    "python_share_pct": 23.95
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 292215,
-      "loc": 6555
+      "bytes": 296020,
+      "loc": 6641
     },
     "_root": {
       "tracked": 22,
@@ -96,9 +96,9 @@
     },
     "profiles": {
       "tracked": 5,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "populated": 5,
+      "bytes": 3571,
+      "loc": 167
     },
     "schemas": {
       "tracked": 4,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 17,
-      "bytes": 124837,
-      "loc": 3380
+      "populated": 18,
+      "bytes": 130284,
+      "loc": 3523
     }
   },
   "files": [
@@ -943,6 +943,36 @@
       "sha256": "5f88d29d1a1adb2357feb9c71eae7a1110ed366377ea0daf2f3bbc81ec9d923e"
     },
     {
+      "path": "profiles/baseline_verification.toml",
+      "bytes": 710,
+      "lines": 32,
+      "sha256": "282d91eb06470e2e4674c6c3d8dd58545ef7c2d9fff98885ce590b6a50436c57"
+    },
+    {
+      "path": "profiles/hardware_contention.toml",
+      "bytes": 661,
+      "lines": 32,
+      "sha256": "e4a7d2d839230ccecf0605a5d4e3f84df1114386f51774442119b493775f258d"
+    },
+    {
+      "path": "profiles/ml_layer_sensitivity.toml",
+      "bytes": 869,
+      "lines": 42,
+      "sha256": "0c65acea1c4b8f2f24f60ae507730f1f2d0dbed99c2133e236d1a4dc7fa71b60"
+    },
+    {
+      "path": "profiles/sdc_monte_carlo.toml",
+      "bytes": 699,
+      "lines": 33,
+      "sha256": "c8666b7fba78477170a6fbd502b1c489690a98b86074288bb0d61d92852edeee"
+    },
+    {
+      "path": "profiles/synthetic_anomalies.toml",
+      "bytes": 632,
+      "lines": 28,
+      "sha256": "5f45896b3a95dcf9ea67fc7d509056fbc199d284ad1a1a72bf128805fe190ac0"
+    },
+    {
       "path": "pyproject.toml",
       "bytes": 2766,
       "lines": 102,
@@ -1091,6 +1121,12 @@
       "bytes": 13432,
       "lines": 380,
       "sha256": "34e463c6e6717df203ecba5b85f5b88491318804fb499064bf8720ffe2905bc6"
+    },
+    {
+      "path": "tests/python/test_campaign_replay.py",
+      "bytes": 5447,
+      "lines": 143,
+      "sha256": "08fce08049c2437332dbc895320f99a494beab7ec6aaf600efedf12c663b37d1"
     },
     {
       "path": "tests/python/test_ml_sensitivity.py",
