@@ -98,9 +98,11 @@ class KsharPythonPlugin(ABC):
 
     def initialize(self) -> None:
         """Optional lifecycle hook invoked once when registered with PluginManager."""
+        _ = self
 
     def shutdown(self) -> None:
         """Optional lifecycle hook invoked when unloaded from PluginManager."""
+        _ = self
 
 
 class FaultModelPlugin(KsharPythonPlugin):
