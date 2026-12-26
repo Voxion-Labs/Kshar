@@ -43,7 +43,8 @@ def load_schema(schema_name: str, schemas_dir: Path | None = None) -> dict[str, 
     return dict(parsed)
 
 
-def _validate_with_jsonschema(payload: Mapping[str, Any], schema: dict[str, Any]) -> None:
+def validate_against_schema(payload: Mapping[str, Any], schema: dict[str, Any]) -> None:
+    """Validate ``payload`` against a Draft 2020-12 JSON Schema when ``jsonschema`` exists."""
     try:
         js_mod = importlib.import_module("jsonschema")
     except ImportError:
@@ -55,6 +56,10 @@ def _validate_with_jsonschema(payload: Mapping[str, Any], schema: dict[str, Any]
         first = errors[0]
         loc = ".".join(str(p) for p in first.absolute_path) or "<root>"
         raise KsharValidationError(f"Schema validation error at '{loc}': {first.message}")
+
+
+def _validate_with_jsonschema(payload: Mapping[str, Any], schema: dict[str, Any]) -> None:
+    validate_against_schema(payload, schema)
 
 
 def validate_report_payload(
