@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "e99ab5ec8f27def9401fa0391dbd083bef723b71",
+  "source_commit": "102a0816d20106072139d16303d36d12eb7e8da1",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 175,
-    "placeholder_files": 59,
-    "completion_pct": 74.79,
+    "populated_files": 177,
+    "placeholder_files": 57,
+    "completion_pct": 75.64,
     "cpp_files_populated": 69,
-    "python_files_populated": 29,
+    "python_files_populated": 31,
     "cpp_loc": 15884,
-    "python_loc": 5508,
-    "cpp_share_pct": 74.25,
-    "python_share_pct": 25.75
+    "python_loc": 6338,
+    "cpp_share_pct": 71.48,
+    "python_share_pct": 28.52
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 300075,
-      "loc": 6733
+      "bytes": 303416,
+      "loc": 6805
     },
     "_root": {
       "tracked": 22,
@@ -78,9 +78,9 @@
     },
     "kshar": {
       "tracked": 53,
-      "populated": 20,
-      "bytes": 144393,
-      "loc": 3970
+      "populated": 22,
+      "bytes": 175106,
+      "loc": 4800
     },
     "packaging": {
       "tracked": 4,
@@ -878,21 +878,33 @@
     },
     {
       "path": "kshar/plugins/__init__.py",
-      "bytes": 1385,
-      "lines": 54,
-      "sha256": "0b4a306612d4692d8f1d2d7fc22015023276f6086a513df8d0cb660fc5dcb4e9"
+      "bytes": 1648,
+      "lines": 60,
+      "sha256": "5e68d8ea127aa2eb3db40a177ee207024e89a620e9cc8047dcdd3e84dda44e56"
     },
     {
       "path": "kshar/plugins/base.py",
-      "bytes": 5096,
-      "lines": 152,
-      "sha256": "844bb5d90126b7c374286df55d9943c2b168978c82f4dfa9d3fd0822e199fd54"
+      "bytes": 5130,
+      "lines": 154,
+      "sha256": "a1c1603c32af9893cca5f32ad89409f02a35589414da9d5768cc9bc66a5a3a4c"
+    },
+    {
+      "path": "kshar/plugins/manager.py",
+      "bytes": 18308,
+      "lines": 473,
+      "sha256": "4cda040cce5747b0824dfd02c3d9d2c12bfbdabfbed094d6b776e61daa2620e7"
     },
     {
       "path": "kshar/plugins/manifest.py",
       "bytes": 11889,
       "lines": 295,
       "sha256": "5bd55b782b67234306b10a462e8b2c5df294be3a4ccaf819ddb3ee25ab2b86b9"
+    },
+    {
+      "path": "kshar/plugins/scaffold.py",
+      "bytes": 12108,
+      "lines": 349,
+      "sha256": "122d112da3525731818345ce55f7b8b080e90913bc774fc7179f821a7dffa1e8"
     },
     {
       "path": "kshar/py.typed",
