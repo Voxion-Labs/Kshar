@@ -1,0 +1,33 @@
+schema_version = 1
+
+[campaign]
+id = "kshar.sdc_monte_carlo"
+name = "Monte Carlo Silent Data Corruption Sweep"
+description = "Runs bounded seeded Monte Carlo bit-flip trials with Wilson 95% confidence intervals."
+mode = "monte_carlo"
+tags = ["monte_carlo", "sdc", "statistics"]
+
+[reproducibility]
+campaign_seed = 987654321
+run_id = 4
+strict_determinism = true
+pin_threads = false
+
+[watchdogs]
+wall_timeout_ms = 20000
+max_rss_bytes = 2147483648
+max_temp_celsius = 95.0
+abort_on_nan_cascade = false
+
+[fault]
+kind = "bit_flip"
+region = "exponent"
+dtype = "float32"
+bits_per_element = 1
+injection_rate = 0.0
+target_count = 2
+
+[sweep]
+trials = 16
+regions = ["exponent", "mantissa"]
+target_counts = [1, 2]

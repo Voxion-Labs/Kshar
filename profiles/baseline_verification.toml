@@ -1,0 +1,32 @@
+schema_version = 1
+
+[campaign]
+id = "kshar.baseline_verification"
+name = "Baseline Hardware Topology and SIMD Throughput Verification"
+description = "Deterministically validates host topology, calibrated timers, and baseline SIMD execution."
+mode = "baseline"
+tags = ["baseline", "ci", "hal"]
+
+[reproducibility]
+campaign_seed = 5871781006564002453
+run_id = 1
+strict_determinism = true
+pin_threads = false
+
+[watchdogs]
+wall_timeout_ms = 10000
+max_rss_bytes = 2147483648
+max_temp_celsius = 95.0
+abort_on_nan_cascade = false
+
+[stress]
+kind = "simd_throughput"
+threads = 1
+duration_ms = 10
+max_iterations = 2048
+vector_elements = 1024
+force_scalar = false
+
+[telemetry]
+emit_ksharbin = false
+significant_digits = 3

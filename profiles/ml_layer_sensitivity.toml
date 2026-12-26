@@ -1,0 +1,42 @@
+schema_version = 1
+
+[campaign]
+id = "kshar.ml_layer_sensitivity"
+name = "ML Per-Layer IEEE-754 Exponent Sensitivity Scan"
+description = "Ranks model tensors under bounded k-shot exponent bit-flips with KL and top-1 drift checks."
+mode = "ml_sensitivity"
+tags = ["ml", "sensitivity", "sdc"]
+
+[reproducibility]
+campaign_seed = 424242
+run_id = 3
+strict_determinism = true
+pin_threads = false
+
+[watchdogs]
+wall_timeout_ms = 30000
+max_rss_bytes = 4294967296
+max_temp_celsius = 95.0
+abort_on_nan_cascade = false
+
+[fault]
+kind = "bit_flip"
+region = "exponent"
+dtype = "float32"
+bits_per_element = 1
+injection_rate = 0.0
+target_count = 2
+
+[ml]
+backend = "numpy"
+trials_per_target = 6
+kl_axis = -1
+topk = 1
+compute_kl = true
+non_finite_penalty = 1000000.0
+
+[ml.drift_thresholds]
+max_relative_l2 = 1.0
+max_kl_divergence = 2.0
+max_top1_flip_rate = 0.25
+max_non_finite_rate = 0.10

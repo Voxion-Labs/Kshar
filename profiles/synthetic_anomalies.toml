@@ -1,0 +1,28 @@
+schema_version = 1
+
+[campaign]
+id = "kshar.synthetic_anomalies"
+name = "Synthetic Exponent MSB Anomaly Injection Profile"
+description = "Injects targeted upper-exponent mutations to exercise NaN/Inf and subnormal telemetry."
+mode = "fault"
+tags = ["fault", "anomalies", "ieee754"]
+
+[reproducibility]
+campaign_seed = 135792468
+run_id = 5
+strict_determinism = true
+pin_threads = false
+
+[watchdogs]
+wall_timeout_ms = 10000
+max_rss_bytes = 2147483648
+max_temp_celsius = 95.0
+abort_on_nan_cascade = false
+
+[fault]
+kind = "nan_cascade"
+region = "exponent_msb"
+dtype = "float32"
+bits_per_element = 1
+injection_rate = 0.05
+target_count = 0
