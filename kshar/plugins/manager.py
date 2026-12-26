@@ -88,10 +88,7 @@ def _find_native_library(manifest: PluginManifest) -> Path | None:
 
 
 def _resolve_python_entrypoint(module: Any, entrypoint: str) -> KsharPythonPlugin:
-    if ":" in entrypoint:
-        attr_name = entrypoint.split(":", 1)[1].strip()
-    else:
-        attr_name = entrypoint.strip()
+    attr_name = entrypoint.split(":", 1)[1].strip() if ":" in entrypoint else entrypoint.strip()
 
     target = getattr(module, attr_name, None)
     if target is None:
