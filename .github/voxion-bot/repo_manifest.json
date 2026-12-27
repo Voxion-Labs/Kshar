@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "efe9f934bf9b5c6e8b313f02b55982494d3fc588",
+  "source_commit": "63ff06930021dada423679a21a3db51cec7ac0b3",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 177,
-    "placeholder_files": 57,
-    "completion_pct": 75.64,
+    "populated_files": 180,
+    "placeholder_files": 54,
+    "completion_pct": 76.92,
     "cpp_files_populated": 69,
-    "python_files_populated": 31,
+    "python_files_populated": 34,
     "cpp_loc": 15884,
-    "python_loc": 6335,
-    "cpp_share_pct": 71.49,
-    "python_share_pct": 28.51
+    "python_loc": 6736,
+    "cpp_share_pct": 70.22,
+    "python_share_pct": 29.78
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 306580,
-      "loc": 6871
+      "bytes": 309276,
+      "loc": 6922
     },
     "_root": {
       "tracked": 22,
@@ -90,9 +90,9 @@
     },
     "plugins": {
       "tracked": 8,
-      "populated": 6,
-      "bytes": 15975,
-      "loc": 467
+      "populated": 8,
+      "bytes": 25463,
+      "loc": 709
     },
     "profiles": {
       "tracked": 5,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 18,
-      "bytes": 130284,
-      "loc": 3523
+      "populated": 19,
+      "bytes": 136105,
+      "loc": 3682
     }
   },
   "files": [
@@ -973,6 +973,18 @@
       "sha256": "5f88d29d1a1adb2357feb9c71eae7a1110ed366377ea0daf2f3bbc81ec9d923e"
     },
     {
+      "path": "plugins/python/drift_threshold_metric.py",
+      "bytes": 4665,
+      "lines": 119,
+      "sha256": "01a99dd9c98623976a83691afafc1d4fb79439c591ef2b2ca4cdd84dff40c492"
+    },
+    {
+      "path": "plugins/python/kv_cache_perturbation.py",
+      "bytes": 4823,
+      "lines": 123,
+      "sha256": "4a8ea29a07d2b6fc32a70d8abeff2543506e107c383daa6fc0cf1ba35d46ed94"
+    },
+    {
       "path": "profiles/baseline_verification.toml",
       "bytes": 710,
       "lines": 32,
@@ -1163,6 +1175,12 @@
       "bytes": 8898,
       "lines": 247,
       "sha256": "724e235a710ce62b26364be7934ce4b501e305087b764cbf41d636d114a90e3c"
+    },
+    {
+      "path": "tests/python/test_plugin_sdk.py",
+      "bytes": 5821,
+      "lines": 159,
+      "sha256": "94eb5ac5334e459272afd931a0ebe7b91c544a2d8f7bbaccd2c8d74d5520bfb9"
     },
     {
       "path": "vcpkg.json",
