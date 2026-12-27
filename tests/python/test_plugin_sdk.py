@@ -120,7 +120,9 @@ def test_scaffold_all_plugin_kinds_and_load(tmp_path: Path) -> None:
             assert py_path.is_file()
 
             manifest = load_plugin_manifest(toml_path)
-            merged_params = validate_runtime_parameters(manifest, {"threshold": 0.05}, intensity=0.5)
+            merged_params = validate_runtime_parameters(
+                manifest, {"threshold": 0.05}, intensity=0.5
+            )
             assert merged_params["threshold"] == 0.05
 
             info = mgr.load_python(plugin_dir)
