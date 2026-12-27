@@ -318,9 +318,7 @@ class DiffRequest(ApiSchemaMixin):
             )
         raw_th = data.get("thresholds")
         thresholds = (
-            {str(k): float(v) for k, v in raw_th.items()}
-            if isinstance(raw_th, Mapping)
-            else None
+            {str(k): float(v) for k, v in raw_th.items()} if isinstance(raw_th, Mapping) else None
         )
         return cls(
             baseline_report=dict(base),
