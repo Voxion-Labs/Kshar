@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "94a42d020695b90f2127feba97192fedd252bc06",
+  "source_commit": "978bf9bb722001735610519ed15ac99e4b7bb2ad",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 183,
-    "placeholder_files": 51,
-    "completion_pct": 78.21,
+    "populated_files": 185,
+    "placeholder_files": 49,
+    "completion_pct": 79.06,
     "cpp_files_populated": 69,
-    "python_files_populated": 37,
+    "python_files_populated": 39,
     "cpp_loc": 15884,
-    "python_loc": 7175,
-    "cpp_share_pct": 68.88,
-    "python_share_pct": 31.12
+    "python_loc": 7807,
+    "cpp_share_pct": 67.05,
+    "python_share_pct": 32.95
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 315360,
-      "loc": 7044
+      "bytes": 318678,
+      "loc": 7115
     },
     "_root": {
       "tracked": 22,
@@ -78,9 +78,9 @@
     },
     "kshar": {
       "tracked": 53,
-      "populated": 25,
-      "bytes": 190306,
-      "loc": 5234
+      "populated": 27,
+      "bytes": 213732,
+      "loc": 5866
     },
     "packaging": {
       "tracked": 4,
@@ -794,9 +794,21 @@
     },
     {
       "path": "kshar/analytics/__init__.py",
-      "bytes": 1132,
-      "lines": 40,
-      "sha256": "29c2367ccaf3c11816628a149d83cacd276aeaceadc2e782a7b114ddd4105e37"
+      "bytes": 1763,
+      "lines": 66,
+      "sha256": "392a01cd11563c70d9176e4eddac3aa1b3405959152601d7dc114116613d8ce9"
+    },
+    {
+      "path": "kshar/analytics/diff.py",
+      "bytes": 12095,
+      "lines": 325,
+      "sha256": "a8f7cc3ee92584b7ccb35d8ad669cd3c283c212fcf35fe7b861f3bf2e8dda980"
+    },
+    {
+      "path": "kshar/analytics/exporters.py",
+      "bytes": 10700,
+      "lines": 281,
+      "sha256": "0c5215989b8c7f342531051ce121ad340ed11d8c5c9dc4942d309fb689afb987"
     },
     {
       "path": "kshar/analytics/jitter.py",
