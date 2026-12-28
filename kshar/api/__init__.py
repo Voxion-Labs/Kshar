@@ -28,6 +28,12 @@ from kshar.api.schemas import (
     sanitize_json_value,
 )
 from kshar.api.sdk import KsharClient, connect
+from kshar.api.server import (
+    KsharTelemetryServer,
+    ServerConfig,
+    TelemetryEventHub,
+    create_server,
+)
 
 __all__ = [
     "VALID_BIT_REGIONS",
@@ -43,13 +49,17 @@ __all__ = [
     "FaultResponse",
     "HealthStatusResponse",
     "KsharClient",
+    "KsharTelemetryServer",
     "PluginInvokeRequest",
     "PluginInvokeResponse",
     "PluginListResponse",
+    "ServerConfig",
     "StressRequest",
     "StressResponse",
     "SystemInfoResponse",
+    "TelemetryEventHub",
     "TelemetryEventPayload",
     "connect",
+    "create_server",
     "sanitize_json_value",
 ]
