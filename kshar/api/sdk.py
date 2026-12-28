@@ -365,11 +365,7 @@ class KsharClient:
         target_names: Sequence[str] | None = None,
     ) -> ModelSensitivityReport:
         """Execute deterministic per-layer numerical sensitivity sweep over ``adapter``."""
-        cfg = (
-            config
-            if config is not None
-            else SensitivityScanConfig(base_seed=self._config.seed)
-        )
+        cfg = config if config is not None else SensitivityScanConfig(base_seed=self._config.seed)
         return LayerSensitivityScanner(cfg).scan(adapter, inputs, target_names=target_names)
 
     def list_profiles(self) -> tuple[str, ...]:
@@ -587,9 +583,7 @@ class KsharClient:
 
     def invoke_plugin(self, req: PluginInvokeRequest | Mapping[str, Any]) -> PluginInvokeResponse:
         """Invoke a registered fault, stress, or metric plugin through ``PluginManager``."""
-        parsed = (
-            req if isinstance(req, PluginInvokeRequest) else PluginInvokeRequest.from_dict(req)
-        )
+        parsed = req if isinstance(req, PluginInvokeRequest) else PluginInvokeRequest.from_dict(req)
         np_dtype = np.dtype(parsed.tensor_dtype)
         total = int(np.prod(parsed.tensor_shape))
 
