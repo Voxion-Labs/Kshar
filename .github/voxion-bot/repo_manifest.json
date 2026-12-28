@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "74846d0f846442d1e9bb6344fac6e2db2bd670fa",
+  "source_commit": "dda6a81bb57c12e9a8d3d060dbbf1ace48f24986",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 188,
-    "placeholder_files": 46,
-    "completion_pct": 80.34,
+    "populated_files": 189,
+    "placeholder_files": 45,
+    "completion_pct": 80.77,
     "cpp_files_populated": 69,
-    "python_files_populated": 42,
+    "python_files_populated": 43,
     "cpp_loc": 15884,
-    "python_loc": 8502,
-    "cpp_share_pct": 65.14,
-    "python_share_pct": 34.86
+    "python_loc": 9155,
+    "cpp_share_pct": 63.44,
+    "python_share_pct": 36.56
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 327788,
-      "loc": 7301
+      "bytes": 330480,
+      "loc": 7352
     },
     "_root": {
       "tracked": 22,
@@ -78,9 +78,9 @@
     },
     "kshar": {
       "tracked": 53,
-      "populated": 29,
-      "bytes": 230130,
-      "loc": 6339
+      "populated": 30,
+      "bytes": 254270,
+      "loc": 6992
     },
     "packaging": {
       "tracked": 4,
@@ -824,15 +824,21 @@
     },
     {
       "path": "kshar/api/__init__.py",
-      "bytes": 1248,
-      "lines": 52,
-      "sha256": "40cb22853cb81f9d21fb989e6660b385e687607ea1670aeafacc60aa0e1a1a22"
+      "bytes": 1329,
+      "lines": 55,
+      "sha256": "23924bed12c48655457a0105c546e0dd5feef4dbacfcad7e6f0377c35404aec2"
     },
     {
       "path": "kshar/api/schemas.py",
       "bytes": 15150,
       "lines": 421,
       "sha256": "0a84bbf1d4805c49ff2be5636096b51538bb22eed6ee3cc67c7d8114a44bf564"
+    },
+    {
+      "path": "kshar/api/sdk.py",
+      "bytes": 24059,
+      "lines": 650,
+      "sha256": "dec84db493cebd626b2259b01225732d5148c75275ee959a74f86fe8bf25b4ce"
     },
     {
       "path": "kshar/campaigns/__init__.py",
