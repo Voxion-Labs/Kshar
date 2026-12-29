@@ -180,10 +180,7 @@ class _KsharRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _send_json(self, status: HTTPStatus, payload: Any) -> None:
-        if hasattr(payload, "to_dict"):
-            data = payload.to_dict()
-        else:
-            data = payload
+        data = payload.to_dict() if hasattr(payload, "to_dict") else payload
         encoded = (json.dumps(data, sort_keys=True) + "\n").encode("utf-8")
         self._send_bytes(status, "application/json; charset=utf-8", encoded)
 

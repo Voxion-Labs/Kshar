@@ -59,6 +59,9 @@ all = [
   "kshar[ml,dev]",
 ]
 
+[project.scripts]
+kshar = "kshar.cli.app:main"
+
 [project.urls]
 Homepage = "https://github.com/Voxion-Labs/Kshar"
 Repository = "https://github.com/Voxion-Labs/Kshar"
