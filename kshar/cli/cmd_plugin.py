@@ -120,10 +120,11 @@ def _handle_plugin_list(args: argparse.Namespace) -> int:
 
     print(f"Discovered {len(items)} plugin manifest(s):")
     for item in items:
-        print(
+        row = (
             f"  {item['plugin_id']:<34} {item['kind']:<14} "
             f"{item['runtime']:<8} v{item['version']}"
         )
+        print(row)
     return 0
 
 
