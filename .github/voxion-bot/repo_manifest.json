@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "65fd2c2851a6c71c451a21550f5ed99fe1a6a793",
+  "source_commit": "dac915c9a6fa88211682d9010b056156643f22fa",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 199,
-    "placeholder_files": 35,
-    "completion_pct": 85.04,
+    "populated_files": 203,
+    "placeholder_files": 31,
+    "completion_pct": 86.75,
     "cpp_files_populated": 69,
-    "python_files_populated": 53,
+    "python_files_populated": 57,
     "cpp_loc": 15884,
-    "python_loc": 10864,
-    "cpp_share_pct": 59.38,
-    "python_share_pct": 40.62
+    "python_loc": 11424,
+    "cpp_share_pct": 58.17,
+    "python_share_pct": 41.83
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 342716,
-      "loc": 7606
+      "bytes": 346218,
+      "loc": 7684
     },
     "_root": {
       "tracked": 22,
@@ -72,15 +72,15 @@
     },
     "examples": {
       "tracked": 7,
-      "populated": 6,
-      "bytes": 11909,
-      "loc": 362
+      "populated": 7,
+      "bytes": 14766,
+      "loc": 448
     },
     "kshar": {
       "tracked": 53,
-      "populated": 40,
-      "bytes": 319830,
-      "loc": 8701
+      "populated": 42,
+      "bytes": 331576,
+      "loc": 8992
     },
     "packaging": {
       "tracked": 4,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 20,
-      "bytes": 144236,
-      "loc": 3906
+      "populated": 21,
+      "bytes": 149904,
+      "loc": 4089
     }
   },
   "files": [
@@ -781,6 +781,12 @@
       "sha256": "0dae9d8103280279739a4a3fc8a751c5399c2df976b7c9801e3f7442a7684db2"
     },
     {
+      "path": "examples/05_ci_regression_gate.py",
+      "bytes": 2857,
+      "lines": 86,
+      "sha256": "cebfdf78451834844d2cb7236c8d7e6de28b483e3ca4cf78b5266b8d8e39b27c"
+    },
+    {
       "path": "kshar/__init__.py",
       "bytes": 2178,
       "lines": 77,
@@ -889,6 +895,12 @@
       "sha256": "3ed79dad172631dd58c8d447307e28e9436e7afa57b53ac3ab7c31263a7323b7"
     },
     {
+      "path": "kshar/cli/cmd_diff.py",
+      "bytes": 4811,
+      "lines": 111,
+      "sha256": "793a07896530113c2ec1325de18b3f5b36a1508e326177b2a882942ea574544e"
+    },
+    {
       "path": "kshar/cli/cmd_fault.py",
       "bytes": 5381,
       "lines": 137,
@@ -914,9 +926,9 @@
     },
     {
       "path": "kshar/cli/cmd_plugin.py",
-      "bytes": 9052,
-      "lines": 233,
-      "sha256": "12f699f3eaa07fddba845e4a57587a49eb5a13ff20272fb1ae62a24268d0e6c4"
+      "bytes": 9072,
+      "lines": 234,
+      "sha256": "b55cdbb4a49f3e9b88788db7ddd7808fbc820554fddb3196dd02e9973bd72662"
     },
     {
       "path": "kshar/cli/cmd_repro.py",
@@ -929,6 +941,12 @@
       "bytes": 7056,
       "lines": 181,
       "sha256": "5f9ab6a6fd69e3e15bcafd650b95846d4e412355a5f5ef341a53a89a0cf0336d"
+    },
+    {
+      "path": "kshar/cli/cmd_ui.py",
+      "bytes": 6915,
+      "lines": 179,
+      "sha256": "d3ccfbfb013dd9bfa55e698924791aaa21bb7329d8cab0a76c9bebbbac9494b0"
     },
     {
       "path": "kshar/config.py",
@@ -1283,6 +1301,12 @@
       "bytes": 5447,
       "lines": 143,
       "sha256": "08fce08049c2437332dbc895320f99a494beab7ec6aaf600efedf12c663b37d1"
+    },
+    {
+      "path": "tests/python/test_cli_commands.py",
+      "bytes": 5668,
+      "lines": 183,
+      "sha256": "794eec0fcde8e3c9dc6faa159965e29fd53ffdee29b60242b341c18e55a71bb0"
     },
     {
       "path": "tests/python/test_ml_sensitivity.py",
