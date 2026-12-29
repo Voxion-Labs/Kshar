@@ -88,7 +88,7 @@ def test_cli_ml_matrix_repro_diff_ui_trace(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     ml_report = tmp_path / "ml_report.json"
-    assert main(
+    rc_ml = main(
         [
             "ml",
             "--trials",
@@ -100,7 +100,8 @@ def test_cli_ml_matrix_repro_diff_ui_trace(
             str(ml_report),
             "--json",
         ]
-    ) == 0
+    )
+    assert rc_ml == 0
     ml_doc = json.loads(capsys.readouterr().out)
     assert ml_doc["backend"] == "numpy"
     assert "bit_region_profile" in ml_doc
@@ -108,7 +109,7 @@ def test_cli_ml_matrix_repro_diff_ui_trace(
 
     base_rep = tmp_path / "base.json"
     replay_bundle = tmp_path / "bundle.json"
-    assert main(
+    rc_mat = main(
         [
             "matrix",
             "--regions",
@@ -123,7 +124,8 @@ def test_cli_ml_matrix_repro_diff_ui_trace(
             str(replay_bundle),
             "--json",
         ]
-    ) == 0
+    )
+    assert rc_mat == 0
     _ = capsys.readouterr()
     assert base_rep.is_file() and replay_bundle.is_file()
 
@@ -160,7 +162,7 @@ def test_cli_plugin_lifecycle(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     assert len(listed["plugins"]) >= 2
 
     plug_dir = tmp_path / "cli_plug"
-    assert main(
+    rc_init = main(
         [
             "plugin",
             "init",
@@ -171,7 +173,8 @@ def test_cli_plugin_lifecycle(tmp_path: Path, capsys: pytest.CaptureFixture[str]
             "CLI Fault",
             "--json",
         ]
-    ) == 0
+    )
+    assert rc_init == 0
     _ = capsys.readouterr()
 
     assert main(["plugin", "verify", str(plug_dir), "--json"]) == 0

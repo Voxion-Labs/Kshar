@@ -73,7 +73,12 @@ def _handle_matrix(args: argparse.Namespace) -> int:
                     "target_counts": counts,
                 },
             }
-            buf = np.linspace(1.0, 32.0, max(16, int(args.elements)), dtype=np.float32)
+            np_dtype = np.float64 if str(args.dtype) == "float64" else np.float32
+            buf = (
+                np.linspace(1.0, 64.0, max(16, int(args.elements)), dtype=np_dtype)
+                if args.elements is not None
+                else None
+            )
             res = client.run_campaign(spec, target_array=buf)
 
         if args.save_report is not None:
@@ -129,7 +134,7 @@ def register_commands(
     p_mat.add_argument("--regions", default="mantissa,exponent", help="Matrix bit regions.")
     p_mat.add_argument("--counts", default="1,2", help="Matrix k-shot target counts.")
     p_mat.add_argument("--trials", type=int, default=6, help="Trials per matrix cell.")
-    p_mat.add_argument("--elements", type=int, default=512, help="Synthetic tensor size.")
+    p_mat.add_argument("--elements", type=int, default=None, help="Synthetic tensor size.")
     p_mat.add_argument("--dtype", default="float32", choices=("float32", "float64"))
     p_mat.add_argument("--seed", default=str(DEFAULT_SEED), help="Base deterministic seed.")
     p_mat.add_argument("--save-report", help="Write schema-validated JSON report to path.")

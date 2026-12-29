@@ -33,7 +33,7 @@ def _handle_plugin_init(args: argparse.Namespace) -> int:
             name=str(args.name),
             author=str(args.author),
             kind=str(args.kind),
-            version=str(args.version),
+            version=str(args.plugin_version),
             overwrite=bool(args.overwrite),
         )
     else:
@@ -43,7 +43,7 @@ def _handle_plugin_init(args: argparse.Namespace) -> int:
             name=str(args.name),
             author=str(args.author),
             kind=str(args.kind),
-            version=str(args.version),
+            version=str(args.plugin_version),
             overwrite=bool(args.overwrite),
         )
 
@@ -120,11 +120,8 @@ def _handle_plugin_list(args: argparse.Namespace) -> int:
 
     print(f"Discovered {len(items)} plugin manifest(s):")
     for item in items:
-        row = (
-            f"  {item['plugin_id']:<34} {item['kind']:<14} "
-            f"{item['runtime']:<8} v{item['version']}"
-        )
-        print(row)
+        prefix = f"  {item['plugin_id']:<34} {item['kind']:<14}"
+        print(f"{prefix} {item['runtime']:<8} v{item['version']}")
     return 0
 
 
@@ -194,7 +191,12 @@ def register_commands(
         help="Plugin behavioral kind.",
     )
     p_init.add_argument("--runtime", default="python", choices=("python", "cpp20"))
-    p_init.add_argument("--version", default="0.1.0", help="Strict MAJOR.MINOR.PATCH semver.")
+    p_init.add_argument(
+        "--version",
+        dest="plugin_version",
+        default="0.1.0",
+        help="Strict MAJOR.MINOR.PATCH semver.",
+    )
     p_init.add_argument("--overwrite", action="store_true", help="Overwrite existing files.")
     p_init.add_argument("--json", action="store_true", help="Emit JSON output.")
 

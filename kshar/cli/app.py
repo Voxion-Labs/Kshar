@@ -34,7 +34,12 @@ def build_parser() -> tuple[argparse.ArgumentParser, dict[str, CommandHandler]]:
             "Kshar numerical resilience, silent data corruption, and hardware-stress lab."
         ),
     )
-    parser.add_argument("--version", action="store_true", help="Print Kshar version and exit.")
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"kshar {__version__}",
+        help="Print Kshar version and exit.",
+    )
     parser.add_argument(
         "--info", action="store_true", help="Print compact runtime summary and exit."
     )
@@ -64,9 +69,6 @@ def main(argv: list[str] | None = None) -> int:
     parser, handlers = build_parser()
     args = parser.parse_args(argv)
 
-    if bool(args.version):
-        print(f"kshar {__version__}")
-        return 0
     if bool(args.info):
         print(
             f"kshar {__version__} | core_available={core_available()} "
