@@ -142,12 +142,7 @@ def _render_html_table(
             for idx, c in enumerate(row)
         )
         body_rows.append(f"<tr>{tds}</tr>")
-    return (
-        "<table>"
-        f"<thead><tr>{th_cells}</tr></thead>"
-        f"<tbody>{''.join(body_rows)}</tbody>"
-        "</table>"
-    )
+    return f"<table><thead><tr>{th_cells}</tr></thead><tbody>{''.join(body_rows)}</tbody></table>"
 
 
 def _roofline_points_from_snap(snap: DashboardSnapshot) -> list[WorkloadRooflinePoint]:
@@ -229,8 +224,8 @@ def _render_diff_section(diff_res: ReportDiffResult, max_rows: int) -> str:
         '<section class="section-card">'
         f'<h2>Regression Diff <span class="badge {badge_cls}">{_esc(verdict)}</span></h2>'
         f'<p class="meta-row">Baseline: {_esc(diff_res.baseline_run_id)} '
-        f'&rarr; Candidate: {_esc(diff_res.candidate_run_id)} '
-        f'(regressed={len(diff_res.regressions)}, improved={len(diff_res.improvements)})</p>'
+        f"&rarr; Candidate: {_esc(diff_res.candidate_run_id)} "
+        f"(regressed={len(diff_res.regressions)}, improved={len(diff_res.improvements)})</p>"
         f"{table_html}</section>"
     )
 
@@ -362,8 +357,8 @@ def _render_sections(
         '<header class="header-card">'
         f'<h1>{_esc(cfg.title)} <span class="badge {badge_cls}">{_esc(status_upper)}</span></h1>'
         f'<p class="meta-row">Campaign: <strong>{_esc(snap.campaign_id)}</strong> | '
-        f'Run ID: <strong>{_esc(snap.run_id)}</strong> | Seed: {_esc(snap.seed)} | '
-        f'Timestamp: {_esc(snap.started_at_utc)} | Kshar v{_esc(__version__)}</p>'
+        f"Run ID: <strong>{_esc(snap.run_id)}</strong> | Seed: {_esc(snap.seed)} | "
+        f"Timestamp: {_esc(snap.started_at_utc)} | Kshar v{_esc(__version__)}</p>"
         "</header>"
     )
     kpis = _render_kpi_cards(snap)

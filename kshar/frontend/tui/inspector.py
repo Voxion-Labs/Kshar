@@ -122,10 +122,9 @@ def inspect_jitter_panel(
 
     report = analyze_jitter(samples_or_hdr)
     q = report.quantiles
-    tail_txt = (
-        f"{report.tail_amplification_p99_p50:.2f}x / "
-        f"{report.tail_amplification_p999_p50:.2f}x"
-    )
+    p99_amp = report.tail_amplification_p99_p50
+    p999_amp = report.tail_amplification_p999_p50
+    tail_txt = f"{p99_amp:.2f}x / {p999_amp:.2f}x"
     spike_txt = (
         f"{report.spike_count} ({report.spike_ratio * 100.0:.2f}%), "
         f"first={report.spike_indices[:5]}"

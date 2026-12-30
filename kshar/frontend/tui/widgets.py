@@ -201,9 +201,7 @@ def render_box(
     box_w = max(24, width)
     inner_w = box_w - 4
     tl, tr, bl, br = (
-        ("+", "+", "+", "+")
-        if ascii_only
-        else ("\u250c", "\u2510", "\u2514", "\u2518")
+        ("+", "+", "+", "+") if ascii_only else ("\u250c", "\u2510", "\u2514", "\u2518")
     )
     horiz = "-" if ascii_only else "\u2500"
     vert = "|" if ascii_only else "\u2502"
