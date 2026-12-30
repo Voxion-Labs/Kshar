@@ -15,6 +15,14 @@ from kshar.analytics.jitter import analyze_jitter, histogram_from_hdr_summary
 from kshar.analytics.roofline import RooflineCeiling, WorkloadRooflinePoint, sample_roofline_curve
 from kshar.frontend.tui.dashboard import coerce_hdr_numeric_map
 
+_SVG_BG = "#161619"
+_SVG_BORDER = "#2a2a2f"
+_SVG_GRID = "#232327"
+_SVG_TITLE = "#e6e7ea"
+_SVG_SUB = "#8b8e98"
+_SVG_LABEL = "#b4b7c0"
+_SVG_TRACK = "#232327"
+
 
 @dataclass(frozen=True, slots=True)
 class SvgBarDatum:
@@ -50,10 +58,10 @@ def _truncate(text: str, max_len: int) -> str:
 def _severity_color(ratio: float) -> str:
     clamped = max(0.0, min(1.0, ratio))
     if clamped >= 0.70:
-        return "#dc2626"
+        return "#f87171"
     if clamped >= 0.35:
-        return "#d97706"
-    return "#0284c7"
+        return "#fbbf24"
+    return "#60a5fa"
 
 
 def render_svg_empty_state(
@@ -72,11 +80,11 @@ def render_svg_empty_state(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{_esc(title)}" class="kshar-svg">',
             f'  <rect x="0" y="0" width="{w}" height="{h}" rx="8" '
-            'fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>',
-            f'  <text x="16" y="26" font-size="14" font-weight="600" '
-            f'fill="#0f172a">{_esc(title)}</text>',
+            f'fill="{_SVG_BG}" stroke="{_SVG_BORDER}" stroke-width="1"/>',
+            f'  <text x="16" y="26" font-size="13" font-weight="600" '
+            f'fill="{_SVG_TITLE}">{_esc(title)}</text>',
             f'  <text x="{w // 2}" y="{cy}" text-anchor="middle" font-size="13" '
-            f'fill="#64748b">{_esc(message)}</text>',
+            f'fill="{_SVG_SUB}">{_esc(message)}</text>',
             "</svg>",
         ]
     )
@@ -108,12 +116,12 @@ def render_svg_latency_histogram(
 
     bars = [
         ("min", q.min_ns, "#38bdf8"),
-        ("p50", q.p50_ns, "#0284c7"),
-        ("p90", q.p90_ns, "#0369a1"),
-        ("p95", q.p95_ns, "#f59e0b"),
-        ("p99", q.p99_ns, "#ea580c"),
-        ("p99.9", q.p99_9_ns, "#dc2626"),
-        ("max", q.max_ns, "#991b1b"),
+        ("p50", q.p50_ns, "#60a5fa"),
+        ("p90", q.p90_ns, "#818cf8"),
+        ("p95", q.p95_ns, "#fbbf24"),
+        ("p99", q.p99_ns, "#fb923c"),
+        ("p99.9", q.p99_9_ns, "#f87171"),
+        ("max", q.max_ns, "#ef4444"),
     ]
     w = max(360, int(width))
     h = max(180, int(height))
@@ -127,22 +135,22 @@ def render_svg_latency_histogram(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{_esc(title)}" class="kshar-svg">',
         f'  <rect x="0" y="0" width="{w}" height="{h}" rx="8" '
-        'fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>',
-        f'  <text x="18" y="26" font-size="14" font-weight="600" '
-        f'fill="#0f172a">{_esc(title)}</text>',
+        f'fill="{_SVG_BG}" stroke="{_SVG_BORDER}" stroke-width="1"/>',
+        f'  <text x="18" y="26" font-size="13" font-weight="600" '
+        f'fill="{_SVG_TITLE}">{_esc(title)}</text>',
         f'  <text x="{w - 18}" y="26" text-anchor="end" font-size="11" '
-        f'fill="#475569">{_esc(subtitle_txt)}</text>',
+        f'fill="{_SVG_SUB}">{_esc(subtitle_txt)}</text>',
     ]
     for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
         y = pad_t + plot_h * (1.0 - frac)
         tick_val = max_val * frac
         parts.append(
             f'  <line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" '
-            'stroke="#e2e8f0" stroke-dasharray="3 3"/>'
+            f'stroke="{_SVG_GRID}" stroke-dasharray="3 3"/>'
         )
         parts.append(
             f'  <text x="{pad_l - 8}" y="{y + 4:.1f}" text-anchor="end" '
-            f'font-size="10" fill="#64748b">{tick_val:.1f}</text>'
+            f'font-size="10" fill="{_SVG_SUB}">{tick_val:.1f}</text>'
         )
 
     slot_w = float(plot_w) / float(len(bars))
@@ -158,11 +166,11 @@ def render_svg_latency_histogram(
         )
         parts.append(
             f'  <text x="{cx:.1f}" y="{max(pad_t + 10, by - 5):.1f}" text-anchor="middle" '
-            f'font-size="10" font-weight="600" fill="#1e293b">{val:.1f}</text>'
+            f'font-size="10" font-weight="600" fill="{_SVG_TITLE}">{val:.1f}</text>'
         )
         parts.append(
             f'  <text x="{cx:.1f}" y="{h - 16}" text-anchor="middle" '
-            f'font-size="11" fill="#334155">{_esc(label)}</text>'
+            f'font-size="11" fill="{_SVG_LABEL}">{_esc(label)}</text>'
         )
 
     parts.append("</svg>")
@@ -226,45 +234,45 @@ def render_svg_roofline_plot(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{_esc(title)}" class="kshar-svg">',
         f'  <rect x="0" y="0" width="{w}" height="{h}" rx="8" '
-        'fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>',
-        f'  <text x="18" y="26" font-size="14" font-weight="600" '
-        f'fill="#0f172a">{_esc(title)}</text>',
+        f'fill="{_SVG_BG}" stroke="{_SVG_BORDER}" stroke-width="1"/>',
+        f'  <text x="18" y="26" font-size="13" font-weight="600" '
+        f'fill="{_SVG_TITLE}">{_esc(title)}</text>',
         f'  <text x="{w - 18}" y="26" text-anchor="end" font-size="11" '
-        f'fill="#475569">{_esc(sub_lbl)}</text>',
+        f'fill="{_SVG_SUB}">{_esc(sub_lbl)}</text>',
     ]
     for ai_tick in (0.1, 0.5, 1.0, 4.0, 16.0, 64.0):
         tx = _px(ai_tick)
         parts.append(
             f'  <line x1="{tx:.1f}" y1="{pad_t}" x2="{tx:.1f}" y2="{pad_t + plot_h}" '
-            'stroke="#f1f5f9"/>'
+            f'stroke="{_SVG_GRID}"/>'
         )
         parts.append(
             f'  <text x="{tx:.1f}" y="{h - 18}" text-anchor="middle" '
-            f'font-size="10" fill="#64748b">{ai_tick:g}</text>'
+            f'font-size="10" fill="{_SVG_SUB}">{ai_tick:g}</text>'
         )
     parts.append(
         f'  <line x1="{ridge_x:.1f}" y1="{pad_t}" x2="{ridge_x:.1f}" y2="{pad_t + plot_h}" '
-        'stroke="#94a3b8" stroke-dasharray="4 3"/>'
+        'stroke="#52525b" stroke-dasharray="4 3"/>'
     )
     parts.append(
-        f'  <polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="{poly_coords}"/>'
+        f'  <polyline fill="none" stroke="#34d399" stroke-width="2" points="{poly_coords}"/>'
     )
     for pt in points:
         px = _px(pt.arithmetic_intensity)
         py = _py(pt.attained_gflops)
-        dot_color = "#0284c7" if pt.regime == "compute_bound" else "#d97706"
+        dot_color = "#60a5fa" if pt.regime == "compute_bound" else "#fbbf24"
         tip = f"{pt.name}: {pt.attained_gflops:.2f} GFLOP/s @ AI={pt.arithmetic_intensity:.2f}"
         parts.append(
             f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{dot_color}" '
-            f'stroke="#ffffff" stroke-width="1.5"><title>{_esc(tip)}</title></circle>'
+            f'stroke="{_SVG_BG}" stroke-width="1.5"><title>{_esc(tip)}</title></circle>'
         )
         parts.append(
             f'  <text x="{px + 7:.1f}" y="{py + 3:.1f}" font-size="10" '
-            f'fill="#1e293b">{_esc(_truncate(pt.name, 16))}</text>'
+            f'fill="{_SVG_LABEL}">{_esc(_truncate(pt.name, 16))}</text>'
         )
     parts.append(
         f'  <text x="{pad_l + plot_w // 2}" y="{h - 4}" text-anchor="middle" '
-        'font-size="10" fill="#475569">Arithmetic Intensity (FLOP/Byte)</text>'
+        f'font-size="10" fill="{_SVG_SUB}">Arithmetic Intensity (FLOP/Byte)</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts)
@@ -298,9 +306,9 @@ def render_svg_sensitivity_bars(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{_esc(title)}" class="kshar-svg">',
         f'  <rect x="0" y="0" width="{w}" height="{h}" rx="8" '
-        'fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>',
-        f'  <text x="18" y="26" font-size="14" font-weight="600" '
-        f'fill="#0f172a">{_esc(title)}</text>',
+        f'fill="{_SVG_BG}" stroke="{_SVG_BORDER}" stroke-width="1"/>',
+        f'  <text x="18" y="26" font-size="13" font-weight="600" '
+        f'fill="{_SVG_TITLE}">{_esc(title)}</text>',
     ]
     for idx, item in enumerate(items):
         name = _truncate(str(item.get("target_name", "layer")), 24)
@@ -311,11 +319,11 @@ def render_svg_sensitivity_bars(
         fill = _severity_color(ratio)
         parts.append(
             f'  <text x="{label_w - 10}" y="{y + 15}" text-anchor="end" '
-            f'font-size="11" fill="#1e293b">{_esc(name)}</text>'
+            f'font-size="11" fill="{_SVG_LABEL}">{_esc(name)}</text>'
         )
         parts.append(
             f'  <rect x="{label_w}" y="{y + 3}" width="{bar_area_w}" height="18" '
-            'rx="3" fill="#f1f5f9"/>'
+            f'rx="3" fill="{_SVG_TRACK}"/>'
         )
         parts.append(
             f'  <rect x="{label_w}" y="{y + 3}" width="{bw:.1f}" height="18" '
@@ -323,7 +331,7 @@ def render_svg_sensitivity_bars(
         )
         parts.append(
             f'  <text x="{label_w + bar_area_w + 8}" y="{y + 15}" '
-            f'font-size="11" font-weight="600" fill="#0f172a">{score:.4f}</text>'
+            f'font-size="11" font-weight="600" fill="{_SVG_TITLE}">{score:.4f}</text>'
         )
     parts.append("</svg>")
     return "\n".join(parts)
@@ -361,15 +369,15 @@ def render_svg_drift_heatmap(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{_esc(title)}" class="kshar-svg">',
         f'  <rect x="0" y="0" width="{w}" height="{h}" rx="8" '
-        'fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>',
-        f'  <text x="18" y="26" font-size="14" font-weight="600" '
-        f'fill="#0f172a">{_esc(title)}</text>',
+        f'fill="{_SVG_BG}" stroke="{_SVG_BORDER}" stroke-width="1"/>',
+        f'  <text x="18" y="26" font-size="13" font-weight="600" '
+        f'fill="{_SVG_TITLE}">{_esc(title)}</text>',
     ]
     for c_idx, (col_lbl, _) in enumerate(cols):
         cx = label_w + (c_idx + 0.5) * cell_w
         parts.append(
             f'  <text x="{cx:.1f}" y="48" text-anchor="middle" '
-            f'font-size="11" font-weight="600" fill="#334155">{_esc(col_lbl)}</text>'
+            f'font-size="11" font-weight="500" fill="{_SVG_LABEL}">{_esc(col_lbl)}</text>'
         )
 
     for r_idx, item in enumerate(items):
@@ -377,14 +385,14 @@ def render_svg_drift_heatmap(
         name = _truncate(str(item.get("target_name", "layer")), 24)
         parts.append(
             f'  <text x="{label_w - 10}" y="{y + 17}" text-anchor="end" '
-            f'font-size="11" fill="#1e293b">{_esc(name)}</text>'
+            f'font-size="11" fill="{_SVG_LABEL}">{_esc(name)}</text>'
         )
         for c_idx, (_, key) in enumerate(cols):
             raw_v = _finite(item.get(key), 0.0)
             adj_v = 1.0 - raw_v if key == "min_cosine_similarity" else raw_v
             intensity = max(0.0, min(1.0, adj_v))
-            bg = "#fee2e2" if intensity >= 0.5 else ("#fef3c7" if intensity >= 0.15 else "#e0f2fe")
-            fg = "#991b1b" if intensity >= 0.5 else ("#92400e" if intensity >= 0.15 else "#075985")
+            bg = "#3b181c" if intensity >= 0.5 else ("#352915" if intensity >= 0.15 else "#192638")
+            fg = "#fca5a5" if intensity >= 0.5 else ("#fcd34d" if intensity >= 0.15 else "#93c5fd")
             x = label_w + c_idx * cell_w + 2.0
             parts.append(
                 f'  <rect x="{x:.1f}" y="{y + 2}" width="{cell_w - 4.0:.1f}" height="22" '

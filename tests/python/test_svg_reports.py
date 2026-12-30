@@ -165,6 +165,8 @@ def test_static_html_report_templates_escaping_and_write(tmp_path: Path) -> None
     html_out = build_static_report_html(cand, diff_against=base, config=cfg)
 
     assert "<!DOCTYPE html>" in html_out
+    assert "#131314" in html_out
+    assert "JetBrains Mono" in html_out
     assert "<script" not in html_out.lower()
     assert "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;" in html_out
     assert "Regression Diff" in html_out

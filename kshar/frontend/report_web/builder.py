@@ -28,49 +28,69 @@ _TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 _DEFAULT_CSS = """
 :root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --border: #e2e8f0;
-  --ink: #0f172a;
-  --muted: #475569;
-  --accent: #0284c7;
-  --good: #16a34a;
-  --bad: #dc2626;
+  --bg: #131314;
+  --surface: #1b1b1e;
+  --surface-alt: #232327;
+  --border: #2a2a2f;
+  --ink: #e6e7ea;
+  --ink-secondary: #b4b7c0;
+  --muted: #8b8e98;
+  --good-bg: rgba(74, 222, 128, 0.12);
+  --good-fg: #4ade80;
+  --good-border: rgba(74, 222, 128, 0.24);
+  --bad-bg: rgba(248, 113, 113, 0.12);
+  --bad-fg: #f87171;
+  --bad-border: rgba(248, 113, 113, 0.24);
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 24px; background: var(--bg); color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  line-height: 1.5;
+  margin: 0; padding: 28px 24px; background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-.container { max-width: 1120px; margin: 0 auto; }
+.container { max-width: 1080px; margin: 0 auto; }
 .header-card, .section-card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 20px; margin-bottom: 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px 20px; margin-bottom: 16px;
 }
+.header-card h1 { margin: 0 0 8px 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.section-card h2 { margin: 0 0 12px 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .kpi-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px; margin-bottom: 20px;
+  gap: 12px; margin-bottom: 16px;
 }
 .kpi-card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 8px; padding: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 16px;
 }
-.kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; }
-.kpi-value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+.kpi-label { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; }
+.kpi-value { font-family: var(--font-mono); font-size: 19px; font-weight: 600; margin-top: 4px; }
 table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-th { background: #f1f5f9; font-weight: 600; color: #334155; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-.badge {
-  display: inline-block; padding: 2px 8px; border-radius: 999px;
-  font-size: 12px; font-weight: 600;
+th {
+  background: var(--surface-alt); font-weight: 500; font-size: 12px; color: var(--ink-secondary);
 }
-.badge-ok { background: #dcfce7; color: #166534; }
-.badge-fail { background: #fee2e2; color: #991b1b; }
+.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+}
+.badge-ok {
+  background: var(--good-bg); color: var(--good-fg); border: 1px solid var(--good-border);
+}
+.badge-fail {
+  background: var(--bad-bg); color: var(--bad-fg); border: 1px solid var(--bad-border);
+}
 .chart-wrap { margin-top: 12px; overflow-x: auto; }
 .kshar-svg { width: 100%; max-width: 820px; height: auto; display: block; }
-.meta-row { color: var(--muted); font-size: 13px; }
+.meta-row { color: var(--muted); font-size: 13px; margin: 0; }
+code {
+  background: var(--surface-alt); color: #93c5fd; border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 5px; font-family: var(--font-mono); font-size: 12px;
+}
 """.strip()
 
 _DEFAULT_BASE_HTML = """<!DOCTYPE html>
