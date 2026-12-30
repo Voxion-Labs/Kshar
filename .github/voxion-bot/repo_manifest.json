@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "5b3587ae22bee2bfd5057ea5e809cf582bdd1217",
+  "source_commit": "c830dd5c18195805de8e77ad3c592626f7f47e3e",
   "totals": {
     "tracked_files": 234,
     "populated_files": 211,
@@ -11,7 +11,7 @@
     "cpp_files_populated": 69,
     "python_files_populated": 65,
     "cpp_loc": 15884,
-    "python_loc": 13510,
+    "python_loc": 13508,
     "cpp_share_pct": 54.04,
     "python_share_pct": 45.96
   },
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 356388,
-      "loc": 7902
+      "bytes": 359939,
+      "loc": 7977
     },
     "_root": {
       "tracked": 22,
@@ -79,8 +79,8 @@
     "kshar": {
       "tracked": 53,
       "populated": 50,
-      "bytes": 405324,
-      "loc": 11075
+      "bytes": 405279,
+      "loc": 11073
     },
     "packaging": {
       "tracked": 4,
@@ -980,9 +980,9 @@
     },
     {
       "path": "kshar/frontend/report_web/svg_charts.py",
-      "bytes": 15295,
-      "lines": 402,
-      "sha256": "8a9003628b07fade5159604b176af83248997b7be92147349a77f8a3480dc4b8"
+      "bytes": 15124,
+      "lines": 398,
+      "sha256": "c8a3a4a78865a3f770f2d20a698b87ab0a3e3dc82f8e9b42190d2cf74be8a877"
     },
     {
       "path": "kshar/frontend/tui/__init__.py",
@@ -992,15 +992,15 @@
     },
     {
       "path": "kshar/frontend/tui/dashboard.py",
-      "bytes": 15799,
-      "lines": 428,
-      "sha256": "a0b91aeaab6ee2d84742fdba9398229ad26945d8b46f03b94924184f8af3c6a3"
+      "bytes": 16251,
+      "lines": 439,
+      "sha256": "605f39d9ba0e6fa3484f0d84ddcd953a7bd30e553d88420f295a547365fd34a2"
     },
     {
       "path": "kshar/frontend/tui/inspector.py",
-      "bytes": 14812,
-      "lines": 403,
-      "sha256": "bccf6e37e6e50897500dc993160230c4c10504543efdeb98305bfd99c961f58e"
+      "bytes": 14486,
+      "lines": 394,
+      "sha256": "3e28dcd232cfe2cc6e26108ed9e68a52692f53419e405865beb78318ed8e971f"
     },
     {
       "path": "kshar/frontend/tui/widgets.py",
