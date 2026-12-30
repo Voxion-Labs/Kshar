@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "96ee6fe94eba0115b03dc26dce17cc0e2e57d326",
+  "source_commit": "c3c50f0872d92c27f80f38ec93cfd2dcc4b266e2",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 203,
-    "placeholder_files": 31,
-    "completion_pct": 86.75,
+    "populated_files": 208,
+    "placeholder_files": 26,
+    "completion_pct": 88.89,
     "cpp_files_populated": 69,
-    "python_files_populated": 57,
+    "python_files_populated": 62,
     "cpp_loc": 15884,
-    "python_loc": 11436,
-    "cpp_share_pct": 58.14,
-    "python_share_pct": 41.86
+    "python_loc": 12578,
+    "cpp_share_pct": 55.81,
+    "python_share_pct": 44.19
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 349793,
-      "loc": 7763
+      "bytes": 352597,
+      "loc": 7817
     },
     "_root": {
       "tracked": 22,
@@ -78,9 +78,9 @@
     },
     "kshar": {
       "tracked": 53,
-      "populated": 42,
-      "bytes": 331793,
-      "loc": 9001
+      "populated": 47,
+      "bytes": 371045,
+      "loc": 10143
     },
     "packaging": {
       "tracked": 4,
@@ -959,6 +959,36 @@
       "bytes": 1278,
       "lines": 38,
       "sha256": "a840cdc7bc227473abdefe4bcd82d9453cf595217dbaf8fc507e6f53934cb5b7"
+    },
+    {
+      "path": "kshar/frontend/__init__.py",
+      "bytes": 1108,
+      "lines": 42,
+      "sha256": "2431727893a9319e12654e77503c805aadadac380591bbfc257ea4818c285676"
+    },
+    {
+      "path": "kshar/frontend/tui/__init__.py",
+      "bytes": 1637,
+      "lines": 70,
+      "sha256": "a4daca932501b439aac9abef8c3511d647112e8e4ee396d7d98c5433211a46de"
+    },
+    {
+      "path": "kshar/frontend/tui/dashboard.py",
+      "bytes": 15255,
+      "lines": 426,
+      "sha256": "ba77fbc8ef92c791cec233fa43681d96508aa78961a6ed1d306c55e2535cb0d4"
+    },
+    {
+      "path": "kshar/frontend/tui/inspector.py",
+      "bytes": 13762,
+      "lines": 375,
+      "sha256": "e25a9c159026ee4747087c4bd37b6b2b92c3de50502a37b15349a7164873ad06"
+    },
+    {
+      "path": "kshar/frontend/tui/widgets.py",
+      "bytes": 7490,
+      "lines": 229,
+      "sha256": "67ca37a263cd6c2e775a2a10994d915d5f661b6759f842981cbc62299aa602a0"
     },
     {
       "path": "kshar/ml/__init__.py",
