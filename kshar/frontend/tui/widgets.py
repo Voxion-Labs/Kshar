@@ -11,7 +11,7 @@ from collections.abc import Sequence
 
 _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m")
 
-_SPARK_UNICODE = "▁▂▃▄▅▆▇█"
+_SPARK_UNICODE = "\u2581\u2582\u2583\u2584\u2585\u2586\u2587\u2588"
 _SPARK_ASCII = " .:-=+*#%@"
 
 ANSI_RESET = "\x1b[0m"
@@ -74,8 +74,8 @@ def render_progress_bar(
     clamped = 0.0 if not math.isfinite(ratio) else max(0.0, min(1.0, float(ratio)))
     bar_width = max(4, width)
     filled = round(clamped * bar_width)
-    fill_char = "#" if ascii_only else "█"
-    empty_char = "-" if ascii_only else "░"
+    fill_char = "#" if ascii_only else "\u2588"
+    empty_char = "-" if ascii_only else "\u2591"
     inner = (fill_char * filled) + (empty_char * (bar_width - filled))
     if color:
         tone = ANSI_GREEN if clamped < 0.5 else (ANSI_YELLOW if clamped < 0.85 else ANSI_RED)
@@ -85,12 +85,7 @@ def render_progress_bar(
     return f"[{inner}] {pct}{suffix}"
 
 
-def render_sparkline(
-    values: Sequence[float],
-    *,
-    width: int = 32,
-    ascii_only: bool = False,
-) -> str:
+def render_sparkline(values: Sequence[float], *, width: int = 32, ascii_only: bool = False) -> str:
     """Render a compact single-line sparkline over numeric series values."""
     finite = [float(v) for v in values if math.isfinite(float(v))]
     if not finite:
@@ -172,8 +167,8 @@ def render_data_table(
         flags.extend([False] * (cols - len(flags)))
 
     header_line = " | ".join(pad_cell(headers[i], widths[i]) for i in range(cols))
-    rule_char = "-" if ascii_only else "─"
-    rule_sep = "-+-" if ascii_only else "─┼─"
+    rule_char = "-" if ascii_only else "\u2500"
+    rule_sep = "-+-" if ascii_only else "\u2500\u253c\u2500"
     rule_line = rule_sep.join(rule_char * widths[i] for i in range(cols))
     lines = [header_line, rule_line]
     for row in norm_rows:
@@ -205,9 +200,13 @@ def render_box(
     """Wrap body lines in a titled Unicode or ASCII border box."""
     box_w = max(24, width)
     inner_w = box_w - 4
-    tl, tr, bl, br = ("+", "+", "+", "+") if ascii_only else ("┌", "┐", "└", "┘")
-    horiz = "-" if ascii_only else "─"
-    vert = "|" if ascii_only else "│"
+    tl, tr, bl, br = (
+        ("+", "+", "+", "+")
+        if ascii_only
+        else ("\u250c", "\u2510", "\u2514", "\u2518")
+    )
+    horiz = "-" if ascii_only else "\u2500"
+    vert = "|" if ascii_only else "\u2502"
 
     title_clean = truncate_text(title.strip(), max(4, box_w - 8))
     if title_clean:

@@ -79,6 +79,12 @@ def _fmt_int(value: Any) -> str:
         return "n/a"
 
 
+def _format_isa_features(isa: Any) -> str:
+    if isinstance(isa, Sequence) and not isinstance(isa, (str, bytes)):
+        return ", ".join(str(x) for x in isa)
+    return str(isa or "n/a")
+
+
 def build_dashboard_snapshot(report: ReportInput) -> DashboardSnapshot:
     """Parse any ``ReportInput`` into a typed ``DashboardSnapshot``."""
     doc = normalize_report_input(report)
@@ -104,13 +110,14 @@ def build_dashboard_snapshot(report: ReportInput) -> DashboardSnapshot:
     )
 
 
-def _render_overview_panel(
+def render_overview_panel(
     snap: DashboardSnapshot,
     *,
     width: int,
     color: bool,
     ascii_only: bool,
 ) -> str:
+    """Render overview metadata panel for a ``DashboardSnapshot``."""
     digest_short = snap.config_digest_sha256[:16] if snap.config_digest_sha256 else "n/a"
     status_upper = snap.status.upper()
     tone = ANSI_GREEN if "FAIL" not in status_upper and "ERR" not in status_upper else ANSI_RED
@@ -133,19 +140,16 @@ def _render_overview_panel(
     return render_box(title, lines, width=width, color=color, ascii_only=ascii_only)
 
 
-def _render_environment_panel(
+def render_environment_panel(
     snap: DashboardSnapshot,
     *,
     width: int,
     color: bool,
     ascii_only: bool,
 ) -> str:
+    """Render host environment and cache topology panel."""
     env = snap.environment
-    isa = env.get("isa_features")
-    if isinstance(isa, Sequence) and not isinstance(isa, (str, bytes)):
-        isa_text = ", ".join(str(x) for x in isa)
-    else:
-        isa_text = str(isa or "n/a")
+    isa_text = _format_isa_features(env.get("isa_features"))
     cores_txt = f"{env.get('physical_cores', 'n/a')} cores / {env.get('logical_cpus', 'n/a')} thr"
     caches_txt = (
         f"{env.get('l1_kb', 'n/a')} / {env.get('l2_kb', 'n/a')} / {env.get('l3_kb', 'n/a')} KB"
@@ -162,13 +166,8 @@ def _render_environment_panel(
     return render_box(title, lines, width=width, color=color, ascii_only=ascii_only)
 
 
-def _render_hdr_panel(
-    snap: DashboardSnapshot,
-    *,
-    width: int,
-    color: bool,
-    ascii_only: bool,
-) -> str:
+def render_hdr_panel(snap: DashboardSnapshot, *, width: int, color: bool, ascii_only: bool) -> str:
+    """Render HDR latency quantile panel."""
     hdr = snap.hdr_summary
     quantiles: list[float] = []
     for key in ("min_value", "p50", "p90", "p95", "p99", "p99_9", "max_value"):
@@ -188,13 +187,14 @@ def _render_hdr_panel(
     return render_box(title, lines, width=width, color=color, ascii_only=ascii_only)
 
 
-def _render_stress_panel(
+def render_stress_panel(
     snap: DashboardSnapshot,
     *,
     width: int,
     color: bool,
     ascii_only: bool,
 ) -> str:
+    """Render hardware-stress throughput and Roofline ceiling panel."""
     headers = ["Kernel", "Threads", "Ops/s", "Bandwidth (GiB/s)", "Elapsed (ms)"]
     rows: list[list[str]] = []
     for item in snap.stress_results:
@@ -226,13 +226,14 @@ def _render_stress_panel(
     return render_box(title, lines, width=width, color=color, ascii_only=ascii_only)
 
 
-def _render_fault_panel(
+def render_fault_panel(
     snap: DashboardSnapshot,
     *,
     width: int,
     color: bool,
     ascii_only: bool,
 ) -> str:
+    """Render tensor fault-injection summary panel."""
     headers = ["Target", "DType", "Elements", "Mutated", "Bits", "NaN/Inf", "Subnormal"]
     rows = [
         [
@@ -257,13 +258,8 @@ def _render_fault_panel(
     return render_box(title, lines, width=width, color=color, ascii_only=ascii_only)
 
 
-def _render_ml_panel(
-    snap: DashboardSnapshot,
-    *,
-    width: int,
-    color: bool,
-    ascii_only: bool,
-) -> str:
+def render_ml_panel(snap: DashboardSnapshot, *, width: int, color: bool, ascii_only: bool) -> str:
+    """Render layer-wise ML fault-sensitivity ranking panel."""
     headers = ["Target", "Sensitivity", "Rel L2", "Cosine", "NaN Rate", "Severity"]
     sorted_items = sorted(
         snap.ml_results,
@@ -314,20 +310,32 @@ def render_report_dashboard(
 ) -> str:
     """Render a multi-panel pure-Python TUI dashboard for any Kshar report."""
     snap = build_dashboard_snapshot(report)
-    panels = [_render_overview_panel(snap, width=width, color=color, ascii_only=ascii_only)]
+    panels = [render_overview_panel(snap, width=width, color=color, ascii_only=ascii_only)]
     if snap.environment:
         panels.append(
-            _render_environment_panel(snap, width=width, color=color, ascii_only=ascii_only)
+            render_environment_panel(snap, width=width, color=color, ascii_only=ascii_only)
         )
     if snap.hdr_summary:
-        panels.append(_render_hdr_panel(snap, width=width, color=color, ascii_only=ascii_only))
+        panels.append(render_hdr_panel(snap, width=width, color=color, ascii_only=ascii_only))
     if snap.stress_results:
-        panels.append(_render_stress_panel(snap, width=width, color=color, ascii_only=ascii_only))
+        panels.append(render_stress_panel(snap, width=width, color=color, ascii_only=ascii_only))
     if snap.fault_reports:
-        panels.append(_render_fault_panel(snap, width=width, color=color, ascii_only=ascii_only))
+        panels.append(render_fault_panel(snap, width=width, color=color, ascii_only=ascii_only))
     if snap.ml_results:
-        panels.append(_render_ml_panel(snap, width=width, color=color, ascii_only=ascii_only))
+        panels.append(render_ml_panel(snap, width=width, color=color, ascii_only=ascii_only))
     return "\n\n".join(panels)
+
+
+def _resolve_event_items(
+    events: Sequence[TelemetryEventPayload | Mapping[str, Any]] | None,
+    event_hub: TelemetryEventHub | None,
+    event_limit: int,
+) -> Sequence[TelemetryEventPayload | Mapping[str, Any]]:
+    if events is not None:
+        return events
+    if event_hub is not None:
+        return event_hub.snapshot(limit=event_limit)
+    return ()
 
 
 def render_live_dashboard(
@@ -381,13 +389,7 @@ def render_live_dashboard(
             panels.append(report_txt)
         return "\n\n".join(panels)
 
-    event_items: Sequence[TelemetryEventPayload | Mapping[str, Any]]
-    if events is not None:
-        event_items = events
-    elif event_hub is not None:
-        event_items = event_hub.snapshot(limit=event_limit)
-    else:
-        event_items = ()
+    event_items = _resolve_event_items(events, event_hub, event_limit)
 
     ev_rows: list[list[str]] = []
     for ev in list(event_items)[-max(1, event_limit) :]:

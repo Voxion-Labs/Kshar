@@ -5,6 +5,17 @@
 
 from __future__ import annotations
 
+from kshar.frontend.report_web import (
+    StaticReportConfig,
+    SvgBarDatum,
+    build_static_report_html,
+    render_svg_drift_heatmap,
+    render_svg_empty_state,
+    render_svg_latency_histogram,
+    render_svg_roofline_plot,
+    render_svg_sensitivity_bars,
+    write_static_report,
+)
 from kshar.frontend.tui import (
     DashboardSnapshot,
     TuiMonitorApp,
@@ -25,8 +36,11 @@ from kshar.frontend.tui import (
 
 __all__ = [
     "DashboardSnapshot",
+    "StaticReportConfig",
+    "SvgBarDatum",
     "TuiMonitorApp",
     "build_dashboard_snapshot",
+    "build_static_report_html",
     "inspect_diff_panel",
     "inspect_events_panel",
     "inspect_jitter_panel",
@@ -39,4 +53,10 @@ __all__ = [
     "render_progress_bar",
     "render_report_dashboard",
     "render_sparkline",
+    "render_svg_drift_heatmap",
+    "render_svg_empty_state",
+    "render_svg_latency_histogram",
+    "render_svg_roofline_plot",
+    "render_svg_sensitivity_bars",
+    "write_static_report",
 ]

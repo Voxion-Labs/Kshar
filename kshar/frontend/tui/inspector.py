@@ -5,20 +5,15 @@
 
 from __future__ import annotations
 
+import math
 import sys
 import time
 from collections.abc import Mapping, Sequence
-from typing import Any, TextIO
+from typing import Any, Protocol
 
-import numpy as np
 from numpy.typing import ArrayLike
 
-from kshar.analytics.diff import (
-    RegressionThresholds,
-    ReportDiffResult,
-    ReportInput,
-    diff_reports,
-)
+from kshar.analytics.diff import RegressionThresholds, ReportDiffResult, ReportInput, diff_reports
 from kshar.analytics.jitter import (
     analyze_jitter,
     compute_tail_amplification,
@@ -29,15 +24,15 @@ from kshar.api.sdk import KsharClient
 from kshar.api.server import TelemetryEventHub
 from kshar.exceptions import KsharValidationError
 from kshar.frontend.tui.dashboard import (
-    _render_environment_panel,
-    _render_fault_panel,
-    _render_hdr_panel,
-    _render_ml_panel,
-    _render_overview_panel,
-    _render_stress_panel,
     build_dashboard_snapshot,
+    render_environment_panel,
+    render_fault_panel,
+    render_hdr_panel,
     render_live_dashboard,
+    render_ml_panel,
+    render_overview_panel,
     render_report_dashboard,
+    render_stress_panel,
 )
 from kshar.frontend.tui.widgets import (
     ANSI_GREEN,
@@ -56,6 +51,44 @@ VALID_INSPECTOR_SECTIONS = frozenset(
 )
 
 
+class _TextStream(Protocol):
+    def write(self, s: str, /) -> int: ...
+    def flush(self) -> object: ...
+
+
+def _coerce_hdr_numeric_map(raw: Mapping[str, Any]) -> dict[str, int | float]:
+    out: dict[str, int | float] = {}
+    for key, val in raw.items():
+        if isinstance(val, int) and not isinstance(val, bool):
+            out[str(key)] = val
+        elif isinstance(val, float) and math.isfinite(val):
+            out[str(key)] = val
+    return out
+
+
+def _coerce_float_samples(samples: ArrayLike) -> list[float]:
+    report = analyze_jitter(samples)
+    q = report.quantiles
+    return [q.min_ns, q.p50_ns, q.p90_ns, q.p95_ns, q.p99_ns, q.p99_9_ns, q.max_ns]
+
+
+def _bucket_counts(values: Sequence[float], bins: int) -> list[tuple[float, float, int]]:
+    if not values:
+        return []
+    n_bins = max(2, bins)
+    lo = min(values)
+    hi = max(values)
+    span = hi - lo
+    if span <= 0.0:
+        return [(lo, hi, len(values))]
+    width = span / float(n_bins)
+    counts = [0] * n_bins
+    for val in values:
+        idx = min(n_bins - 1, max(0, int((val - lo) / width)))
+        counts[idx] += 1
+    return [(lo + i * width, lo + (i + 1) * width, counts[i]) for i in range(n_bins)]
+
+
 def inspect_jitter_panel(
     samples_or_hdr: ArrayLike | Mapping[str, Any],
     *,
@@ -67,7 +100,8 @@ def inspect_jitter_panel(
 ) -> str:
     """Render jitter summary stats, sparkline, and bucket histogram bar chart."""
     if isinstance(samples_or_hdr, Mapping):
-        q = histogram_from_hdr_summary(samples_or_hdr)
+        hdr_map = _coerce_hdr_numeric_map(samples_or_hdr)
+        q = histogram_from_hdr_summary(hdr_map)
         amp_99 = compute_tail_amplification(q.p50_ns, q.p99_ns)
         amp_999 = compute_tail_amplification(q.p50_ns, q.p99_9_ns)
         series = [q.min_ns, q.p50_ns, q.p90_ns, q.p95_ns, q.p99_ns, q.p99_9_ns, q.max_ns]
@@ -106,11 +140,8 @@ def inspect_jitter_panel(
         f"{report.spike_count} ({report.spike_ratio * 100.0:.2f}%), "
         f"first={report.spike_indices[:5]}"
     )
-    spark = render_sparkline(
-        [q.min_ns, q.p50_ns, q.p90_ns, q.p95_ns, q.p99_ns, q.p99_9_ns, q.max_ns],
-        width=28,
-        ascii_only=ascii_only,
-    )
+    series_q = _coerce_float_samples(samples_or_hdr)
+    spark = render_sparkline(series_q, width=28, ascii_only=ascii_only)
     kv_rows = [
         ("Count / Mean", f"{q.count:,} / {report.mean_ns:.2f} ns (sd={report.stddev_ns:.2f})"),
         ("p50 / p95 / p99", f"{q.p50_ns:.2f} / {q.p95_ns:.2f} / {q.p99_ns:.2f} ns"),
@@ -124,18 +155,15 @@ def inspect_jitter_panel(
         ("Quantile Sparkline", spark),
     ]
     lines = render_key_value_table(kv_rows, width=width - 4, key_width=20)
-    arr = np.asarray(samples_or_hdr, dtype=np.float64).ravel()
-    counts, edges = np.histogram(arr, bins=max(2, bins))
-    peak = max((int(c) for c in counts), default=1)
+    buckets = _bucket_counts(series_q, bins)
+    peak = max((cnt for _, _, cnt in buckets), default=1)
     hist_denom = max(1, peak)
     lines.append("")
-    for idx, cnt in enumerate(counts):
-        lo = float(edges[idx])
-        hi = float(edges[idx + 1])
+    for lo, hi, cnt in buckets:
         bar = render_progress_bar(
             float(cnt) / float(hist_denom), width=20, ascii_only=ascii_only, color=color
         )
-        lines.append(f"[{lo:8.1f}, {hi:8.1f}] ns  {bar} ({int(cnt)})")
+        lines.append(f"[{lo:8.1f}, {hi:8.1f}] ns  {bar} ({cnt})")
     return render_box(title, lines, width=width, color=color, ascii_only=ascii_only)
 
 
@@ -275,16 +303,16 @@ def inspect_report_detail(
         return render_report_dashboard(report, width=width, color=color, ascii_only=ascii_only)
     snap = build_dashboard_snapshot(report)
     if key == "overview":
-        return _render_overview_panel(snap, width=width, color=color, ascii_only=ascii_only)
+        return render_overview_panel(snap, width=width, color=color, ascii_only=ascii_only)
     if key == "environment":
-        return _render_environment_panel(snap, width=width, color=color, ascii_only=ascii_only)
+        return render_environment_panel(snap, width=width, color=color, ascii_only=ascii_only)
     if key == "hdr":
-        return _render_hdr_panel(snap, width=width, color=color, ascii_only=ascii_only)
+        return render_hdr_panel(snap, width=width, color=color, ascii_only=ascii_only)
     if key == "stress":
-        return _render_stress_panel(snap, width=width, color=color, ascii_only=ascii_only)
+        return render_stress_panel(snap, width=width, color=color, ascii_only=ascii_only)
     if key == "faults":
-        return _render_fault_panel(snap, width=width, color=color, ascii_only=ascii_only)
-    return _render_ml_panel(snap, width=width, color=color, ascii_only=ascii_only)
+        return render_fault_panel(snap, width=width, color=color, ascii_only=ascii_only)
+    return render_ml_panel(snap, width=width, color=color, ascii_only=ascii_only)
 
 
 class TuiMonitorApp:
@@ -332,7 +360,7 @@ class TuiMonitorApp:
             ascii_only=self.ascii_only,
         )
 
-    def run_once(self, *, section: str = "all", stream: TextIO | None = None) -> str:
+    def run_once(self, *, section: str = "all", stream: _TextStream | None = None) -> str:
         """Render one frame, optionally write it to ``stream``, and return its text."""
         frame = self.render_frame(section=section)
         self.frames_rendered += 1
@@ -348,14 +376,14 @@ class TuiMonitorApp:
         interval_sec: float = 0.5,
         max_frames: int = 10,
         clear_screen: bool = False,
-        stream: TextIO | None = None,
+        stream: _TextStream | None = None,
     ) -> int:
         """Poll and render bounded frames until ``max_frames`` is reached or interrupted."""
         if max_frames <= 0:
             raise KsharValidationError("max_frames must be >= 1")
         if interval_sec < 0.0:
             raise KsharValidationError("interval_sec must be >= 0.0")
-        target = stream if stream is not None else sys.stdout
+        target: _TextStream = stream if stream is not None else sys.stdout
         rendered = 0
         try:
             for idx in range(max_frames):
