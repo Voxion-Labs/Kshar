@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "9b91a7d19f4e3d0da58c105bc99fbc2f9dec274a",
+  "source_commit": "4118888755b8cd3b76414001ac070537c90d3d50",
   "totals": {
     "tracked_files": 234,
-    "populated_files": 215,
-    "placeholder_files": 19,
-    "completion_pct": 91.88,
+    "populated_files": 216,
+    "placeholder_files": 18,
+    "completion_pct": 92.31,
     "cpp_files_populated": 69,
-    "python_files_populated": 66,
+    "python_files_populated": 67,
     "cpp_loc": 15884,
-    "python_loc": 13744,
-    "cpp_share_pct": 53.61,
-    "python_share_pct": 46.39
+    "python_loc": 14001,
+    "cpp_share_pct": 53.15,
+    "python_share_pct": 46.85
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 369286,
-      "loc": 8163
+      "bytes": 372148,
+      "loc": 8217
     },
     "_root": {
       "tracked": 22,
@@ -79,8 +79,8 @@
     "kshar": {
       "tracked": 53,
       "populated": 53,
-      "bytes": 411482,
-      "loc": 11356
+      "bytes": 412144,
+      "loc": 11372
     },
     "packaging": {
       "tracked": 4,
@@ -114,9 +114,9 @@
     },
     "tests": {
       "tracked": 23,
-      "populated": 22,
-      "bytes": 157318,
-      "loc": 4307
+      "populated": 23,
+      "bytes": 166256,
+      "loc": 4548
     }
   },
   "files": [
@@ -974,9 +974,9 @@
     },
     {
       "path": "kshar/frontend/report_web/builder.py",
-      "bytes": 16957,
+      "bytes": 16980,
       "lines": 466,
-      "sha256": "f3563ecec6d0ad42e17265daa18dbaeffade39db834519fe24b38410a7d69fb2"
+      "sha256": "915cab484e2b80f029d41a2f03b61fdf159f4d9103388a3c306caeb938179aad"
     },
     {
       "path": "kshar/frontend/report_web/svg_charts.py",
@@ -1010,9 +1010,9 @@
     },
     {
       "path": "kshar/frontend/tui/dashboard.py",
-      "bytes": 16251,
-      "lines": 439,
-      "sha256": "605f39d9ba0e6fa3484f0d84ddcd953a7bd30e553d88420f295a547365fd34a2"
+      "bytes": 16890,
+      "lines": 455,
+      "sha256": "18d97119a1f6e383b82b8e7db9964750f2eb83d744ebbc7263d6c2bef4f571c1"
     },
     {
       "path": "kshar/frontend/tui/inspector.py",
@@ -1343,6 +1343,12 @@
       "bytes": 5390,
       "lines": 147,
       "sha256": "47e726cf8d6484958898aaf56755304ab40cbb512d350c3f73c94c224a3630d2"
+    },
+    {
+      "path": "tests/integration/test_e2e_matrix_run.py",
+      "bytes": 8938,
+      "lines": 241,
+      "sha256": "d9cd03c103eefc1ff612630255e3bc8c2d59c6cc2a653747dbae4a3ed8e17207"
     },
     {
       "path": "tests/python/conftest.py",
