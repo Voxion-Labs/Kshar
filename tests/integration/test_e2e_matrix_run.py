@@ -58,8 +58,9 @@ def _http_json(url: str, *, payload: dict[str, Any] | None = None) -> dict[str, 
 
 
 def test_e2e_sdk_plugins_and_model_matrix() -> None:
-    plugin_dir = _ROOT / "plugins" / "python"
-    with KsharClient(plugin_dirs=[plugin_dir]) as client:
+    plugin_path = _ROOT / "plugins" / "python" / "kv_cache_perturbation.py"
+    with KsharClient() as client:
+        kv_info = client.plugins.load_python(plugin_path)
         health = client.health()
         info = client.system_info()
         assert health.core_abi_version == 1
@@ -81,7 +82,7 @@ def test_e2e_sdk_plugins_and_model_matrix() -> None:
 
         kv_buf = np.ones((2, 4, 8, 8), dtype=np.float32)
         plug_res = client.plugins.execute_fault(
-            "voxion.kv_cache_perturbation",
+            kv_info.plugin_id,
             kv_buf,
             seed=4242,
             params={"channel_index": 0},
@@ -99,7 +100,7 @@ def test_e2e_sdk_plugins_and_model_matrix() -> None:
         adapter = NumpyModelAdapter(params, _mlp_forward)
         scanner = LayerSensitivityScanner(
             SensitivityScanConfig(
-                trials_per_layer=2,
+                trials_per_target=2,
                 region="exponent",
                 target_count=1,
                 base_seed=5150,
@@ -123,8 +124,8 @@ def test_e2e_campaign_matrix_replay_and_exports(tmp_path: Path) -> None:
     assert len(matrix) == 4
     assert all(cell.trials_executed == 4 for cell in matrix)
 
-    baseline = run_campaign(_ROOT / "profiles" / "baseline_verification.toml", run_id="e2e-base")
-    candidate = run_campaign(_ROOT / "profiles" / "baseline_verification.toml", run_id="e2e-cand")
+    baseline = run_campaign(_ROOT / "profiles" / "baseline_verification.toml")
+    candidate = run_campaign(_ROOT / "profiles" / "baseline_verification.toml")
     assert baseline.status == "ok" and candidate.status == "ok"
 
     bundle_path = export_replay_bundle(baseline, tmp_path / "baseline.replay.json")
@@ -166,7 +167,7 @@ def test_e2e_campaign_matrix_replay_and_exports(tmp_path: Path) -> None:
 
     assert json_out.is_file()
     assert csv_out.is_file() and "stress" in csv_out.read_text(encoding="utf-8")
-    assert "e2e-base" in md_text
+    assert baseline.run_id in md_text
     assert "kshar_" in prom_text
 
 
@@ -185,7 +186,6 @@ def test_e2e_server_frontend_and_cli_matrix(tmp_path: Path) -> None:
         _ROOT / "profiles" / "ml_layer_sensitivity.toml",
         model_adapter=adapter,
         model_inputs=inputs,
-        run_id="e2e-ml-01",
     )
     rep_path = save_report_json(ml_res, tmp_path / "ml_campaign.json")
     rep_doc = json.loads(rep_path.read_text(encoding="utf-8"))
