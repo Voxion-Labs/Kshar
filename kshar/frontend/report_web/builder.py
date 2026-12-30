@@ -380,6 +380,8 @@ def _render_sections(
         ]
     )
     return {
+        "REPORT_TITLE": _esc(cfg.title),
+        "STATUS_BADGE_CLASS": badge_cls,
         "CAMPAIGN_ID": _esc(snap.campaign_id),
         "RUN_ID": _esc(snap.run_id),
         "STATUS": _esc(status_upper),
