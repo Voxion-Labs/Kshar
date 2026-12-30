@@ -13,6 +13,7 @@ from typing import Any
 
 from kshar.analytics.jitter import analyze_jitter, histogram_from_hdr_summary
 from kshar.analytics.roofline import RooflineCeiling, WorkloadRooflinePoint, sample_roofline_curve
+from kshar.frontend.tui.dashboard import coerce_hdr_numeric_map
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,12 +91,7 @@ def render_svg_latency_histogram(
 ) -> str:
     """Render an SVG bar chart over HDR quantile milestones or raw nanosecond latencies."""
     if isinstance(quantiles_or_samples, Mapping):
-        numeric_map: dict[str, int | float] = {}
-        for k, v in quantiles_or_samples.items():
-            if isinstance(v, int) and not isinstance(v, bool):
-                numeric_map[str(k)] = v
-            elif isinstance(v, float) and math.isfinite(v):
-                numeric_map[str(k)] = v
+        numeric_map = coerce_hdr_numeric_map(quantiles_or_samples)
         if int(numeric_map.get("total_count", 0)) <= 0:
             return render_svg_empty_state("No HDR latency samples recorded", title=title)
         q = histogram_from_hdr_summary(numeric_map)

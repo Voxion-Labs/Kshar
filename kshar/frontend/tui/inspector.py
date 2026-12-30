@@ -25,6 +25,7 @@ from kshar.api.server import TelemetryEventHub
 from kshar.exceptions import KsharValidationError
 from kshar.frontend.tui.dashboard import (
     build_dashboard_snapshot,
+    coerce_hdr_numeric_map,
     render_environment_panel,
     render_fault_panel,
     render_hdr_panel,
@@ -54,16 +55,6 @@ VALID_INSPECTOR_SECTIONS = frozenset(
 class _TextStream(Protocol):
     def write(self, s: str, /) -> int: ...
     def flush(self) -> object: ...
-
-
-def _coerce_hdr_numeric_map(raw: Mapping[str, Any]) -> dict[str, int | float]:
-    out: dict[str, int | float] = {}
-    for key, val in raw.items():
-        if isinstance(val, int) and not isinstance(val, bool):
-            out[str(key)] = val
-        elif isinstance(val, float) and math.isfinite(val):
-            out[str(key)] = val
-    return out
 
 
 def _coerce_float_samples(samples: ArrayLike) -> list[float]:
@@ -100,7 +91,7 @@ def inspect_jitter_panel(
 ) -> str:
     """Render jitter summary stats, sparkline, and bucket histogram bar chart."""
     if isinstance(samples_or_hdr, Mapping):
-        hdr_map = _coerce_hdr_numeric_map(samples_or_hdr)
+        hdr_map = coerce_hdr_numeric_map(samples_or_hdr)
         q = histogram_from_hdr_summary(hdr_map)
         amp_99 = compute_tail_amplification(q.p50_ns, q.p99_ns)
         amp_999 = compute_tail_amplification(q.p50_ns, q.p99_9_ns)

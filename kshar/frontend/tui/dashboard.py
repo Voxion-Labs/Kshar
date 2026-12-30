@@ -47,6 +47,17 @@ class DashboardSnapshot:
     roofline: RooflineCeiling | None
 
 
+def coerce_hdr_numeric_map(raw: Mapping[str, Any]) -> dict[str, int | float]:
+    """Extract finite numeric entries (excluding booleans) from an HDR mapping."""
+    out: dict[str, int | float] = {}
+    for key, val in raw.items():
+        is_int = isinstance(val, int) and not isinstance(val, bool)
+        is_fin_float = isinstance(val, float) and math.isfinite(val)
+        if is_int or is_fin_float:
+            out[str(key)] = val
+    return out
+
+
 def _as_dict_tuple(raw: Any) -> tuple[dict[str, Any], ...]:
     if not isinstance(raw, Sequence) or isinstance(raw, (str, bytes)):
         return ()
