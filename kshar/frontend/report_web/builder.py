@@ -299,7 +299,7 @@ def _render_sections(
         s_rows = [
             [
                 str(r.get("kind", "stress")),
-                str(r.get("threads", 1)),
+                str(r.get("threads", r.get("threads_used", 1))),
                 _fmt_num(r.get("ops_per_sec"), precision=0),
                 _fmt_num(r.get("gib_per_sec"), precision=2),
                 _fmt_num(float(r.get("elapsed_ns", 0.0) or 0.0) / 1_000_000.0, precision=2),

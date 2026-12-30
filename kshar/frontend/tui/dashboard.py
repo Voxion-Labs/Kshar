@@ -96,6 +96,21 @@ def _format_isa_features(isa: Any) -> str:
     return str(isa or "n/a")
 
 
+def _extract_ml_rows(doc: Mapping[str, Any]) -> tuple[dict[str, Any], ...]:
+    rows = _as_dict_tuple(doc.get("ml_results"))
+    if not rows:
+        ml_sens = doc.get("ml_sensitivity")
+        if isinstance(ml_sens, Mapping):
+            rows = _as_dict_tuple(ml_sens.get("layers"))
+    normalized: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        if "non_finite_rate" not in item and "non_finite_trial_rate" in item:
+            item["non_finite_rate"] = item["non_finite_trial_rate"]
+        normalized.append(item)
+    return tuple(normalized)
+
+
 def build_dashboard_snapshot(report: ReportInput) -> DashboardSnapshot:
     """Parse any ``ReportInput`` into a typed ``DashboardSnapshot``."""
     doc = normalize_report_input(report)
@@ -105,18 +120,19 @@ def build_dashboard_snapshot(report: ReportInput) -> DashboardSnapshot:
     roofline = ceiling_from_stress_records(stress_items) if stress_items else None
     raw_seed = doc.get("seed", 0)
     seed_val = int(raw_seed) if isinstance(raw_seed, (int, float)) else 0
+    started = str(doc.get("started_at_utc") or doc.get("created_utc") or "unknown")
     return DashboardSnapshot(
         campaign_id=str(doc.get("campaign_id") or "kshar.campaign"),
         run_id=str(doc.get("run_id") or "unknown"),
         seed=seed_val,
-        started_at_utc=str(doc.get("started_at_utc") or "unknown"),
+        started_at_utc=started,
         config_digest_sha256=str(doc.get("config_digest_sha256") or ""),
         status=str(doc.get("status") or "completed"),
         environment=dict(env_raw) if isinstance(env_raw, Mapping) else {},
         hdr_summary=dict(hdr_raw) if isinstance(hdr_raw, Mapping) else {},
         stress_results=stress_items,
         fault_reports=_as_dict_tuple(doc.get("fault_reports")),
-        ml_results=_as_dict_tuple(doc.get("ml_results")),
+        ml_results=_extract_ml_rows(doc),
         roofline=roofline,
     )
 
@@ -213,7 +229,7 @@ def render_stress_panel(
         rows.append(
             [
                 str(item.get("kind", "stress")),
-                str(item.get("threads", 1)),
+                str(item.get("threads", item.get("threads_used", 1))),
                 _fmt_float(item.get("ops_per_sec"), precision=0),
                 _fmt_float(item.get("gib_per_sec"), precision=2),
                 f"{elapsed_ms:.2f}",
