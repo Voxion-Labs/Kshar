@@ -163,7 +163,7 @@ def test_e2e_campaign_matrix_replay_and_exports(tmp_path: Path) -> None:
     csv_out = export_csv_summary(baseline, tmp_path / "artifacts" / "metrics.csv")
     md_path = tmp_path / "artifacts" / "summary.md"
     md_text = export_markdown_summary(baseline, md_path, diff=diff_res)
-    prom_text = export_prometheus_metrics(baseline, tmp_path / "artifacts" / "metrics.prom")
+    prom_text = export_prometheus_metrics(baseline)
 
     assert json_out.is_file()
     assert csv_out.is_file() and "stress" in csv_out.read_text(encoding="utf-8")
