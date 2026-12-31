@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions: {}
@@ -16,6 +19,7 @@ jobs:
   analyze_and_generate:
     name: Compute Provenance & Integrity Ledger
     if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       github.repository == 'Voxion-Labs/Kshar' &&
       github.actor != 'voxion-bot[bot]' &&
       !contains(github.event.head_commit.message, '[skip ci]') &&
@@ -349,3 +353,82 @@ jobs:
             sleep 2
           done
           exit 1
+
+  pr_benchmark_drift:
+    name: PR Benchmark & Numerical Drift Gate
+    if: github.repository == 'Voxion-Labs/Kshar' && github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout Base Revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Checkout PR Head Revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Build Dependencies & Build Base/Head Extensions
+        run: |
+          pkgs="cmake ninja-build g++-13 python3-dev"
+          sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure*
+          sudo apt-get update
+          sudo apt-get install -y $pkgs
+          python -m venv .venv-base
+          .venv-base/bin/pip install --upgrade pip
+          .venv-base/bin/pip install scikit-build-core nanobind numpy
+          CXX=g++-13 CC=gcc-13 .venv-base/bin/pip install --no-build-isolation ./base
+          python -m venv .venv-head
+          .venv-head/bin/pip install --upgrade pip
+          .venv-head/bin/pip install scikit-build-core nanobind numpy
+          CXX=g++-13 CC=gcc-13 .venv-head/bin/pip install --no-build-isolation ./head
+
+      - name: Run Baseline vs PR Benchmark & Numerical Drift Suite
+        run: |
+          mkdir -p pr-artifacts
+          .venv-base/bin/python head/scripts/pr_benchmark.py collect \
+            --run-id "base-${GITHUB_BASE_REF:-main}" \
+            --out-json pr-artifacts/base_bench.json
+          .venv-head/bin/python head/scripts/pr_benchmark.py collect \
+            --run-id "pr-${{ github.event.pull_request.number }}" \
+            --out-json pr-artifacts/head_bench.json
+
+      - name: Generate Regression Table, HTML Report & Comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "$IS_FORK" != "true" ]; then
+            EXTRA_ARGS="--repo ${{ github.repository }} --pr-number ${{ github.event.pull_request.number }}"
+          fi
+          .venv-head/bin/python head/scripts/pr_benchmark.py compare \
+            --base-json pr-artifacts/base_bench.json \
+            --head-json pr-artifacts/head_bench.json \
+            --base-sha "${{ github.event.pull_request.base.sha }}" \
+            --head-sha "${{ github.event.pull_request.head.sha }}" \
+            --out-md pr-artifacts/pr_comment.md \
+            --out-html pr-artifacts/pr_diff_report.html \
+            $EXTRA_ARGS
+          cat pr-artifacts/pr_comment.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload PR Benchmark & Drift Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-benchmark-drift-${{ github.event.pull_request.number }}
+          path: pr-artifacts/
+          retention-days: 14
