@@ -116,12 +116,18 @@ jobs:
             -DCMAKE_BUILD_TYPE="${{ matrix.build_type }}" \
             -DKSHAR_WERROR=ON \
             -DKSHAR_BUILD_TESTS=ON \
+            -DKSHAR_BUILD_BENCHMARKS=ON \
             -DKSHAR_BUILD_EXAMPLES=ON
           cmake --build build --parallel
 
-      - name: Execute CTest Suite
+      - name: Execute CTest Suite & Benchmark Smoke
         run: |
           ctest --test-dir build --output-on-failure --parallel
+          ./build/benchmarks/bench_ringbuffer_latency --samples 256 --warmup 32 --producers 2 --no-pin
+          ./build/benchmarks/cpp/kshar_bench_fault_throughput --elements 256 --iterations 2 --warmup 1 --json
+          ./build/benchmarks/cpp/kshar_bench_contention_scaling --elements 1024 --iterations 2 --threads 2 --duration-ms 5 --json
+          ./build/benchmarks/cpp/kshar_bench_roofline_suite --iterations 2 --threads 2 --duration-ms 5 --json
+          ./build/benchmarks/cpp/kshar_bench_hdr_jitter --samples 512 --iterations 4 --warmup 1 --json
 
   cpp_sanitizers:
     name: C++20 Sanitizers (${{ matrix.sanitizer }})

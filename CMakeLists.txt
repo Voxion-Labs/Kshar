@@ -82,4 +82,8 @@ if(KSHAR_BUILD_EXAMPLES)
   kshar_add_populated_subdir(examples/02_c_ffi_minimal)
 endif()
 
+if(KSHAR_BUILD_BENCHMARKS)
+  kshar_add_populated_subdir(benchmarks)
+endif()
+
 kshar_configure_install_rules()

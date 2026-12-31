@@ -59,6 +59,7 @@ jobs:
           cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
             -DKSHAR_WERROR=ON `
             -DKSHAR_BUILD_TESTS=ON `
+            -DKSHAR_BUILD_BENCHMARKS=ON `
             -DKSHAR_BUILD_EXAMPLES=ON
           cmake --build build --config ${{ matrix.build_type }} --parallel
 
@@ -66,6 +67,11 @@ jobs:
         shell: pwsh
         run: |
           ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure --parallel
+          ./build/benchmarks/${{ matrix.build_type }}/bench_ringbuffer_latency.exe --help
+          ./build/benchmarks/cpp/${{ matrix.build_type }}/kshar_bench_fault_throughput.exe --help
+          ./build/benchmarks/cpp/${{ matrix.build_type }}/kshar_bench_contention_scaling.exe --help
+          ./build/benchmarks/cpp/${{ matrix.build_type }}/kshar_bench_roofline_suite.exe --help
+          ./build/benchmarks/cpp/${{ matrix.build_type }}/kshar_bench_hdr_jitter.exe --help
 
   python_msvc:
     name: Python ${{ matrix.python_version }} Windows x64
