@@ -104,6 +104,9 @@ void write_element_with_stats(void* elem_ptr, DType dtype, std::size_t nbytes,
             void* elem_ptr = tensor_element_ptr(view, idx);
             std::uint64_t raw_bits = 0ULL;
             std::memcpy(&raw_bits, elem_ptr, nbytes);
+            if (is_bits_nan_or_inf(raw_bits, view.dtype)) {
+                continue;
+            }
             const bool neg = rng.bernoulli(0.5);
             const std::uint64_t poison = make_nan_or_inf_pattern(view.dtype, spec.quiet_nan, neg);
             write_element_with_stats(elem_ptr, view.dtype, nbytes, raw_bits, poison, out_report);
