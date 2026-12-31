@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "e7f28a3554618200c8fcf5592031fbade46926c5",
+  "source_commit": "1417440dacd9025a003b848701b7f142908b071b",
   "totals": {
-    "tracked_files": 235,
-    "populated_files": 218,
+    "tracked_files": 242,
+    "populated_files": 225,
     "placeholder_files": 17,
-    "completion_pct": 92.77,
-    "cpp_files_populated": 69,
+    "completion_pct": 92.98,
+    "cpp_files_populated": 74,
     "python_files_populated": 68,
-    "cpp_loc": 15887,
+    "cpp_loc": 17015,
     "python_loc": 14376,
-    "cpp_share_pct": 52.5,
-    "python_share_pct": 47.5
+    "cpp_share_pct": 54.2,
+    "python_share_pct": 45.8
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,14 +25,14 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 394393,
-      "loc": 8677
+      "bytes": 398318,
+      "loc": 8741
     },
     "_root": {
       "tracked": 22,
       "populated": 17,
-      "bytes": 33220,
-      "loc": 1069
+      "bytes": 33297,
+      "loc": 1073
     },
     "apps": {
       "tracked": 5,
@@ -41,10 +41,10 @@
       "loc": 822
     },
     "benchmarks": {
-      "tracked": 3,
-      "populated": 3,
-      "bytes": 21099,
-      "loc": 530
+      "tracked": 10,
+      "populated": 10,
+      "bytes": 68503,
+      "loc": 1697
     },
     "cmake": {
       "tracked": 6,
@@ -218,9 +218,9 @@
     },
     {
       "path": ".github/workflows/ci_linux.yml",
-      "bytes": 10897,
-      "lines": 299,
-      "sha256": "4f7ea0be8b7f617c8b9214245139e225d558bf3ef03b480dffd3839d434b0e2a"
+      "bytes": 11513,
+      "lines": 305,
+      "sha256": "4241606c89648d06bc1b8783b3438902ec6fdf562aaffe6380eab17011ad01fe"
     },
     {
       "path": ".github/workflows/ci_macos.yml",
@@ -230,15 +230,15 @@
     },
     {
       "path": ".github/workflows/ci_windows.yml",
-      "bytes": 2834,
-      "lines": 95,
-      "sha256": "6011bfa045357c82e0213ad007b2229dcf2b0b530dda0a2c4cc14c9dd4baaffc"
+      "bytes": 3352,
+      "lines": 101,
+      "sha256": "c1acf8120f2d13fd433b82d201ea0b849627e7cf0586c83a0f8dc2ada7586f34"
     },
     {
       "path": ".github/workflows/code_quality.yml",
-      "bytes": 7234,
-      "lines": 183,
-      "sha256": "1d1f39e851e74cf03254a2dbcc17ac780c93c19799da8880c9d11e4b7d8e3a13"
+      "bytes": 7318,
+      "lines": 184,
+      "sha256": "402c30e8e48a716a51e51412625fc409b2843448e1c0d577ea1ec27f2ab3a62c"
     },
     {
       "path": ".github/workflows/docs_deploy.yml",
@@ -278,9 +278,9 @@
     },
     {
       "path": "CMakeLists.txt",
-      "bytes": 2758,
-      "lines": 85,
-      "sha256": "c2208ab521a84331418e90368ea29655d8728978a5eade21cb6f8c5b97496379"
+      "bytes": 2835,
+      "lines": 89,
+      "sha256": "0425eec8162f0276ea86287b4cc78aeca99461c9f8ca536fce2748bf69d2fe57"
     },
     {
       "path": "CMakePresets.json",
@@ -355,6 +355,12 @@
       "sha256": "b10176d87896ffbb3d50fb813ff288e8aac8ed1cc590738aff2d9c058582834b"
     },
     {
+      "path": "benchmarks/CMakeLists.txt",
+      "bytes": 477,
+      "lines": 12,
+      "sha256": "2a401190bf9fecc901702c5514af16c1155dfedaf98afbdb69ceb6efdce0bee5"
+    },
+    {
       "path": "benchmarks/baseline/README.md",
       "bytes": 4883,
       "lines": 83,
@@ -371,6 +377,42 @@
       "bytes": 11295,
       "lines": 300,
       "sha256": "c860d46983187d355de3614ff972898db6d7883a92a8291dfe44d92cd3cb0e4d"
+    },
+    {
+      "path": "benchmarks/cpp/CMakeLists.txt",
+      "bytes": 917,
+      "lines": 27,
+      "sha256": "1df21559f57d80c1cc4acd8d5ea347942a9a3fec46e9a5f550f002b87ed85f14"
+    },
+    {
+      "path": "benchmarks/cpp/bench_common.hpp",
+      "bytes": 5851,
+      "lines": 149,
+      "sha256": "71d6f5e7858d61392509e0d0745d5270ed70ff308c5b979d059d599422f7d747"
+    },
+    {
+      "path": "benchmarks/cpp/bench_contention_scaling.cpp",
+      "bytes": 9375,
+      "lines": 235,
+      "sha256": "54dec5f5a7a690d127ec6caa5492e8353db0d80a6c2c00f558ae639866d17bda"
+    },
+    {
+      "path": "benchmarks/cpp/bench_fault_throughput.cpp",
+      "bytes": 13326,
+      "lines": 330,
+      "sha256": "9ba716c5cf8a34aeca0cce54a324706a6cd2c4cfb06b5be9bd8695d399d369fa"
+    },
+    {
+      "path": "benchmarks/cpp/bench_hdr_jitter.cpp",
+      "bytes": 9223,
+      "lines": 212,
+      "sha256": "78fb4078694509d1e020b33b2be486928d2f3d217fd99d52da4bed4265f8b43e"
+    },
+    {
+      "path": "benchmarks/cpp/bench_roofline_suite.cpp",
+      "bytes": 8235,
+      "lines": 202,
+      "sha256": "bea479b6ea6230a4b7a1f76df21230224032adcb936c283085dd3cb318f3c3d5"
     },
     {
       "path": "cmake/CompilerWarnings.cmake",
