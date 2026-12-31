@@ -28,7 +28,6 @@ using kshar::engine::Watchdog;
 using kshar::stress::ContentionPrimitive;
 using kshar::stress::FalseSharingSpec;
 using kshar::stress::LockContentionSpec;
-using kshar::stress::StressCommonConfig;
 using kshar::stress::StressResult;
 
 void emit_scaling_row(std::string_view kernel, std::uint32_t threads, const StressResult& res,

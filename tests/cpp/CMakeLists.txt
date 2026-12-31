@@ -70,6 +70,10 @@ set(_kshar_cpp_tests
   test_ring_buffer
   test_trace_roundtrip
   test_plugin_loader
+  test_cross_isa_bitmask_determinism
+  test_watchdog_isolation_stress
+  test_c_api_matrix
+  test_ipc_and_plugin_fuzz_matrix
 )
 
 foreach(_test_name IN LISTS _kshar_cpp_tests)

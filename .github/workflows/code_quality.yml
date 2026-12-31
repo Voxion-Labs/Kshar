@@ -141,7 +141,7 @@ jobs:
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
             -DKSHAR_BUILD_BENCHMARKS=ON \
             -DKSHAR_WERROR=ON
-          mapfile -t files < <(git ls-files 'core/src/*.cpp' 'apps/*.cpp' 'benchmarks/*.cpp' 'benchmarks/cpp/*.cpp' | while IFS= read -r f; do if [ -s "$f" ]; then printf '%s\n' "$f"; fi; done)
+          mapfile -t files < <(git ls-files 'core/src/*.cpp' 'apps/*.cpp' 'benchmarks/*.cpp' 'benchmarks/cpp/*.cpp' 'tests/cpp/test_cross_isa_bitmask_determinism.cpp' 'tests/cpp/test_watchdog_isolation_stress.cpp' 'tests/cpp/test_c_api_matrix.cpp' 'tests/cpp/test_ipc_and_plugin_fuzz_matrix.cpp' | while IFS= read -r f; do if [ -s "$f" ]; then printf '%s\n' "$f"; fi; done)
           if [ "${#files[@]}" -gt 0 ]; then
             clang-tidy-18 -p build-tidy --warnings-as-errors='*' "${files[@]}"
           fi
