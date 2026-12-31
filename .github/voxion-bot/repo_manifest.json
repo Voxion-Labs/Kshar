@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "1417440dacd9025a003b848701b7f142908b071b",
+  "source_commit": "fe8037043ef21f290a5bf120dc7eaee017f97e78",
   "totals": {
-    "tracked_files": 242,
-    "populated_files": 225,
+    "tracked_files": 246,
+    "populated_files": 229,
     "placeholder_files": 17,
-    "completion_pct": 92.98,
-    "cpp_files_populated": 74,
+    "completion_pct": 93.09,
+    "cpp_files_populated": 78,
     "python_files_populated": 68,
-    "cpp_loc": 17015,
+    "cpp_loc": 17860,
     "python_loc": 14376,
-    "cpp_share_pct": 54.2,
-    "python_share_pct": 45.8
+    "cpp_share_pct": 55.4,
+    "python_share_pct": 44.6
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 398318,
-      "loc": 8741
+      "bytes": 402972,
+      "loc": 8844
     },
     "_root": {
       "tracked": 22,
@@ -43,8 +43,8 @@
     "benchmarks": {
       "tracked": 10,
       "populated": 10,
-      "bytes": 68503,
-      "loc": 1697
+      "bytes": 68277,
+      "loc": 1691
     },
     "cmake": {
       "tracked": 6,
@@ -113,10 +113,10 @@
       "loc": 831
     },
     "tests": {
-      "tracked": 23,
-      "populated": 23,
-      "bytes": 166194,
-      "loc": 4548
+      "tracked": 27,
+      "populated": 27,
+      "bytes": 198600,
+      "loc": 5403
     }
   },
   "files": [
@@ -236,9 +236,9 @@
     },
     {
       "path": ".github/workflows/code_quality.yml",
-      "bytes": 7318,
+      "bytes": 7498,
       "lines": 184,
-      "sha256": "402c30e8e48a716a51e51412625fc409b2843448e1c0d577ea1ec27f2ab3a62c"
+      "sha256": "aed6bfcbf5af5b36536323fc7ddea492559aeaef7083e416037c8996292b8dde"
     },
     {
       "path": ".github/workflows/docs_deploy.yml",
@@ -392,15 +392,15 @@
     },
     {
       "path": "benchmarks/cpp/bench_contention_scaling.cpp",
-      "bytes": 9375,
-      "lines": 235,
-      "sha256": "54dec5f5a7a690d127ec6caa5492e8353db0d80a6c2c00f558ae639866d17bda"
+      "bytes": 9334,
+      "lines": 234,
+      "sha256": "6f57875736b3cdfb11a585e440d5b02372f2926cecd1eea7d8f674113899bc3c"
     },
     {
       "path": "benchmarks/cpp/bench_fault_throughput.cpp",
-      "bytes": 13326,
-      "lines": 330,
-      "sha256": "9ba716c5cf8a34aeca0cce54a324706a6cd2c4cfb06b5be9bd8695d399d369fa"
+      "bytes": 13141,
+      "lines": 325,
+      "sha256": "d3a464df6dd7808fbad28a89b348151a10ae980f42e25ddaaffe8130d53d9e63"
     },
     {
       "path": "benchmarks/cpp/bench_hdr_jitter.cpp",
@@ -1322,9 +1322,21 @@
     },
     {
       "path": "tests/cpp/CMakeLists.txt",
-      "bytes": 3752,
-      "lines": 94,
-      "sha256": "c607cda5665045fa7bc6f98dd6ff9f7602b5ed6537a6ce0f5203d1267e9fa37e"
+      "bytes": 3876,
+      "lines": 98,
+      "sha256": "3a33e18ddff76fe8b3355742d16c95206cfc08c1f347c493a2b47781fdbf00b7"
+    },
+    {
+      "path": "tests/cpp/test_c_api_matrix.cpp",
+      "bytes": 7648,
+      "lines": 198,
+      "sha256": "e034512c5b7ccf296f84e3de2f9346e30a3b898291a9412532b24431f86a18d4"
+    },
+    {
+      "path": "tests/cpp/test_cross_isa_bitmask_determinism.cpp",
+      "bytes": 8996,
+      "lines": 246,
+      "sha256": "8ef296af9563f076b53829a5618b9d9a359cb323ac6825ed3a45da86742d609f"
     },
     {
       "path": "tests/cpp/test_hal_topology.cpp",
@@ -1337,6 +1349,12 @@
       "bytes": 13122,
       "lines": 336,
       "sha256": "cf6a37c862273688c095a240b8294be474c05f3f75d3ca83b4103b22faa24076"
+    },
+    {
+      "path": "tests/cpp/test_ipc_and_plugin_fuzz_matrix.cpp",
+      "bytes": 8506,
+      "lines": 204,
+      "sha256": "0dbfa96f08f699dcde0a6f387e3f19297a02f4968d830155a19ddc5f06f35fee"
     },
     {
       "path": "tests/cpp/test_plugin_loader.cpp",
@@ -1373,6 +1391,12 @@
       "bytes": 10976,
       "lines": 294,
       "sha256": "8cd6f3f9db00af3dbba1c02e8514dd08539eec14112609bd292686e5065346e8"
+    },
+    {
+      "path": "tests/cpp/test_watchdog_isolation_stress.cpp",
+      "bytes": 7132,
+      "lines": 203,
+      "sha256": "cf3c38e94041e2d9780259ed8cc4b212aa6f6787dda745d4791e41594d82bc4a"
     },
     {
       "path": "tests/fuzz/CMakeLists.txt",
