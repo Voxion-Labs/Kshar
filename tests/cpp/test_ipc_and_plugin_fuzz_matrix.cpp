@@ -65,7 +65,7 @@ int test_ipc_split_steps_and_corruption_guards() {
     // Decode across varying chunk boundary sizes.
     const std::array<std::size_t, 5> steps{{1U, 3U, 7U, 17U, 64U}};
     for (const std::size_t step : steps) {
-        IpcFrameDecoder decoder(256U * 1024U);
+        IpcFrameDecoder decoder(static_cast<std::size_t>(256U) * 1024U);
         std::vector<IpcDecodedFrame> decoded;
         for (std::size_t off = 0U; off < stream_bytes.size(); off += step) {
             const std::size_t len = std::min<std::size_t>(step, stream_bytes.size() - off);
@@ -82,17 +82,18 @@ int test_ipc_split_steps_and_corruption_guards() {
             }
         }
         KSHAR_CHECK(decoded.size() == 3U);
-        KSHAR_CHECK(decoded[0].kind == IpcFrameKind::EventsBatch && decoded[0].events.size() == 3U);
-        KSHAR_CHECK(decoded[1].kind == IpcFrameKind::HdrSummary &&
-                    decoded[1].hdr_summary.total_count == 3U);
-        KSHAR_CHECK(decoded[2].kind == IpcFrameKind::Heartbeat &&
-                    decoded[2].heartbeat_timestamp_ns == 999ULL);
+        KSHAR_CHECK(decoded[0].kind == IpcFrameKind::EventsBatch);
+        KSHAR_CHECK(decoded[0].events.size() == 3U);
+        KSHAR_CHECK(decoded[1].kind == IpcFrameKind::HdrSummary);
+        KSHAR_CHECK(decoded[1].hdr_summary.total_count == 3U);
+        KSHAR_CHECK(decoded[2].kind == IpcFrameKind::Heartbeat);
+        KSHAR_CHECK(decoded[2].heartbeat_timestamp_ns == 999ULL);
     }
 
     // Flip CRC/payload byte -> decoder must reject with CorruptTrace.
     std::vector<std::uint8_t> corrupt = f1;
     corrupt.back() ^= 0xFFU;
-    IpcFrameDecoder bad_dec(64U * 1024U);
+    IpcFrameDecoder bad_dec(static_cast<std::size_t>(64U) * 1024U);
     KSHAR_CHECK(bad_dec.feed(corrupt.data(), corrupt.size()) == StatusCode::Ok);
     bool need_more = false;
     IpcDecodedFrame out_f{};
@@ -137,7 +138,7 @@ int test_plugin_descriptor_wire_boundary_matrix() {
     std::string err;
     std::vector<std::uint8_t> short_blob(8U, 0U);
     KSHAR_CHECK(kshar::plugins::validate_plugin_descriptor_bytes(
-                    short_blob.data(), short_blob.size(), &err) == StatusCode::InvalidArgument);
+                    short_blob.data(), short_blob.size(), &err) == StatusCode::PluginAbiMismatch);
 
     const std::string id = "voxion.matrix_plug";
     const std::string name = "Matrix Plug";

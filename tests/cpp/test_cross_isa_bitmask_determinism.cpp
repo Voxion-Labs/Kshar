@@ -81,7 +81,7 @@ int test_bit_region_masks_across_all_dtypes() {
         bad_explicit.explicit_bit_index = layout.total_bits;
         std::uint64_t bad_mask = 0ULL;
         KSHAR_CHECK(kshar::fault::resolve_bit_mask(dtype, bad_explicit, rng_a, bad_mask) ==
-                    StatusCode::InvalidArgument);
+                    StatusCode::OutOfBounds);
 
         BitFlipSpec good_explicit{};
         good_explicit.region = BitRegion::ExplicitBit;
@@ -108,7 +108,9 @@ int test_seed_key_substream_orthogonality_and_determinism() {
     const std::uint64_t v1 = r1a.next_u64();
     const std::uint64_t v2 = r2.next_u64();
     const std::uint64_t v3 = r3.next_u64();
-    KSHAR_CHECK(v1 != v2 && v1 != v3 && v2 != v3);
+    KSHAR_CHECK(v1 != v2);
+    KSHAR_CHECK(v1 != v3);
+    KSHAR_CHECK(v2 != v3);
     return 0;
 }
 

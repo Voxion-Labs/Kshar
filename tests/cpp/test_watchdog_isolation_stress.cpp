@@ -54,7 +54,8 @@ int test_pre_tripped_watchdog_aborts_stress() {
     fs.common.pin_threads = false;
     StressResult fs_res{};
     const StatusCode fs_rc = kshar::stress::run_false_sharing(fs, fs_res, &wd);
-    KSHAR_CHECK(fs_rc == StatusCode::ThermalAbort || fs_res.aborted_by_watchdog);
+    const bool fs_aborted = (fs_rc == StatusCode::ThermalAbort) || fs_res.aborted_by_watchdog;
+    KSHAR_CHECK(fs_aborted);
 
     LockContentionSpec lc{};
     lc.common.threads = 2U;
@@ -63,7 +64,8 @@ int test_pre_tripped_watchdog_aborts_stress() {
     lc.common.pin_threads = false;
     StressResult lc_res{};
     const StatusCode lc_rc = kshar::stress::run_lock_contention(lc, lc_res, &wd);
-    KSHAR_CHECK(lc_rc == StatusCode::ThermalAbort || lc_res.aborted_by_watchdog);
+    const bool lc_aborted = (lc_rc == StatusCode::ThermalAbort) || lc_res.aborted_by_watchdog;
+    KSHAR_CHECK(lc_aborted);
 
     wd.stop();
     KSHAR_CHECK(wd.abort_reason() == StatusCode::ThermalAbort);
@@ -90,7 +92,8 @@ int test_wall_timeout_preempts_long_stress_run() {
 
     StressResult res{};
     const StatusCode rc = kshar::stress::run_simd_throughput(simd, res, &wd);
-    KSHAR_CHECK(rc == StatusCode::Timeout || res.aborted_by_watchdog);
+    const bool wall_aborted = (rc == StatusCode::Timeout) || res.aborted_by_watchdog;
+    KSHAR_CHECK(wall_aborted);
     KSHAR_CHECK(wd.should_abort());
     KSHAR_CHECK(wd.abort_reason() == StatusCode::Timeout);
     return 0;

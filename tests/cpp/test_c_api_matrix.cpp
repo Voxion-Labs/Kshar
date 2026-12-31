@@ -25,13 +25,15 @@ namespace {
 int test_c_metadata_and_status_matrix() {
     KSHAR_CHECK(kshar_c_api_version() == KSHAR_C_API_VERSION);
     const char* ver = kshar_version_string();
-    KSHAR_CHECK(ver != nullptr && std::strlen(ver) > 0U);
+    KSHAR_CHECK(ver != nullptr);
+    KSHAR_CHECK(std::strlen(ver) > 0U);
     KSHAR_CHECK(kshar_monotonic_ns() > 0U);
 
     for (std::int32_t code = 0; code <= static_cast<std::int32_t>(KSHAR_STATUS_INTERNAL_ERROR);
          ++code) {
         const char* msg = kshar_status_message(code);
-        KSHAR_CHECK(msg != nullptr && std::strlen(msg) > 0U);
+        KSHAR_CHECK(msg != nullptr);
+        KSHAR_CHECK(std::strlen(msg) > 0U);
     }
     KSHAR_CHECK(std::string_view(kshar_status_message(0)) == "ok");
     KSHAR_CHECK(std::string_view(kshar_status_message(9999)) != "");
@@ -59,10 +61,12 @@ int test_c_rng_and_watchdog_matrix() {
     const kshar_seed_key_t key{0x9E3779B97F4A7C15ULL, 7ULL, 2U, 5U};
     kshar_rng_t* rng_a = kshar_rng_create_keyed(&key);
     kshar_rng_t* rng_b = kshar_rng_create_keyed(&key);
-    KSHAR_CHECK(rng_a != nullptr && rng_b != nullptr);
+    KSHAR_CHECK(rng_a != nullptr);
+    KSHAR_CHECK(rng_b != nullptr);
     KSHAR_CHECK(kshar_rng_next_u64(rng_a) == kshar_rng_next_u64(rng_b));
     const double u = kshar_rng_next_unit_f64(rng_a);
-    KSHAR_CHECK(u >= 0.0 && u < 1.0);
+    KSHAR_CHECK(u >= 0.0);
+    KSHAR_CHECK(u < 1.0);
     kshar_rng_destroy(rng_a);
     kshar_rng_destroy(rng_b);
 
