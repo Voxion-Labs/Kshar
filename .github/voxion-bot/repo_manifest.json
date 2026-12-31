@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "fe8037043ef21f290a5bf120dc7eaee017f97e78",
+  "source_commit": "9b87c1d0621f01bb4494fa4a0f1ccc2ed2efa9a2",
   "totals": {
     "tracked_files": 246,
     "populated_files": 229,
@@ -10,10 +10,10 @@
     "completion_pct": 93.09,
     "cpp_files_populated": 78,
     "python_files_populated": 68,
-    "cpp_loc": 17860,
+    "cpp_loc": 17870,
     "python_loc": 14376,
-    "cpp_share_pct": 55.4,
-    "python_share_pct": 44.6
+    "cpp_share_pct": 55.42,
+    "python_share_pct": 44.58
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 402972,
-      "loc": 8844
+      "bytes": 406825,
+      "loc": 8926
     },
     "_root": {
       "tracked": 22,
@@ -115,8 +115,8 @@
     "tests": {
       "tracked": 27,
       "populated": 27,
-      "bytes": 198600,
-      "loc": 5403
+      "bytes": 198891,
+      "loc": 5413
     }
   },
   "files": [
@@ -1328,15 +1328,15 @@
     },
     {
       "path": "tests/cpp/test_c_api_matrix.cpp",
-      "bytes": 7648,
-      "lines": 198,
-      "sha256": "e034512c5b7ccf296f84e3de2f9346e30a3b898291a9412532b24431f86a18d4"
+      "bytes": 7712,
+      "lines": 202,
+      "sha256": "471d31efbc1c0a51ff59d952891e1c306cecf7347515b4fa6c10390db4efdd83"
     },
     {
       "path": "tests/cpp/test_cross_isa_bitmask_determinism.cpp",
-      "bytes": 8996,
-      "lines": 246,
-      "sha256": "8ef296af9563f076b53829a5618b9d9a359cb323ac6825ed3a45da86742d609f"
+      "bytes": 9022,
+      "lines": 248,
+      "sha256": "595ff2df01c8ccc35dc4e550bb99ebbd892d2a1e5f6dd6bee02c40e727ddbc84"
     },
     {
       "path": "tests/cpp/test_hal_topology.cpp",
@@ -1352,9 +1352,9 @@
     },
     {
       "path": "tests/cpp/test_ipc_and_plugin_fuzz_matrix.cpp",
-      "bytes": 8506,
-      "lines": 204,
-      "sha256": "0dbfa96f08f699dcde0a6f387e3f19297a02f4968d830155a19ddc5f06f35fee"
+      "bytes": 8577,
+      "lines": 205,
+      "sha256": "082cbe0f15ca5da15c19a27c167e3c4609a29a2a513bd05cc5a35d322e814f43"
     },
     {
       "path": "tests/cpp/test_plugin_loader.cpp",
@@ -1394,9 +1394,9 @@
     },
     {
       "path": "tests/cpp/test_watchdog_isolation_stress.cpp",
-      "bytes": 7132,
-      "lines": 203,
-      "sha256": "cf3c38e94041e2d9780259ed8cc4b212aa6f6787dda745d4791e41594d82bc4a"
+      "bytes": 7262,
+      "lines": 206,
+      "sha256": "882135732d5883730e766de93e2fffb30d42c4156fa48a9b518e6c4860d2a74f"
     },
     {
       "path": "tests/fuzz/CMakeLists.txt",
