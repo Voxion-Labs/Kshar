@@ -29,7 +29,7 @@ jobs:
       build_types: ${{ steps.check.outputs.build_types }}
       pythons: ${{ steps.check.outputs.pythons }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -64,11 +64,11 @@ jobs:
         build_type: ${{ fromJson(needs.preflight.outputs.build_types) }}
         python_version: ${{ fromJson(needs.preflight.outputs.pythons) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: needs.preflight.outputs.python_ready == 'true'
         with:
           python-version: ${{ matrix.python_version }}
