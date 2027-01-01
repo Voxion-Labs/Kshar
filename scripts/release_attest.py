@@ -11,7 +11,7 @@ import hashlib
 import json
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypedDict
 
@@ -306,7 +306,7 @@ def generate_release_attestations(
         raise FileNotFoundError(f"Missing LICENSE at {license_file}")
     license_sha = _sha256_file(license_file, normalize_lf=True)
 
-    timestamp_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    timestamp_utc = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     assets = collect_assets(assets_dir, exclude_dirs={out_dir})
     if not assets:
         raise ValueError(f"No release assets found under {assets_dir}")
