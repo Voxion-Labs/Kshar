@@ -5918,6 +5918,72 @@
         ".github/workflows/release.yml": "53ecccf4fd0cc480aa8cae2c44ca478cde0e9892d1e77beeac1717df74ec9d8c",
         ".github/workflows/voxion_bot.yml": "1d214ae1b79da328d32d37a79aa045176c79eeb2d1c692c953fc10f633be0b7d"
       }
+    },
+    {
+      "commit_sha": "52851b57500dfccafd77bb8cef2a36f7dd9193d7",
+      "parent_sha": "c48226bf71e5a4ed692f8f454794e46e0c4640a3",
+      "short_sha": "52851b5",
+      "ref": "refs/heads/main",
+      "actor": "R-Jena",
+      "recorded_utc": "2027-01-01T09:32:04Z",
+      "changed_files_count": 3,
+      "changed_files": [
+        "CONTRIBUTING.md",
+        "GOVERNANCE.md",
+        "scripts/release_attest.py"
+      ],
+      "license_sha256": "966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307",
+      "metrics": {
+        "tracked_files": 248,
+        "populated_files": 235,
+        "placeholder_files": 13,
+        "completion_pct": 94.76,
+        "cpp_files_populated": 78,
+        "python_files_populated": 70,
+        "cpp_loc": 17870,
+        "python_loc": 14971,
+        "cpp_share_pct": 54.41,
+        "python_share_pct": 45.59
+      },
+      "build_readiness": {
+        "cpp_cmake": true,
+        "python_pkg": true,
+        "fuzz_ready": true,
+        "docs_ready": false,
+        "release_sbom_ready": true
+      },
+      "release_metadata": {
+        "version": "0.1.0",
+        "changelog_ready": true,
+        "citation_ready": true,
+        "sbom_formats": [
+          "CycloneDX-1.5",
+          "SPDX-2.3"
+        ]
+      },
+      "critical_hashes": {
+        "LICENSE": "966efe0cdf81e0de6492436036d30991e2b1a99f65ba036aa2bcf0e803f82307",
+        "CHANGELOG.md": "1eec46aa2cc47be752f1c17cc4fcc31e7743bf4173a59b5345a6f1b8e3c18204",
+        "CITATION.cff": "58691c1d98f1d731235ab007cd37b752be9786e71ca7c763ded3f56458d1c226",
+        "Makefile": "cdc598e6910c4ac63a578bf614298534446e5c6774f76ccb431a5d594b2e6f93",
+        "CMakeLists.txt": "0425eec8162f0276ea86287b4cc78aeca99461c9f8ca536fce2748bf69d2fe57",
+        "pyproject.toml": "319517676065389859af8f15b0ea29cd320962f9d2f9e14d35aab527c0981380",
+        "VERSION": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+        "scripts/release_attest.py": "f4efb85cf5b8201ad7a1fdc8cef119589ab78113a346cfb68c625254cb5c2184",
+        ".github/CODEOWNERS": "dd354c711dddd2a759451f403accb84f4f1eb6c2872d63dc69aa7c3bb22a392e",
+        ".github/voxion-bot.manifest.json": "116e98fea525de3e02277b423e0dffbe340d610e3d69934ff7d58e552806d6b4",
+        ".github/voxion-bot/policy.json": "90207318831095b1e4f36a6cca8cd44b7ef9916f67f68e53533dd15b97550dba"
+      },
+      "workflow_hashes": {
+        ".github/workflows/ci_linux.yml": "4241606c89648d06bc1b8783b3438902ec6fdf562aaffe6380eab17011ad01fe",
+        ".github/workflows/ci_macos.yml": "d09e24943a9c885b86298435ba5f16ddd815d6c9b9afcb75f285045b03843a58",
+        ".github/workflows/ci_windows.yml": "c1acf8120f2d13fd433b82d201ea0b849627e7cf0586c83a0f8dc2ada7586f34",
+        ".github/workflows/code_quality.yml": "aed6bfcbf5af5b36536323fc7ddea492559aeaef7083e416037c8996292b8dde",
+        ".github/workflows/docs_deploy.yml": "a6966ccaf0262300528cfafd6f832fa3bc6f59e868d1a38116210c368824e001",
+        ".github/workflows/fuzz_nightly.yml": "c41f28c2ddaf0e52e744255b80cd0b5479ddf25931e8a39a8293dd3c7daa9239",
+        ".github/workflows/release.yml": "53ecccf4fd0cc480aa8cae2c44ca478cde0e9892d1e77beeac1717df74ec9d8c",
+        ".github/workflows/voxion_bot.yml": "1d214ae1b79da328d32d37a79aa045176c79eeb2d1c692c953fc10f633be0b7d"
+      }
     }
   ]
 }
