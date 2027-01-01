@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Kshar: Cross-Platform ML Numerical Resilience, Silent Data Corruption & Hardware-Stress Lab"
+message: >-
+  If you use Kshar in scientific research, numerical resilience benchmarks, or
+  fault-injection studies, please cite it using the metadata below.
+type: software
+version: "0.1.0"
+date-released: "2027-01-01"
+license-url: "https://github.com/Voxion-Labs/Kshar/blob/main/LICENSE"
+repository-code: "https://github.com/Voxion-Labs/Kshar"
+authors:
+  - family-names: Jena
+    given-names: Rudranarayan
+    email: rjena.dev@gmail.com
+    affiliation: "Voxion Labs"
+keywords:
+  - machine-learning
+  - silent-data-corruption
+  - fault-injection
+  - numerical-stability
+  - hardware-stress
+  - benchmarking
+  - cpp20

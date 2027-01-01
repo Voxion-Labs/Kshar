@@ -45,6 +45,11 @@ jobs:
           if ref_name.startswith("v") and ver != "0.0.0-scaffold" and ref_name != f"v{ver}":
               raise SystemExit(f"FATAL: Tag {ref_name} does not match VERSION {ver}")
 
+          changelog_ok = (root / "CHANGELOG.md").is_file() and (root / "CHANGELOG.md").stat().st_size > 0
+          citation_ok = (root / "CITATION.cff").is_file() and f'"{ver}"' in (root / "CITATION.cff").read_text(encoding="utf-8")
+          if ref_name.startswith("v") and not (changelog_ok and citation_ok):
+              raise SystemExit("FATAL: CHANGELOG.md or CITATION.cff missing/out of sync with VERSION")
+
           cpp_ready = (root / "CMakeLists.txt").is_file() and (root / "CMakeLists.txt").stat().st_size > 0
           py_ready = (root / "pyproject.toml").is_file() and (root / "pyproject.toml").stat().st_size > 0
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
@@ -77,11 +82,12 @@ jobs:
       - name: Configure, Build & Install Native Artifacts
         shell: bash
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DKSHAR_WERROR=ON -DKSHAR_BUILD_TESTS=ON
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DKSHAR_WERROR=ON -DKSHAR_BUILD_CLI=ON -DKSHAR_BUILD_TESTS=ON -DKSHAR_ENABLE_INSTALL=ON
           cmake --build build --config Release --parallel
           ctest --test-dir build -C Release --output-on-failure --parallel
           cmake --install build --config Release --prefix dist/kshar-${{ matrix.label }}
           cp LICENSE dist/kshar-${{ matrix.label }}/LICENSE
+          cp NOTICE dist/kshar-${{ matrix.label }}/NOTICE
 
       - name: Upload Native Release Archive
         uses: actions/upload-artifact@v4
@@ -122,29 +128,65 @@ jobs:
           path: wheelhouse/*.whl
 
   publish_draft_release:
-    name: Create Signed Checksum Draft Release
+    name: Generate SBOM, SHA-256 Attestations & Draft Release
     needs: [verify_release_tag, build_native_archives, build_wheels]
     if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'Voxion-Labs/Kshar'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - uses: actions/download-artifact@v4
         with:
           path: release_assets
 
-      - name: Generate SHA256SUMS.txt
+      - name: Generate & Verify SHA-256 Checksums, CycloneDX 1.5 & SPDX 2.3 SBOMs
+        env:
+          REL_VERSION: ${{ needs.verify_release_tag.outputs.version }}
+          REL_COMMIT: ${{ github.sha }}
         run: |
-          cd release_assets
-          find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          python scripts/release_attest.py generate \
+            --assets-dir release_assets \
+            --out-dir release_assets/attestations \
+            --repo-root . \
+            --version "${REL_VERSION}" \
+            --commit "${REL_COMMIT}"
+          python scripts/release_attest.py verify \
+            --assets-dir release_assets \
+            --attestations-dir release_assets/attestations \
+            --version "${REL_VERSION}"
 
-      - name: Create Draft GitHub Release
+          mkdir -p release_bundles
+          for native_dir in release_assets/kshar-native-*; do
+            [ -d "$native_dir" ] || continue
+            base_name=$(basename "$native_dir")
+            tar -czf "release_bundles/${base_name}-v${REL_VERSION}.tar.gz" -C "$native_dir" .
+          done
+          find release_assets -type f -name "*.whl" -exec cp {} release_bundles/ \;
+          cp release_assets/attestations/* release_bundles/
+          (cd release_bundles && sha256sum *.tar.gz *.whl > BUNDLE_SHA256SUMS.txt || true)
+
+      - name: Upload Release Attestation & SBOM Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: kshar-release-attestations-v${{ needs.verify_release_tag.outputs.version }}
+          path: release_assets/attestations/
+          retention-days: 90
+
+      - name: Create Draft Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mapfile -t assets < <(find release_assets -type f | sort)
+          mapfile -t assets < <(find release_bundles -type f | sort)
           gh release create "${GITHUB_REF_NAME}" "${assets[@]}" \
             --draft \
             --title "Kshar ${GITHUB_REF_NAME}" \
-            --notes "Automated draft release for Kshar ${GITHUB_REF_NAME} (VL-MPL v2.1)."
+            --notes "Automated draft release for Kshar ${GITHUB_REF_NAME} (VL-MPL v2.1) with CycloneDX 1.5, SPDX 2.3, and SHA-256 provenance manifests."

@@ -158,10 +158,13 @@ jobs:
 
           critical_targets = [
               "LICENSE",
+              "CHANGELOG.md",
+              "CITATION.cff",
               "Makefile",
               "CMakeLists.txt",
               "pyproject.toml",
               "VERSION",
+              "scripts/release_attest.py",
               ".github/CODEOWNERS",
               ".github/voxion-bot.manifest.json",
               ".github/voxion-bot/policy.json",
@@ -216,6 +219,13 @@ jobs:
                   "python_pkg": is_nonempty("pyproject.toml"),
                   "fuzz_ready": is_nonempty("tests/fuzz/CMakeLists.txt"),
                   "docs_ready": is_nonempty("docs/mkdocs.yml"),
+                  "release_sbom_ready": is_nonempty("scripts/release_attest.py"),
+              },
+              "release_metadata": {
+                  "version": (root / "VERSION").read_text(encoding="utf-8").strip() if is_nonempty("VERSION") else "0.0.0",
+                  "changelog_ready": is_nonempty("CHANGELOG.md"),
+                  "citation_ready": is_nonempty("CITATION.cff"),
+                  "sbom_formats": ["CycloneDX-1.5", "SPDX-2.3"],
               },
               "critical_hashes": critical_hashes,
               "workflow_hashes": workflow_hashes,
