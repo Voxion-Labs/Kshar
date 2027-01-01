@@ -52,8 +52,25 @@ body {
   margin-bottom: 16px;
 }
 
+.header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
 .header-card h1 {
-  margin: 0 0 8px 0;
+  margin: 0;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.015em;

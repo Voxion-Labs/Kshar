@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import math
 from collections.abc import Mapping, Sequence
@@ -56,7 +57,12 @@ body {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 18px 20px; margin-bottom: 16px;
 }
-.header-card h1 { margin: 0 0 8px 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.header-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.brand-logo {
+  width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+  object-fit: cover; flex-shrink: 0; display: block;
+}
+.header-card h1 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
 .section-card h2 { margin: 0 0 12px 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .kpi-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -99,6 +105,7 @@ _DEFAULT_BASE_HTML = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
+{{FAVICON_TAG}}
 <style>{{STYLES}}</style>
 </head>
 <body>
@@ -128,6 +135,14 @@ def _read_optional_asset(name: str) -> str:
     path = _TEMPLATES_DIR / name
     if path.is_file() and path.stat().st_size > 0:
         return path.read_text(encoding="utf-8")
+    return ""
+
+
+def _read_logo_data_uri() -> str:
+    logo_path = _TEMPLATES_DIR / "kshar_logo.jpg"
+    if logo_path.is_file() and logo_path.stat().st_size > 0:
+        encoded = base64.b64encode(logo_path.read_bytes()).decode("ascii")
+        return f"data:image/jpeg;base64,{encoded}"
     return ""
 
 
@@ -372,10 +387,18 @@ def _render_sections(
             + "</section>"
         )
 
+    logo_uri = _read_logo_data_uri()
+    logo_html = (
+        f'<img class="brand-logo" src="{logo_uri}" alt="Kshar" width="32" height="32">'
+        if logo_uri
+        else ""
+    )
     diff_html = _render_diff_section(diff_res, cfg.max_diff_rows) if diff_res is not None else ""
     header_card = (
         '<header class="header-card">'
+        f'<div class="header-title-row">{logo_html}'
         f'<h1>{_esc(cfg.title)} <span class="badge {badge_cls}">{_esc(status_upper)}</span></h1>'
+        "</div>"
         f'<p class="meta-row">Campaign: <strong>{_esc(snap.campaign_id)}</strong> | '
         f"Run ID: <strong>{_esc(snap.run_id)}</strong> | Seed: {_esc(snap.seed)} | "
         f"Timestamp: {_esc(snap.started_at_utc)} | Kshar v{_esc(__version__)}</p>"
@@ -396,6 +419,7 @@ def _render_sections(
     )
     return {
         "REPORT_TITLE": _esc(cfg.title),
+        "LOGO_HTML": logo_html,
         "STATUS_BADGE_CLASS": badge_cls,
         "CAMPAIGN_ID": _esc(snap.campaign_id),
         "RUN_ID": _esc(snap.run_id),
@@ -439,9 +463,12 @@ def build_static_report_html(
     report_tpl = _read_optional_asset("report.html")
     body_html = _apply_placeholders(report_tpl, tokens) if report_tpl else tokens["DEFAULT_BODY"]
 
+    logo_uri = _read_logo_data_uri()
+    favicon_tag = f'  <link rel="icon" type="image/jpeg" href="{logo_uri}">' if logo_uri else ""
     base_tpl = _read_optional_asset("base.html") or _DEFAULT_BASE_HTML
     page_tokens = {
         "TITLE": _esc(f"{cfg.title} - {snap.campaign_id}"),
+        "FAVICON_TAG": favicon_tag,
         "STYLES": styles,
         "BODY": body_html,
     }

@@ -172,6 +172,8 @@ def test_static_html_report_templates_escaping_and_write(tmp_path: Path) -> None
     assert "Regression Diff" in html_out
     assert "Kshar Static Report Builder" in html_out
     assert "Kshar v" in html_out
+    assert 'class="brand-logo"' in html_out
+    assert "data:image/jpeg;base64," in html_out
     assert "{{" not in html_out
     assert "}}" not in html_out
     assert html_out.count("<svg ") >= 4
