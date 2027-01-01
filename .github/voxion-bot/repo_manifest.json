@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "52851b57500dfccafd77bb8cef2a36f7dd9193d7",
+  "source_commit": "897b30768736b205f1e7c2430bc2d64577b9bfa6",
   "totals": {
-    "tracked_files": 248,
-    "populated_files": 235,
-    "placeholder_files": 13,
-    "completion_pct": 94.76,
+    "tracked_files": 249,
+    "populated_files": 237,
+    "placeholder_files": 12,
+    "completion_pct": 95.18,
     "cpp_files_populated": 78,
     "python_files_populated": 70,
     "cpp_loc": 17870,
@@ -25,14 +25,14 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 416466,
-      "loc": 9125
+      "bytes": 420091,
+      "loc": 9203
     },
     "_root": {
       "tracked": 22,
-      "populated": 21,
-      "bytes": 46505,
-      "loc": 1318
+      "populated": 22,
+      "bytes": 68712,
+      "loc": 1698
     },
     "apps": {
       "tracked": 5,
@@ -65,10 +65,10 @@
       "loc": 132
     },
     "docs": {
-      "tracked": 12,
-      "populated": 0,
-      "bytes": 0,
-      "loc": 0
+      "tracked": 13,
+      "populated": 1,
+      "bytes": 34106,
+      "loc": 243
     },
     "examples": {
       "tracked": 7,
@@ -335,6 +335,12 @@
       "bytes": 875,
       "lines": 19,
       "sha256": "36a029f02883c0328a247d8ab859c3c2a089ab93e1d650919c907c90284a3dc0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 22207,
+      "lines": 380,
+      "sha256": "cf854a82c738abfc83fe20cd08813145d674880325ea630baec338f274b2584b"
     },
     {
       "path": "SECURITY.md",
@@ -815,6 +821,12 @@
       "bytes": 931,
       "lines": 39,
       "sha256": "77b8da557751d2a2a2503ac49cc6f1c15c660beeaf8e67c031f51bea133b43f2"
+    },
+    {
+      "path": "docs/assets/kshar_logo.jpg",
+      "bytes": 34106,
+      "lines": 243,
+      "sha256": "24f814883160f26acbfd85e4343d40d7ae4f2725b29a7dea80c874a5128dd951"
     },
     {
       "path": "examples/01_cpp_embed/CMakeLists.txt",
