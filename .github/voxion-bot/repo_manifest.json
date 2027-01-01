@@ -2,18 +2,18 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "897b30768736b205f1e7c2430bc2d64577b9bfa6",
+  "source_commit": "02c6f69dc5e37d19716c0586ff086aec21ca3c56",
   "totals": {
-    "tracked_files": 249,
-    "populated_files": 237,
-    "placeholder_files": 12,
-    "completion_pct": 95.18,
+    "tracked_files": 250,
+    "populated_files": 242,
+    "placeholder_files": 8,
+    "completion_pct": 96.8,
     "cpp_files_populated": 78,
     "python_files_populated": 70,
     "cpp_loc": 17870,
-    "python_loc": 14971,
-    "cpp_share_pct": 54.41,
-    "python_share_pct": 45.59
+    "python_loc": 15000,
+    "cpp_share_pct": 54.37,
+    "python_share_pct": 45.63
   },
   "subsystems": {
     ".devcontainer": {
@@ -25,13 +25,13 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 420091,
-      "loc": 9203
+      "bytes": 423703,
+      "loc": 9280
     },
     "_root": {
       "tracked": 22,
       "populated": 22,
-      "bytes": 68712,
+      "bytes": 68723,
       "loc": 1698
     },
     "apps": {
@@ -66,9 +66,9 @@
     },
     "docs": {
       "tracked": 13,
-      "populated": 1,
-      "bytes": 34106,
-      "loc": 243
+      "populated": 5,
+      "bytes": 55217,
+      "loc": 630
     },
     "examples": {
       "tracked": 7,
@@ -77,10 +77,10 @@
       "loc": 448
     },
     "kshar": {
-      "tracked": 53,
-      "populated": 53,
-      "bytes": 412144,
-      "loc": 11372
+      "tracked": 54,
+      "populated": 54,
+      "bytes": 447586,
+      "loc": 11663
     },
     "packaging": {
       "tracked": 4,
@@ -115,8 +115,8 @@
     "tests": {
       "tracked": 28,
       "populated": 28,
-      "bytes": 202801,
-      "loc": 5531
+      "bytes": 202894,
+      "loc": 5533
     }
   },
   "files": [
@@ -284,9 +284,9 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 738,
+      "bytes": 749,
       "lines": 23,
-      "sha256": "58691c1d98f1d731235ab007cd37b752be9786e71ca7c763ded3f56458d1c226"
+      "sha256": "ebabbdf2b0ae8246b94dd23a53b1fabf7b025b9536a5974f466cf4be05200b77"
     },
     {
       "path": "CMakeLists.txt",
@@ -823,6 +823,30 @@
       "sha256": "77b8da557751d2a2a2503ac49cc6f1c15c660beeaf8e67c031f51bea133b43f2"
     },
     {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 7694,
+      "lines": 132,
+      "sha256": "03edc2c780411627c3d1fc967908d92244f69b08128e48a00a86a3dc0a28ee58"
+    },
+    {
+      "path": "docs/CROSS_PLATFORM_HAL.md",
+      "bytes": 4892,
+      "lines": 91,
+      "sha256": "70172a86c7dc289251a7e552a0945643454208d3862a05df0ed445b51ad469c2"
+    },
+    {
+      "path": "docs/FAULT_MODELS.md",
+      "bytes": 4692,
+      "lines": 90,
+      "sha256": "c0059116acf34cb93f28d5f9ed8716bd9f83194daab6668bf2a2ee8b6a7c9163"
+    },
+    {
+      "path": "docs/STRESS_KERNELS.md",
+      "bytes": 3833,
+      "lines": 74,
+      "sha256": "2104ba7a2b71199735ae213c7143cecb434a969eebcd7bb02f0d65e1f9d4901f"
+    },
+    {
       "path": "docs/assets/kshar_logo.jpg",
       "bytes": 34106,
       "lines": 243,
@@ -1058,9 +1082,9 @@
     },
     {
       "path": "kshar/frontend/report_web/builder.py",
-      "bytes": 16980,
-      "lines": 466,
-      "sha256": "915cab484e2b80f029d41a2f03b61fdf159f4d9103388a3c306caeb938179aad"
+      "bytes": 17986,
+      "lines": 493,
+      "sha256": "52fee03b77f0fb7d0323d1bb5405839a397717a015ca5f0554534e4f2066917a"
     },
     {
       "path": "kshar/frontend/report_web/svg_charts.py",
@@ -1070,21 +1094,27 @@
     },
     {
       "path": "kshar/frontend/report_web/templates/base.html",
-      "bytes": 336,
-      "lines": 17,
-      "sha256": "76f76a45249942b388632bc958224b478ded450470d6431f1f1b3846604b9dc3"
+      "bytes": 352,
+      "lines": 18,
+      "sha256": "847aa62fbee52b3d78c3a13d8ad3d5127134d847ea4e5d16c62d5cc1c3e82b46"
+    },
+    {
+      "path": "kshar/frontend/report_web/templates/kshar_logo.jpg",
+      "bytes": 34106,
+      "lines": 243,
+      "sha256": "24f814883160f26acbfd85e4343d40d7ae4f2725b29a7dea80c874a5128dd951"
     },
     {
       "path": "kshar/frontend/report_web/templates/report.html",
-      "bytes": 678,
-      "lines": 21,
-      "sha256": "f11b4082d11af0dd2f5fb719eafd0aeec1181e844619bd19b48bc363599a14b1"
+      "bytes": 740,
+      "lines": 24,
+      "sha256": "9c9d751f0e8bb0e6f53a82c65e35ce8f1c8c99406302059dec33a8b02546bcbc"
     },
     {
       "path": "kshar/frontend/report_web/templates/styles.css",
-      "bytes": 3785,
-      "lines": 224,
-      "sha256": "427230fd9bde980e9267fbe97a9eac2d3db63c1079185f6a540734012a19f262"
+      "bytes": 4037,
+      "lines": 241,
+      "sha256": "6e27a92bd11c922d525607bc4d1ef339f478dfb5e683365a4c73a450b6c5aeb6"
     },
     {
       "path": "kshar/frontend/tui/__init__.py",
@@ -1520,9 +1550,9 @@
     },
     {
       "path": "tests/python/test_svg_reports.py",
-      "bytes": 7354,
-      "lines": 215,
-      "sha256": "802efcefaabc33c06c53dd86dac66f7336dddc9f713d89a7fccc555efa2d5cd7"
+      "bytes": 7447,
+      "lines": 217,
+      "sha256": "69fa8d59b55227708323fc3ca1d17a05b38afcc128fac56f102b9125a057eb61"
     },
     {
       "path": "vcpkg.json",
