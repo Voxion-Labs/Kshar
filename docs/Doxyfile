@@ -1,0 +1,32 @@
+# Doxygen configuration for Kshar C++20 & C-ABI public headers
+
+PROJECT_NAME           = "Kshar"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "Cross-Platform ML Numerical Resilience, Silent Data Corruption & Hardware-Stress Runtime"
+PROJECT_LOGO           = docs/assets/kshar_logo.jpg
+
+OUTPUT_DIRECTORY       = build-doxygen
+CREATE_SUBDIRS         = NO
+OUTPUT_LANGUAGE        = English
+
+INPUT                  = core/include/kshar apps/kshar-cli
+FILE_PATTERNS          = *.h *.hpp *.cpp
+RECURSIVE              = YES
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+BUILTIN_STL_SUPPORT    = YES
+
+QUIET                  = YES
+WARNINGS               = NO
+WARN_IF_UNDOCUMENTED   = NO
+WARN_AS_ERROR          = NO
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+GENERATE_XML           = NO
+
+HAVE_DOT               = NO
+SEARCHENGINE           = YES

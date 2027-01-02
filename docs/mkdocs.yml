@@ -1,0 +1,39 @@
+site_name: Kshar Documentation
+site_description: Cross-Platform ML Numerical Resilience, Silent Data Corruption, and Hardware-Stress Lab
+repo_name: Voxion-Labs/Kshar
+repo_url: https://github.com/Voxion-Labs/Kshar
+docs_dir: .
+exclude_docs: |
+  Doxyfile
+  mkdocs.yml
+
+theme:
+  name: material
+  logo: assets/kshar_logo.jpg
+  favicon: assets/kshar_logo.jpg
+  palette:
+    scheme: slate
+    primary: black
+    accent: light blue
+
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
+  - toc:
+      permalink: false
+
+nav:
+  - Architecture Overview: ARCHITECTURE.md
+  - Core Subsystems:
+      - Cross-Platform HAL: CROSS_PLATFORM_HAL.md
+      - Fault Models: FAULT_MODELS.md
+      - Hardware-Stress Kernels: STRESS_KERNELS.md
+  - Operations & SDK:
+      - Reproducibility & Replay: REPRODUCIBILITY.md
+      - Safety & Isolation: SAFETY_ISOLATION.md
+      - Plugin Development Guide: PLUGIN_GUIDE.md
+      - Troubleshooting: TROUBLESHOOTING.md
+  - Architecture Decision Records:
+      - ADR 0001 - C++20 nanobind Bridge: adr/0001-cpp20-nanobind-bridge.md
+      - ADR 0002 - Zero-JS Python Frontend: adr/0002-zero-js-python-frontend.md
