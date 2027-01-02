@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "02c6f69dc5e37d19716c0586ff086aec21ca3c56",
+  "source_commit": "6feef3f332b50f1852e37c3cbc15cca0734b7e1c",
   "totals": {
     "tracked_files": 250,
-    "populated_files": 242,
-    "placeholder_files": 8,
-    "completion_pct": 96.8,
+    "populated_files": 246,
+    "placeholder_files": 4,
+    "completion_pct": 98.4,
     "cpp_files_populated": 78,
     "python_files_populated": 70,
     "cpp_loc": 17870,
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 423703,
-      "loc": 9280
+      "bytes": 428299,
+      "loc": 9384
     },
     "_root": {
       "tracked": 22,
@@ -66,9 +66,9 @@
     },
     "docs": {
       "tracked": 13,
-      "populated": 5,
-      "bytes": 55217,
-      "loc": 630
+      "populated": 9,
+      "bytes": 71202,
+      "loc": 993
     },
     "examples": {
       "tracked": 7,
@@ -841,10 +841,34 @@
       "sha256": "c0059116acf34cb93f28d5f9ed8716bd9f83194daab6668bf2a2ee8b6a7c9163"
     },
     {
+      "path": "docs/PLUGIN_GUIDE.md",
+      "bytes": 4037,
+      "lines": 117,
+      "sha256": "14edcf47c97db08694c7522aa61a6d2c95573a7d47ee79be89c797241f0d238f"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 4097,
+      "lines": 92,
+      "sha256": "90a12f9380eb40087266194eddc448d9188190e978e5d8ecf5ea610245df6152"
+    },
+    {
+      "path": "docs/SAFETY_ISOLATION.md",
+      "bytes": 4093,
+      "lines": 79,
+      "sha256": "45702455f5e9f9c45fed4715fb5868ba2639f307635edc238859ba0fccafb463"
+    },
+    {
       "path": "docs/STRESS_KERNELS.md",
       "bytes": 3833,
       "lines": 74,
       "sha256": "2104ba7a2b71199735ae213c7143cecb434a969eebcd7bb02f0d65e1f9d4901f"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "bytes": 3758,
+      "lines": 75,
+      "sha256": "0239d80461fe102300b48b19132ccd211b5bb9eff0736f73e07aea1eb47a495c"
     },
     {
       "path": "docs/assets/kshar_logo.jpg",
