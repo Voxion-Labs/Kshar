@@ -8,6 +8,7 @@ on:
       - "docs/**"
       - "core/include/**"
       - "README.md"
+      - ".github/workflows/docs_deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
           if [ -s docs/Doxyfile ]; then
             doxygen docs/Doxyfile
           fi
-          mkdocs build -f docs/mkdocs.yml --strict -d site_build
+          mkdocs build -f docs/mkdocs.yml --strict -d "${{ github.workspace }}/site_build"
           if grep -RIn "<script" site_build/*.html 2>/dev/null; then
             echo "WARNING: Inspect generated MkDocs assets if theme emits scripts."
           fi
