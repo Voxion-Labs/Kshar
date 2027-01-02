@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "bot": "voxion-bot",
   "repository": "Voxion-Labs/Kshar",
-  "source_commit": "6feef3f332b50f1852e37c3cbc15cca0734b7e1c",
+  "source_commit": "041c3076da53460f65cfc4bc140cac8fe669b734",
   "totals": {
     "tracked_files": 250,
-    "populated_files": 246,
-    "placeholder_files": 4,
-    "completion_pct": 98.4,
+    "populated_files": 250,
+    "placeholder_files": 0,
+    "completion_pct": 100.0,
     "cpp_files_populated": 78,
     "python_files_populated": 70,
     "cpp_loc": 17870,
@@ -25,8 +25,8 @@
     ".github": {
       "tracked": 19,
       "populated": 19,
-      "bytes": 428299,
-      "loc": 9384
+      "bytes": 432342,
+      "loc": 9475
     },
     "_root": {
       "tracked": 22,
@@ -66,9 +66,9 @@
     },
     "docs": {
       "tracked": 13,
-      "populated": 9,
-      "bytes": 71202,
-      "loc": 993
+      "populated": 13,
+      "bytes": 80059,
+      "loc": 1200
     },
     "examples": {
       "tracked": 7,
@@ -835,6 +835,12 @@
       "sha256": "70172a86c7dc289251a7e552a0945643454208d3862a05df0ed445b51ad469c2"
     },
     {
+      "path": "docs/Doxyfile",
+      "bytes": 933,
+      "lines": 32,
+      "sha256": "ea5252f8159a5ebc40fbf6711773ae99df5e15a44cc8a7da2f1f83c2b45ac857"
+    },
+    {
       "path": "docs/FAULT_MODELS.md",
       "bytes": 4692,
       "lines": 90,
@@ -871,10 +877,28 @@
       "sha256": "0239d80461fe102300b48b19132ccd211b5bb9eff0736f73e07aea1eb47a495c"
     },
     {
+      "path": "docs/adr/0001-cpp20-nanobind-bridge.md",
+      "bytes": 3405,
+      "lines": 68,
+      "sha256": "c1ac7352f259b5462d4b2c4bd32832cfb251e9265e72e44d00c6318f28abbc17"
+    },
+    {
+      "path": "docs/adr/0002-zero-js-python-frontend.md",
+      "bytes": 3382,
+      "lines": 68,
+      "sha256": "a0f1f97eec5c27207a4570abacaf8beaf0a8eb523802578a9b70b03d030c5f2b"
+    },
+    {
       "path": "docs/assets/kshar_logo.jpg",
       "bytes": 34106,
       "lines": 243,
       "sha256": "24f814883160f26acbfd85e4343d40d7ae4f2725b29a7dea80c874a5128dd951"
+    },
+    {
+      "path": "docs/mkdocs.yml",
+      "bytes": 1137,
+      "lines": 39,
+      "sha256": "a84b31ee8b74684098386985444c335c49c89475323167214c28158db75e3c92"
     },
     {
       "path": "examples/01_cpp_embed/CMakeLists.txt",
